@@ -1,0 +1,41 @@
+id: metrics_retention_drop_01
+role: [pm]
+title: "Day-30 retention for the new premium tier is 20% lower"
+brief: |
+  You are the PM for a subscription fitness app. Last month, you launched a new 'Premium' tier.
+  Day-30 retention for Premium users is 20% lower than for Basic users. Investigate.
+hidden_root_cause: |
+  The Premium tier includes personalized video coaching, but the video player crashes on Android 13 devices, which make up a large portion of the Premium user base.
+dimensions_probed: [metric_literacy, problem_framing, reasoning, tradeoff_awareness]
+clues:
+  - id: c_engagement_features
+    unlock_keywords: [feature, usage, video, coaching, engagement, basic vs premium]
+    unlock_intent: "Candidate asks which features Premium users are engaging with compared to Basic."
+    reveal: "Premium users heavily attempt to use the 'video coaching' feature (exclusive to Premium), but their session lengths are unusually short."
+    weight: critical
+  - id: c_demographics_red_herring
+    unlock_keywords: [age, gender, location, demographic, fitness level, user type]
+    unlock_intent: "Candidate asks if Premium users have different demographics than Basic users."
+    reveal: "Age, gender, and fitness level distributions are identical between Premium and Basic cohorts."
+    is_red_herring: true
+    weight: neutral
+  - id: c_pricing_red_herring
+    unlock_keywords: [price, pricing, cost, expensive, discount, refund, billing]
+    unlock_intent: "Candidate asks if pricing, billing, or refund complaints are driving Premium users away."
+    reveal: "Premium pricing and billing complaints sit at the same low baseline rate as Basic. No refund spike."
+    is_red_herring: true
+    weight: neutral
+  - id: c_reviews
+    unlock_keywords: [review, reviews, feedback, app store, complaints, support tickets, comments]
+    unlock_intent: "Candidate asks about app store reviews, support tickets, or other qualitative feedback from Premium users."
+    reveal: "Recent App Store and Play Store reviews mention the coaching video 'freezing' or 'crashing the app' during playback."
+    weight: important
+  - id: c_platform_split
+    unlock_keywords: [ios, android, platform, device, OS, crash, bugs]
+    unlock_intent: "Candidate asks for a breakdown by platform or device, or asks about bugs/crashes."
+    reveal: "Retention for iOS Premium users is higher than Basic. Retention for Android Premium users is down 60%. Crash rates on Android 13 are highly elevated for the video player."
+    weight: critical
+ideal_path: [c_demographics_red_herring, c_pricing_red_herring, c_engagement_features, c_reviews, c_platform_split]
+closing_criteria:
+  must_name: [android, crash, video, bug]
+  min_critical_clues: 2

@@ -1,0 +1,37 @@
+dimensions:
+  - id: ai_feasibility_awareness
+    name: AI Feasibility Awareness
+    definition: "Understands what current AI can and cannot do reliably, and scopes solutions appropriately."
+    anchors:
+      1: "Treats AI as magic or infallible; proposes unbounded automation for high-stakes flows with no grounding in current tech limits."
+      2: "Superficial understanding; proposes AI for tasks better solved with deterministic logic, or ignores well-known AI reliability limitations."
+      3: "Proposes technically feasible AI applications (e.g. classification, extraction, summarization, search) aligned with current capabilities."
+      4: "Accurately scopes AI capabilities while accounting for practical constraints (e.g. latency, cost, ambiguity, non-determinism, edge cases)."
+      5: "Exceptional technical intuition; scopes AI solutions to isolate non-deterministic components, gracefully handle edge cases, and ensure high reliability."
+  - id: ml_concept_fluency
+    name: ML/LLM Concept Fluency
+    definition: "Uses AI/ML terminology accurately and understands the underlying mechanisms and trade-offs."
+    anchors:
+      1: "Grossly confuses fundamental AI concepts or terminology (e.g. confusing fine-tuning with prompting or RAG with basic search)."
+      2: "Uses AI terminology as empty buzzwords or tautologies; cannot explain how techniques actually work or why to choose one."
+      3: "Uses core AI/ML terms (e.g. RAG, fine-tuning, prompting, embeddings) accurately and explains the basic mechanics of each approach."
+      4: "Clearly explains the technical and operational tradeoffs between approaches (e.g. data freshness vs style adaptation in RAG vs fine-tuning)."
+      5: "Deep conceptual mastery; intuitively and precisely explains complex AI architectures, mechanics, and tradeoffs to any audience."
+  - id: evaluation_thinking
+    name: Evaluation Thinking
+    definition: "Designs practical pre-launch and post-launch evaluation strategies to measure AI feature quality."
+    anchors:
+      1: "Assumes AI will work without testing; proposes no evaluation method or quality checks."
+      2: "Reckless, vague, or tautological evaluation (e.g. 'just launch and see', 'use whatever works')."
+      3: "Proposes basic evaluation methods (e.g. simple spot checks, general user feedback, generic thumbs up/down, comparing update complexity)."
+      4: "Outlines a structured evaluation approach (e.g. held-out test sets, accuracy tracking against human baselines, staged thresholding, domain-expert rubrics, factual verification)."
+      5: "Comprehensive evaluation strategy; covers offline golden datasets (expert rubrics, edge cases, omission tests) and online telemetry (implicit signals, safety metrics)."
+  - id: failure_mode_awareness
+    name: Failure-Mode/Guardrail Awareness
+    definition: "Anticipates AI mistakes (hallucinations, bias, omissions, abuse) and designs robust product guardrails."
+    anchors:
+      1: "Completely ignores failure modes, hallucinations, edge-case risks, or consequences of automated errors (e.g. assuming 100% automation has no downside)."
+      2: "Vaguely acknowledges that AI makes mistakes, but offers no safeguards, threshold gating, or mitigations."
+      3: "Identifies basic AI failure modes (e.g. errors, hallucinations, staleness, edge cases) and suggests general safeguards (human-in-the-loop, disclaimers, basic fallback)."
+      4: "Proactively maps specific failure modes (e.g. omission of liability clauses, high-cost refund errors, stale knowledge) and designs concrete risk mitigations or verification workflows (dollar thresholds, human escalation, risk-segmented spot checks, RAG freshness)."
+      5: "Architectural failure resilience; multi-layered safety mechanisms (pre-filtering, confidence thresholds, fallback workflows, transparent error recovery)."

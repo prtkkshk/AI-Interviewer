@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Node / Frontend dependencies
+node_modules/
+
+# Environment variables & local configuration
+.env
+.env.local
+.env.*.local
+
+# Databases & SQLite files
+*.db
+*.sqlite3
+
+# Distribution / Packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Testing & Linting caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Specific documentation exceptions
+docs/eval-reports/*.md
+!docs/eval-reports/README.md
+
+# Operating System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,451 @@
+- id: fw_aipm_01
+  title: Latency vs Cost vs Accuracy Triangle
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - tradeoffs
+  - latency_cost_accuracy
+  - ai_architecture
+  difficulty: fresher
+  text: 'AI Product Tradeoff Triangle: Latency (response time), Cost (inference tokens/GPU
+    spend), Accuracy/Quality (benchmark performance). You can optimize two, but usually
+    sacrifice the third. Architecture determines the balance.'
+  source_type: synthesized
+  source_note: Core AI PM tradeoff foundation
+  active: false
+- id: fw_aipm_02
+  title: Hallucination Mitigation Cascade
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - hallucination_mitigation
+  - trust_and_safety
+  - ai_architecture
+  difficulty: fresher
+  text: 'Multi-layer defense against LLM hallucinations: (1) Grounded Retrieval (RAG
+    with clean chunking), (2) Structured Output Schema (constrained JSON), (3) Programmatic
+    Verification (fact checking / quote matching), (4) Fallback / Abstention.'
+  source_type: synthesized
+  source_note: Enterprise hallucination prevention
+  active: false
+- id: fw_aipm_03
+  title: Human-in-the-Loop (HITL) Trigger Design
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - human_in_the_loop
+  - trust_and_safety
+  - ai_product_sense
+  difficulty: fresher
+  text: 'Routing decisions to human reviewers based on: (1) Low model confidence (<
+    threshold), (2) High transaction value / high stakes, (3) User dispute / dissatisfaction
+    signal, (4) Out-of-distribution anomaly score.'
+  source_type: synthesized
+  source_note: HITL operational architecture
+  active: false
+- id: fw_aipm_04
+  title: AI Data Flywheel
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - growth
+  - competitive_moats
+  difficulty: fresher
+  text: Better Product -> More Users -> More Telemetry & Interaction Data -> Better
+    Model Fine-Tuning & Evaluation -> Better Product. True defensibility comes from
+    proprietary interaction loops, not open-weight model weights.
+  source_type: synthesized
+  source_note: Data moat mechanics
+  active: false
+- id: fw_aipm_05
+  title: Precision vs Recall in User Experience
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - precision_recall
+  - tradeoffs
+  - ai_product_sense
+  difficulty: fresher
+  text: 'High Precision Needed: Spam filter, legal contract extraction, fraud blocks
+    (cost of false positive is high). High Recall Needed: Medical cancer screening,
+    copyright scan, security threat detection (cost of false negative is catastrophic).'
+  source_type: synthesized
+  source_note: Classifier objective alignment
+  active: false
+- id: fw_aipm_06
+  title: LLM Evaluation Pipeline (Golden Set)
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - evaluation
+  - ai_architecture
+  - quality
+  difficulty: fresher
+  text: 'Evaluating generative models requires: (1) Curated Golden Benchmark Dataset,
+    (2) Deterministic code checks (schema, regex, length), (3) LLM-as-a-judge with
+    calibrated rubrics, (4) Human expert spot-audits, (5) Consistency regression suites.'
+  source_type: synthesized
+  source_note: Systematic model testing
+  active: false
+- id: fw_aipm_07
+  title: RAG Grounding & Retrieval Verification
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - search
+  - hallucination_mitigation
+  - technical_acumen
+  difficulty: fresher
+  text: 'Retrieval-Augmented Generation relies on: Query Decomposition -> Semantic
+    Vector Search + BM25 Hybrid -> Re-Ranking -> Context Packing within Token Budget
+    -> Constrained Generation with Exact Quote Citations.'
+  source_type: synthesized
+  source_note: RAG architecture essentials
+  active: false
+- id: fw_aipm_08
+  title: Model Tier Routing & Semantic Caching
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - unit_economics
+  - ai_architecture
+  difficulty: fresher
+  text: 'Cost optimization stack: (1) Exact & Semantic Embedding Cache (0ms, $0),
+    (2) Tiny Small Language Model (SLM) for classification/intent (50ms, $0.0001),
+    (3) Frontier LLM only for complex reasoning (1500ms, $0.01).'
+  source_type: synthesized
+  source_note: Inference cost engineering
+  active: false
+- id: fw_aipm_09
+  title: Prompt Injection Defense in Depth
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - security
+  - guardrails
+  difficulty: fresher
+  text: 'Defenses against direct and indirect jailbreaks: (1) Untrusted data delimiters
+    (<untrusted_data>), (2) Input sanitization & heuristic scanners, (3) System prompt
+    hierarchy, (4) Separate untrusted document processing from tool execution.'
+  source_type: synthesized
+  source_note: AI cybersecurity fundamentals
+  active: false
+- id: fw_aipm_10
+  title: AI Confidence Score Calibration
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - evaluation
+  - machine_learning
+  - trust_and_safety
+  difficulty: fresher
+  text: A model is well-calibrated if predicted probability matches actual accuracy
+    (e.g. out of predictions made with 80% confidence, 80% are correct). Uncalibrated
+    models produce overconfident hallucinations.
+  source_type: synthesized
+  source_note: Model uncertainty quantification
+  active: false
+- id: fw_aipm_11
+  title: Active Learning Data Sampling
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - machine_learning
+  - data_labeling
+  difficulty: fresher
+  text: 'Selecting the most valuable unlabeled samples for human labeling: (1) Uncertainty
+    sampling (near decision boundary), (2) Diversity sampling (clusters in embedding
+    space), (3) Representative anomaly sampling.'
+  source_type: synthesized
+  source_note: Efficient data labeling
+  active: false
+- id: fw_aipm_12
+  title: Model Drift vs Concept Drift
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - machine_learning
+  - metrics
+  - mlops
+  difficulty: fresher
+  text: 'Covariate/Data Drift: Input distribution P(X) changes while P(Y|X) remains
+    constant. Concept Drift: Relationship between inputs and target P(Y|X) changes
+    (e.g. consumer purchasing habits after inflation).'
+  source_type: synthesized
+  source_note: ML monitoring and retraining
+  active: false
+- id: fw_aipm_13
+  title: Bias & Fairness Auditing Framework
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - fairness
+  - ethics
+  - trust_and_safety
+  difficulty: fresher
+  text: 'Auditing models across protected sub-groups for: Demographic Parity (equal
+    positive rate across groups), Equal Opportunity (equal true positive rate), and
+    Predictive Parity (equal precision).'
+  source_type: synthesized
+  source_note: Algorithmic fairness standards
+  active: false
+- id: fw_aipm_14
+  title: 'AI Feedback Loops: Explicit vs Implicit'
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - engagement
+  - human_in_the_loop
+  difficulty: fresher
+  text: 'Explicit Feedback: Thumbs up/down, star rating, bug report (low volume, biased).
+    Implicit Feedback: Dwell time, copy-to-clipboard, edit/rewrite delta, accept/reject
+    suggestion (high volume, natural usage).'
+  source_type: synthesized
+  source_note: Training data generation
+  active: false
+- id: fw_aipm_15
+  title: Fine-Tuning vs RAG vs In-Context Learning
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - ai_architecture
+  - technical_acumen
+  - tradeoffs
+  difficulty: fresher
+  text: 'RAG: Best for dynamic, rapidly updating private data and verifiable citations.
+    Fine-Tuning: Best for teaching style, formatting, tone, and domain jargon. In-Context
+    Few-Shot: Best for fast experimentation.'
+  source_type: synthesized
+  source_note: Customization decision matrix
+  active: false
+- id: fw_aipm_16
+  title: LLM Guardrail Frameworks
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - guardrails
+  - trust_and_safety
+  - ai_architecture
+  difficulty: fresher
+  text: 'Input/Output Guardrail Pipeline: PII Redaction -> Topic & Toxicity Classification
+    -> Output Schema Enforcement -> Hallucination Cross-Verification -> Output Token
+    Sanitization.'
+  source_type: synthesized
+  source_note: Guardrail pipeline engineering
+  active: false
+- id: fw_aipm_17
+  title: Offline vs Online AI Evaluation
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - evaluation
+  - metrics
+  - experimentation
+  difficulty: fresher
+  text: 'Offline Evaluation: Benchmarking on static golden sets (ROC-AUC, F1, Exact
+    Match, LLM-judge). Online Evaluation: Real-user A/B testing measuring business
+    conversion, task completion, and retention.'
+  source_type: synthesized
+  source_note: Evaluation stages
+  active: false
+- id: fw_aipm_18
+  title: Cold-Start Multi-Modal Embedding Spaces
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - search
+  - machine_learning
+  - personalization
+  difficulty: fresher
+  text: Projecting text, images, and user metadata into a shared multi-modal embedding
+    space (e.g. CLIP). Allows instant semantic search and recommendations for newly
+    added items with zero interaction history.
+  source_type: synthesized
+  source_note: Multi-modal retrieval
+  active: false
+- id: fw_aipm_19
+  title: LLM Context Window Packing & Summarization
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - ai_architecture
+  - latency_cost_accuracy
+  - context_management
+  difficulty: fresher
+  text: 'Techniques for managing long conversational history: (1) Sliding window over
+    recent N turns, (2) Rolling recursive summarization of older turns, (3) Hierarchical
+    memory retrieval via semantic search.'
+  source_type: synthesized
+  source_note: Context window optimization
+  active: false
+- id: fw_aipm_20
+  title: Task Decomposition for Agentic Workflows
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - ai_architecture
+  - technical_acumen
+  - agentic_ai
+  difficulty: fresher
+  text: 'Breaking complex monolithic tasks into sequential or parallel deterministic
+    micro-steps: Planning -> Tool Execution -> Verification -> Reflection -> Synthesis.
+    Dramatically reduces compounding error rates.'
+  source_type: synthesized
+  source_note: Agentic systems engineering
+  active: false
+- id: fw_aipm_21
+  title: Synthesized Adversarial Test Sets
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - adversarial
+  - evaluation
+  - security
+  difficulty: fresher
+  text: Using an adversarial LLM to automatically generate thousands of edge-case,
+    toxic, and jailbreak prompts to stress-test candidate model guardrails before
+    production deployment.
+  source_type: synthesized
+  source_note: Automated red-teaming
+  active: false
+- id: fw_aipm_22
+  title: Quantization & Model Compression
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - latency_cost_accuracy
+  - edge_ai
+  difficulty: fresher
+  text: 'Techniques to reduce model size: FP16 -> INT8 -> INT4 (GGUF/AWQ). Lowers
+    VRAM requirements and memory bandwidth bottlenecks by 4x with minimal accuracy
+    loss, enabling fast CPU/Edge inference.'
+  source_type: synthesized
+  source_note: Inference acceleration
+  active: false
+- id: fw_aipm_23
+  title: Search Re-Ranking (Cross-Encoder vs Bi-Encoder)
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - search
+  - technical_acumen
+  - latency_cost_accuracy
+  difficulty: fresher
+  text: 'Bi-Encoder (Vector Search): Embeds query and docs separately for fast O(1)
+    cosine similarity. Cross-Encoder (Re-Ranker): Evaluates query and doc together
+    for deep attention and high accuracy. Best practice: Bi-encoder retrieves top
+    100, Cross-encoder re-ranks top 10.'
+  source_type: synthesized
+  source_note: Search ranking architectures
+  active: false
+- id: fw_aipm_24
+  title: Telemetry Logging Redaction for Privacy
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - privacy
+  - security
+  - compliance
+  difficulty: fresher
+  text: 'Before writing prompts to production log tables: (1) Strip PII (Names, Emails,
+    SSNs, API keys), (2) Mask candidate responses with salted hashes, (3) Store telemetry
+    as structured numeric metrics (tokens, latency, confidence).'
+  source_type: synthesized
+  source_note: Enterprise privacy compliance
+  active: false
+- id: fw_aipm_25
+  title: Explainability in High-Stakes ML (SHAP/LIME)
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - machine_learning
+  - transparency
+  difficulty: fresher
+  text: Feature attribution methods (SHAP values) that explain which specific input
+    variables drove a model's prediction, critical for regulatory compliance in lending,
+    insurance, and medical diagnoses.
+  source_type: synthesized
+  source_note: ML explainability
+  active: false
+- id: fw_aipm_26
+  title: Self-Correction & Critic Loops
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - quality
+  - ai_architecture
+  - hallucination_mitigation
+  difficulty: fresher
+  text: Generating a candidate response, passing it to an independent evaluator/critic
+    prompt with a strict rubric checklist, and allowing one targeted repair regeneration
+    if checks fail.
+  source_type: synthesized
+  source_note: Critic-in-the-loop architectures
+  active: false
+- id: fw_aipm_27
+  title: Vision-Language Model (VLM) OCR Cascades
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - computer_vision
+  - technical_acumen
+  - document_processing
+  difficulty: fresher
+  text: Combining traditional bounding-box OCR with multi-modal LLM reasoning to parse
+    complex multi-column documents, financial balance sheets, and handwritten forms
+    with spatial awareness.
+  source_type: synthesized
+  source_note: Multi-modal document AI
+  active: false
+- id: fw_aipm_28
+  title: Small Language Model Speculative Decoding
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  - speed
+  difficulty: fresher
+  text: A fast small model (Draft model) generates multiple candidate tokens in parallel;
+    a large model (Target model) verifies them in a single forward pass, speeding
+    up token generation by 2-3x.
+  source_type: synthesized
+  source_note: Inference latency optimization
+  active: false
+- id: fw_aipm_29
+  title: Zero-Shot vs Few-Shot Chain-of-Thought (CoT)
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - prompt_engineering
+  - reasoning
+  - evaluation
+  difficulty: fresher
+  text: Prompting models to 'think step-by-step' before producing final answers. Few-shot
+    CoT examples provide explicit reasoning anchors, significantly improving multi-step
+    math and logic accuracy.
+  source_type: synthesized
+  source_note: Structured prompt reasoning
+  active: false
+- id: fw_aipm_30
+  title: Ethical Safeguards for Persona-Driven AI
+  type: framework
+  role: ai_pm
+  competency_tags:
+  - ethics
+  - trust_and_safety
+  - user_empathy
+  difficulty: fresher
+  text: 'Design constraints for conversational AI: (1) Never claim human consciousness
+    or emotions, (2) Transparently state AI identity, (3) Proactively provide crisis
+    help resources for self-harm or medical queries.'
+  source_type: synthesized
+  source_note: Responsible AI principles
+  active: false

@@ -1,0 +1,40 @@
+id: metrics_tickets_spike_01
+role: [pm]
+title: "Customer support tickets spiked 40%"
+brief: |
+  You are the PM for a SaaS team collaboration tool. Customer support tickets spiked 40% immediately after the latest release on Thursday.
+  Investigate the cause.
+hidden_root_cause: |
+  The login session timeout was accidentally reduced from 30 days to 30 minutes in the Thursday release, causing active users to be repeatedly logged out.
+dimensions_probed: [metric_literacy, problem_framing, reasoning]
+clues:
+  - id: c_ticket_category
+    unlock_keywords: [category, type, reason, topic, bug, feature, login, access]
+    unlock_intent: "Candidate asks what the support tickets are about or their category."
+    reveal: "The spike is almost entirely in 'Authentication / Login Issues' category."
+    weight: critical
+  - id: c_user_segment_red_herring
+    unlock_keywords: [enterprise, smb, free, paid, plan, tier, user type]
+    unlock_intent: "Candidate asks if the issue affects specific user tiers."
+    reveal: "The spike is evenly distributed across Enterprise, SMB, and Free tiers."
+    is_red_herring: true
+    weight: neutral
+  - id: c_release_notes
+    unlock_keywords: [release notes, code, changelog, what changed, deploy, thursday]
+    unlock_intent: "Candidate asks what was included in the Thursday release."
+    reveal: "The release included a UI refresh for the dashboard, a new PDF export feature, and a dependency update for the authentication library."
+    weight: important
+  - id: c_login_volume
+    unlock_keywords: [logs, errors, success rate, failures, auth, volume, frequency, repeat]
+    unlock_intent: "Candidate asks about authentication logs, error rates, or how often users are logging in."
+    reveal: "Login success rate is normal (no failed passwords), but the volume of login events per user is up roughly 50x compared to last week."
+    weight: important
+  - id: c_session_duration
+    unlock_keywords: [timeout, session length, session duration, expire, expiry, how long, stay logged in]
+    unlock_intent: "Candidate asks specifically how long user sessions last or when they expire."
+    reveal: "Server logs show sessions now expire after a 30-minute idle window, versus the multi-week sessions users had before Thursday."
+    weight: critical
+ideal_path: [c_ticket_category, c_user_segment_red_herring, c_release_notes, c_login_volume, c_session_duration]
+closing_criteria:
+  must_name: [session, timeout, logout, authentication]
+  min_critical_clues: 2

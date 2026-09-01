@@ -1,0 +1,495 @@
+- id: qp_aipm_01
+  title: AI Customer Support Auto-Resolution vs Escalation
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - human_in_the_loop
+  - evaluation
+  difficulty: fresher
+  text: You are the AI PM for an e-commerce support chatbot. How do you set the confidence
+    threshold between automated resolution and routing to a human agent?
+  source_type: synthesized
+  source_note: AI confidence thresholding
+  active: false
+- id: qp_aipm_02
+  title: LLM Latency vs Accuracy in Code Autocomplete
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - tradeoffs
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: Your AI code autocomplete model has 92% accuracy with 450ms latency, or 84%
+    accuracy with 80ms latency. Which do you ship to developers and why?
+  source_type: synthesized
+  source_note: AI latency vs accuracy tradeoff
+  active: false
+- id: qp_aipm_03
+  title: Medical AI Scribe Hallucination Mitigation
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - ai_product_sense
+  - hallucination_mitigation
+  difficulty: fresher
+  text: You are building an AI scribe that summarizes doctor-patient consultations.
+    What safety architecture and verification UI do you implement to prevent hallucinated
+    medications?
+  source_type: synthesized
+  source_note: High-stakes AI safety
+  active: false
+- id: qp_aipm_04
+  title: Semantic Search vs Keyword Hybrid in Legal Discovery
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - search
+  - precision_recall
+  difficulty: fresher
+  text: Legal discovery requires 100% recall of critical documents. How do you combine
+    dense vector search with sparse BM25 keyword matching to balance precision and
+    recall?
+  source_type: synthesized
+  source_note: Information retrieval tradeoffs
+  active: false
+- id: qp_aipm_05
+  title: AI Email Writer Tone Personalization
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - user_empathy
+  - personalization
+  difficulty: fresher
+  text: Design a personalized AI email assistant that adapts its tone to the user's
+    historical writing style without copying outdated idiosyncratic phrasing.
+  source_type: synthesized
+  source_note: AI personalization & style transfer
+  active: false
+- id: qp_aipm_06
+  title: LLM Grounding & Citations in Financial Research
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - hallucination_mitigation
+  - evaluation
+  difficulty: fresher
+  text: Financial analysts need an AI tool to summarize SEC 10-K filings. How do you
+    design verifiable sentence-level citation mechanics in the UI?
+  source_type: synthesized
+  source_note: Verifiable AI citations UI
+  active: false
+- id: qp_aipm_07
+  title: AI Content Moderation Precision vs Recall
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - tradeoffs
+  - precision_recall
+  difficulty: fresher
+  text: An automated toxic content filter has 98% recall but 15% false positive rate,
+    banning legitimate discussions. How do you tune the system and review queue?
+  source_type: synthesized
+  source_note: Moderation threshold tradeoffs
+  active: false
+- id: qp_aipm_08
+  title: Cold-Start Recommendation Embeddings
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - machine_learning
+  - growth
+  difficulty: fresher
+  text: A new fashion marketplace has 10,000 new items with zero purchase history.
+    How do you use multi-modal embeddings to recommend relevant items immediately?
+  source_type: synthesized
+  source_note: Cold-start embeddings strategy
+  active: false
+- id: qp_aipm_09
+  title: Speech-to-Text Accent Adaptation
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - accessibility
+  - fairness
+  difficulty: fresher
+  text: An AI voice assistant has 30% higher word-error rates for non-native English
+    speakers. How do you prioritize data collection and model fine-tuning?
+  source_type: synthesized
+  source_note: Model bias & fairness
+  active: false
+- id: qp_aipm_10
+  title: Synthetic Data vs Human Annotation in Edge-Cases
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - data_strategy
+  - tradeoffs
+  difficulty: fresher
+  text: Your autonomous drone obstacle detection model struggles in heavy rain. How
+    do you decide whether to invest in synthetic simulation data or physical field
+    data collection?
+  source_type: synthesized
+  source_note: Data flywheel & synthetic data
+  active: false
+- id: qp_aipm_11
+  title: AI Meeting Summarizer Action Item Extraction
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - evaluation
+  - productivity
+  difficulty: fresher
+  text: Design an evaluation rubric and test dataset to measure the correctness and
+    completeness of action items extracted by an LLM from meeting transcripts.
+  source_type: synthesized
+  source_note: LLM evaluation benchmark design
+  active: false
+- id: qp_aipm_12
+  title: Dynamic Prompt Caching & LLM Cost Reduction
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  - unit_economics
+  difficulty: fresher
+  text: Your generative AI feature costs $0.08 per query, making gross margins negative.
+    How do you use semantic caching, prompt pruning, and smaller model routing to
+    cut cost by 70%?
+  source_type: synthesized
+  source_note: LLM cost engineering
+  active: false
+- id: qp_aipm_13
+  title: AI Resume Screener Bias Mitigation
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - fairness
+  - ethics
+  difficulty: fresher
+  text: An ML model that ranks job applicants scores male-dominated universities higher.
+    What algorithmic and product safeguards do you introduce?
+  source_type: synthesized
+  source_note: Algorithmic bias audit & fairness
+  active: false
+- id: qp_aipm_14
+  title: Human Feedback Flywheel for AI Image Editing
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - human_in_the_loop
+  - engagement
+  difficulty: fresher
+  text: Design user interactions (undo, mask edit, thumbs down) in a generative image
+    app that naturally produce high-quality training pairs without survey fatigue.
+  source_type: synthesized
+  source_note: Implicit feedback loop design
+  active: false
+- id: qp_aipm_15
+  title: Edge ML vs Cloud Inference in Smart Security Cameras
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - latency_cost_accuracy
+  - privacy
+  difficulty: fresher
+  text: Should smart doorbell facial recognition run on-device (low latency, high
+    device cost) or in cloud (high recurring cost, network dependent)? How do you
+    decide?
+  source_type: synthesized
+  source_note: Edge vs Cloud AI architecture
+  active: false
+- id: qp_aipm_16
+  title: LLM Guardrails for Prompt Injection in Enterprise
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - security
+  - technical_acumen
+  difficulty: fresher
+  text: An enterprise AI search assistant connects to internal databases. How do you
+    prevent indirect prompt injection from malicious shared documents?
+  source_type: synthesized
+  source_note: Prompt injection defenses
+  active: false
+- id: qp_aipm_17
+  title: AI Translation Slang & Idiom Accuracy
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - evaluation
+  - localization
+  difficulty: fresher
+  text: Design a benchmark to evaluate whether an AI translation engine correctly
+    localizes cultural idioms rather than translating literally.
+  source_type: synthesized
+  source_note: Domain-specific model eval
+  active: false
+- id: qp_aipm_18
+  title: RAG Chunking Strategy for Technical Manuals
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - search
+  - information_retrieval
+  difficulty: fresher
+  text: You are building a RAG assistant over 1,000-page engineering manuals with
+    complex tables and diagrams. What chunking and indexing strategy do you recommend?
+  source_type: synthesized
+  source_note: RAG indexing architecture
+  active: false
+- id: qp_aipm_19
+  title: AI Copilot Undo & Revert UX
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - user_empathy
+  - productivity
+  difficulty: fresher
+  text: When an AI coding assistant refactors 50 lines of code across 3 files, how
+    should the IDE present diffs and allow atomic revert?
+  source_type: synthesized
+  source_note: AI interaction design
+  active: false
+- id: qp_aipm_20
+  title: Model Drift Detection in Credit Scoring
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - metrics
+  - machine_learning
+  - fintech
+  difficulty: fresher
+  text: Macroeconomic inflation causes a loan default prediction model's input feature
+    distributions to shift. How do you detect and respond to model drift?
+  source_type: synthesized
+  source_note: MLOps & drift monitoring
+  active: false
+- id: qp_aipm_21
+  title: AI Nutrition Coach Calorie Estimation Trust
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - user_empathy
+  - ai_product_sense
+  difficulty: fresher
+  text: An AI app estimates meal calories from food photos with a +/-25% variance.
+    How do you communicate uncertainty in the UI to prevent user frustration?
+  source_type: synthesized
+  source_note: Uncertainty communication in AI
+  active: false
+- id: qp_aipm_22
+  title: Fine-Tuning vs Few-Shot Prompting Decision
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - tradeoffs
+  - latency_cost_accuracy
+  difficulty: fresher
+  text: Your team wants to specialize an LLM for customer ticket classification across
+    200 categories. When is fine-tuning justified over RAG + few-shot prompting?
+  source_type: synthesized
+  source_note: Model customization strategy
+  active: false
+- id: qp_aipm_23
+  title: AI Search Hallucinated URL Prevention
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - hallucination_mitigation
+  - trust_and_safety
+  - search
+  difficulty: fresher
+  text: An AI search engine frequently invents nonexistent URLs in its markdown summaries.
+    How do you architect a post-generation verification step?
+  source_type: synthesized
+  source_note: Output schema & link verification
+  active: false
+- id: qp_aipm_24
+  title: Autonomous Vehicle Disengagement Metric
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - metrics
+  - safety
+  - machine_learning
+  difficulty: fresher
+  text: Why is 'Miles per Disengagement' a flawed metric for autonomous driving safety,
+    and what composite metrics would you track instead?
+  source_type: synthesized
+  source_note: AI safety metrics critique
+  active: false
+- id: qp_aipm_25
+  title: AI Voice Agent Interruption Handling
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - latency_cost_accuracy
+  - voice_ux
+  difficulty: fresher
+  text: In a conversational voice bot, how do you handle user barge-in (interruption)
+    with low latency while avoiding false cut-offs from ambient noise?
+  source_type: synthesized
+  source_note: Voice AI interaction mechanics
+  active: false
+- id: qp_aipm_26
+  title: Active Learning Selection for Medical Imaging
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - machine_learning
+  - healthcare
+  difficulty: fresher
+  text: Radiologists can only annotate 500 X-rays per week out of 50,000. How do you
+    select the most informative samples for model fine-tuning?
+  source_type: synthesized
+  source_note: Active learning data sampling
+  active: false
+- id: qp_aipm_27
+  title: LLM Red-Teaming for Brand Safety
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - security
+  - adversarial
+  difficulty: fresher
+  text: How would you design a red-teaming adversarial testing suite before launching
+    a public conversational AI for a consumer brand?
+  source_type: synthesized
+  source_note: Adversarial evaluation protocol
+  active: false
+- id: qp_aipm_28
+  title: Generative AI Copyright Risk Filtering
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - legal_compliance
+  - ethics
+  difficulty: fresher
+  text: Design a real-time output filter that prevents an AI music generation tool
+    from reproducing copyrighted melodies.
+  source_type: synthesized
+  source_note: Intellectual property safeguards
+  active: false
+- id: qp_aipm_29
+  title: Federated Learning for Keyboard Next-Word Prediction
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - privacy
+  - machine_learning
+  difficulty: fresher
+  text: Explain why federated learning is used for smartphone keyboard suggestion
+    models and what telemetry tradeoffs it introduces.
+  source_type: synthesized
+  source_note: Privacy-preserving ML
+  active: false
+- id: qp_aipm_30
+  title: Multi-Agent Workflow Orchestration vs Monolithic LLM
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - tradeoffs
+  - ai_product_sense
+  difficulty: fresher
+  text: When should an AI travel assistant use a multi-agent architecture (flight
+    agent + hotel agent + orchestrator) vs a single comprehensive prompt?
+  source_type: synthesized
+  source_note: Multi-agent systems architecture
+  active: false
+- id: qp_aipm_31
+  title: AI Math Tutor Socratic Guidance vs Answer Giving
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - edtech
+  - guardrails
+  difficulty: fresher
+  text: How do you constrain an LLM math tutor to guide students with Socratic hints
+    rather than immediately blurting out the solution?
+  source_type: synthesized
+  source_note: Behavioral prompt constraints
+  active: false
+- id: qp_aipm_32
+  title: Small SLM on Device vs Large Frontier Model
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  - tradeoffs
+  difficulty: fresher
+  text: When is a 3B parameter small language model on a user's phone preferable to
+    calling a 70B frontier cloud model?
+  source_type: synthesized
+  source_note: Model tier selection criteria
+  active: false
+- id: qp_aipm_33
+  title: Multi-Modal Document Layout Understanding
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - computer_vision
+  - information_retrieval
+  difficulty: fresher
+  text: An invoice processing AI fails on two-column layouts when using text-only
+    OCR. How do vision-language models solve spatial reasoning?
+  source_type: synthesized
+  source_note: Vision-language OCR architectures
+  active: false
+- id: qp_aipm_34
+  title: Recommendation Diversity vs Relevance Filter Bubble
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - ethics
+  - marketplace_dynamics
+  difficulty: fresher
+  text: A video recommendation engine keeps showing narrower content to engaged users.
+    How do you introduce diversity serendipity metrics?
+  source_type: synthesized
+  source_note: Serendipity & filter bubbles
+  active: false
+- id: qp_aipm_35
+  title: AI Product Telemetry Without Privacy Violations
+  type: question_pattern
+  role: ai_pm
+  competency_tags:
+  - privacy
+  - data_strategy
+  - metrics
+  difficulty: fresher
+  text: How do you collect actionable model performance metrics from users without
+    logging sensitive personal prompt inputs?
+  source_type: synthesized
+  source_note: Privacy-preserving telemetry
+  active: false

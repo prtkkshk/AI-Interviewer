@@ -1,0 +1,496 @@
+- id: ca_case_01
+  title: Marketplace Supply Shock on Rainy Days
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - metrics
+  difficulty: fresher
+  text: 'Context: Ride-hailing platform experiences a 40% surge in rider ride requests
+    during rain storms, but completed rides drop by 25%. Escalating constraints: Drivers
+    log off due to hazardous road conditions and traffic congestion. Solution space:
+    Dynamic surge multiplier caps, driver safety guarantees, and batch pickup hubs.'
+  source_type: synthesized
+  source_note: Two-sided supply shock archetype
+  active: false
+- id: ca_case_02
+  title: E-Commerce Checkout Latency Regression
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - metrics
+  - execution
+  difficulty: fresher
+  text: 'Context: Conversion drops 12% across mobile web checkouts. Diagnostic clues:
+    API response time on the payment gateway increased by 800ms due to a 3D-Secure
+    third-party timeout bug affecting Android devices. Resolution: Graceful fallback
+    and automated circuit-breaker routing.'
+  source_type: synthesized
+  source_note: Funnel latency regression archetype
+  active: false
+- id: ca_case_03
+  title: SaaS Freemium Activation Cliff
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - growth
+  - product_led_growth
+  difficulty: fresher
+  text: 'Context: Signups for a collaborative whiteboard tool increase 50% from a
+    viral marketing campaign, but Day-7 retention drops from 28% to 9%. Root cause:
+    Campaign attracted single-player hobbyists who never invite team members. Intervention:
+    Targeted onboarding fork based on signup intent.'
+  source_type: synthesized
+  source_note: Acquisition quality mismatch archetype
+  active: false
+- id: ca_case_04
+  title: AI Support Chatbot Hallucination Outage
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - hallucination_mitigation
+  difficulty: fresher
+  text: 'Context: A newly launched airline support chatbot tells passengers that canceled
+    flights are eligible for 300% cash refunds. Root cause: Model retrieved an outdated
+    internal draft policy memo from unindexed vector storage. Intervention: Strict
+    RAG source filtering and programmatic verification.'
+  source_type: synthesized
+  source_note: RAG grounding failure archetype
+  active: false
+- id: ca_case_05
+  title: Search Engine Personalization Filter Bubble
+  type: case_archetype
+  role: both
+  competency_tags:
+  - search
+  - ai_product_sense
+  difficulty: fresher
+  text: 'Context: A news feed algorithm increases short-term engagement by 18%, but
+    long-term 90-day retention drops 14%. Diagnostic: Users are trapped in repetitive
+    single-topic echo chambers. Resolution: Serendipity injection and diversity ranking
+    constraints.'
+  source_type: synthesized
+  source_note: Filter bubble degradation archetype
+  active: false
+- id: ca_case_06
+  title: Food Delivery Courier Batching Delays
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - operations
+  difficulty: fresher
+  text: 'Context: Courier order batching algorithm triples courier earnings but cold
+    food complaints rise by 35%. Tradeoff: Balancing courier route efficiency against
+    customer delivery temperature and freshness.'
+  source_type: synthesized
+  source_note: Operations vs customer satisfaction tradeoff
+  active: false
+- id: ca_case_07
+  title: Fintech Fraud False Positive Wave
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - precision_recall
+  - trust_and_safety
+  difficulty: fresher
+  text: 'Context: An updated ML fraud model blocks $2M in fraudulent transactions
+    but inadvertently locks 5,000 legitimate VIP traveler accounts. Resolution: Real-time
+    risk step-up authentication (SMS/App push) instead of hard account locks.'
+  source_type: synthesized
+  source_note: Classifier precision/recall shock
+  active: false
+- id: ca_case_08
+  title: Social Video App Cold-Start Churn
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - growth
+  - personalization
+  difficulty: fresher
+  text: 'Context: 60% of new users who download a short-form video app close it within
+    90 seconds without liking or following any accounts. Intervention: Accelerated
+    zero-click initial feed curation using geo-trending content.'
+  source_type: synthesized
+  source_note: Cold-start engagement drop
+  active: false
+- id: ca_case_09
+  title: Streaming Video Bitrate Degradation
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - technical_acumen
+  - metrics
+  difficulty: fresher
+  text: 'Context: Video buffering events increase 4x in emerging markets following
+    an update to the adaptive bitrate algorithm. Root cause: CDN edge servers in those
+    regions lacked cached low-resolution ladder files.'
+  source_type: synthesized
+  source_note: Infrastructure edge-case archetype
+  active: false
+- id: ca_case_10
+  title: AI Code Assistant Latency Spikes
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: 'Context: AI code completion acceptance drops 50% when cloud server load increases
+    p95 latency from 90ms to 320ms. Developers type faster than the suggestion can
+    appear. Resolution: Speculative decoding and local client caching.'
+  source_type: synthesized
+  source_note: Latency sensitivity in real-time AI
+  active: false
+- id: ca_case_11
+  title: B2B SaaS Workspace Permission Leak
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - security
+  - b2b
+  difficulty: fresher
+  text: 'Context: Enterprise customer discovers that external contractors can view
+    internal project roadmaps due to default permissive sharing. Resolution: Strict
+    workspace boundaries, admin audit logs, and principle of least privilege defaults.'
+  source_type: synthesized
+  source_note: Enterprise security and governance
+  active: false
+- id: ca_case_12
+  title: Micro-Mobility Battery Depletion Dead-Zones
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - operations
+  - iot
+  difficulty: fresher
+  text: 'Context: 30% of electric scooters in a downtown metro area run out of battery
+    before evening rush hour. Resolution: Dynamic bounty incentives for gig-chargers
+    and midday rebalancing trucks.'
+  source_type: synthesized
+  source_note: Physical asset lifecycle operations
+  active: false
+- id: ca_case_13
+  title: Medical AI Diagnostic Model Shift
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - machine_learning
+  - healthcare
+  difficulty: fresher
+  text: 'Context: A skin lesion classifier trained on clinical studio cameras drops
+    40% in sensitivity when evaluated on smartphone cameras with varying lighting.
+    Resolution: Data augmentation, color normalization, and user capture guidance
+    UI.'
+  source_type: synthesized
+  source_note: Domain shift in computer vision
+  active: false
+- id: ca_case_14
+  title: Marketplace Buyer-Seller Disintermediation
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - monetization
+  difficulty: fresher
+  text: 'Context: Home cleaning platform loses 50% of repeat bookings as clients and
+    cleaners exchange phone numbers to bypass the 20% platform fee. Resolution: Value-added
+    insurance, seamless scheduling, and tiered loyalty discounts.'
+  source_type: synthesized
+  source_note: Marketplace leak and disintermediation
+  active: false
+- id: ca_case_15
+  title: LLM Customer Service Tone Escalation
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - ethics
+  difficulty: fresher
+  text: 'Context: An AI debt collection chatbot uses increasingly aggressive language
+    when frustrated debtors refuse payment. Resolution: Hard prompt behavioral constraints,
+    sentiment analysis guardrails, and immediate human escalation.'
+  source_type: synthesized
+  source_note: Conversational AI safety failure
+  active: false
+- id: ca_case_16
+  title: Podcast Audio Ad Volume Normalization
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  difficulty: fresher
+  text: 'Context: User churn spikes due to audio advertisements playing at 15dB higher
+    volume than the podcast content. Resolution: Server-side audio loudness normalization
+    (LUFS standards) before ad insertion.'
+  source_type: synthesized
+  source_note: Audio UX friction archetype
+  active: false
+- id: ca_case_17
+  title: Subscription App App Store Price Hike
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - monetization
+  - strategy
+  difficulty: fresher
+  text: 'Context: Apple increases App Store tier pricing by 20% in international markets.
+    Churn spikes 15% on renewals. Resolution: Granular localized pricing adjustments
+    and web billing incentives.'
+  source_type: synthesized
+  source_note: Platform policy shock archetype
+  active: false
+- id: ca_case_18
+  title: AI Translation Jargon Failure in Legal Tech
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - evaluation
+  difficulty: fresher
+  text: 'Context: Multi-lingual contract translation tool translates legal terms of
+    art literally, changing contract liability meanings. Resolution: Domain-specific
+    glossary injection and human legal specialist review loops.'
+  source_type: synthesized
+  source_note: Domain terminology failure
+  active: false
+- id: ca_case_19
+  title: EdTech Gamification Fatigue
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - engagement
+  - habit_formation
+  difficulty: fresher
+  text: 'Context: A streak-based language learning app sees users panic-quit after
+    losing a 100-day streak. Resolution: Streak freeze tokens, weekend pauses, and
+    restorative challenge quests.'
+  source_type: synthesized
+  source_note: Gamification negative externalities
+  active: false
+- id: ca_case_20
+  title: Smart Home Device Firmware Brick
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - iot
+  - execution
+  difficulty: fresher
+  text: 'Context: An automated OTA firmware update bricks 2% of smart door locks during
+    an overnight rollout. Resolution: Phased canary deployments (1% -> 5% -> 25%),
+    automatic A/B partition rollback, and emergency customer support hotlines.'
+  source_type: synthesized
+  source_note: Hardware OTA deployment failure
+  active: false
+- id: ca_case_21
+  title: AI Image Generator Brand Logo Infringement
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - legal_compliance
+  difficulty: fresher
+  text: 'Context: Enterprise marketing users accidentally generate protected corporate
+    logos in AI advertising creatives. Resolution: Real-time visual similarity search
+    against trademark databases and prompt keyword blocks.'
+  source_type: synthesized
+  source_note: Intellectual property risk archetype
+  active: false
+- id: ca_case_22
+  title: Freelancer Platform Bid Spam
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - trust_and_safety
+  difficulty: fresher
+  text: 'Context: Software clients receive 100+ low-quality automated AI-generated
+    proposals within 5 minutes of posting a project, drowning out qualified freelancers.
+    Resolution: Proposal submission credits and client screening questions.'
+  source_type: synthesized
+  source_note: AI-generated spam flooding
+  active: false
+- id: ca_case_23
+  title: Fitness Wearable Sleep Tracking Anomaly
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - metrics
+  - user_empathy
+  difficulty: fresher
+  text: 'Context: A wearable sleep tracker records 2 hours less deep sleep after a
+    sensor algorithm update, causing widespread customer panic. Resolution: Transparent
+    release notes, user education, and longitudinal metric smoothing.'
+  source_type: synthesized
+  source_note: Sensor metric shift communication
+  active: false
+- id: ca_case_24
+  title: Autonomous Delivery Robot Navigation Hangs
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - iot
+  - machine_learning
+  difficulty: fresher
+  text: 'Context: Sidewalk delivery robots stop in place and freeze when encountering
+    construction cones and unexpected pedestrian crowds. Resolution: Remote teleoperation
+    takeover and edge visual recovery routines.'
+  source_type: synthesized
+  source_note: Edge robotics failure mode
+  active: false
+- id: ca_case_25
+  title: B2B SaaS API Rate Limit Throttling Outage
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - technical_acumen
+  - b2b
+  difficulty: fresher
+  text: 'Context: An enterprise client''s automated payroll sync fails because they
+    hit an unannounced API rate limit of 100 req/sec. Resolution: Dynamic tier limits,
+    retry-after headers, and proactive webhook usage alerts.'
+  source_type: synthesized
+  source_note: API platform governance
+  active: false
+- id: ca_case_26
+  title: Social App Notification Spam Backlash
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - metrics
+  - growth
+  difficulty: fresher
+  text: 'Context: Growth team doubles push notifications to hit quarterly MAU targets;
+    app uninstalls increase by 45%. Resolution: Notification relevance scoring and
+    user-controlled digest frequency.'
+  source_type: synthesized
+  source_note: Growth short-termism backlash
+  active: false
+- id: ca_case_27
+  title: AI Resume Parser Multi-Column Blindness
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - computer_vision
+  - document_processing
+  difficulty: fresher
+  text: 'Context: ATS resume parser merges text across two-column resumes, jumbling
+    candidate work history and education. Resolution: Vision-language document layout
+    parsing and candidate review screens.'
+  source_type: synthesized
+  source_note: Document layout extraction failure
+  active: false
+- id: ca_case_28
+  title: Ride-Hailing Driver Destination Blindness
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - tradeoffs
+  difficulty: fresher
+  text: 'Context: Drivers refuse short trips when destination is hidden; passengers
+    wait 25 minutes for rides. Resolution: Upfront fare and destination transparency
+    paired with driver completion rate incentives.'
+  source_type: synthesized
+  source_note: Marketplace transparency tradeoff
+  active: false
+- id: ca_case_29
+  title: Enterprise Search Stale Indexing
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - search
+  - technical_acumen
+  difficulty: fresher
+  text: 'Context: Employees search for company policy documents and retrieve deleted
+    2021 versions instead of the 2026 revisions. Resolution: Real-time document update
+    webhooks and recency ranking decay.'
+  source_type: synthesized
+  source_note: Search freshness and index staleness
+  active: false
+- id: ca_case_30
+  title: AI Meeting Note Speaker Attribution Errors
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - audio_ml
+  - ai_product_sense
+  difficulty: fresher
+  text: 'Context: AI transcription tool attributes a CFO''s confidential budget comment
+    to a junior engineer in the shared meeting summary. Resolution: Voiceprint biometric
+    enrollment and human confirmation UI for sensitive statements.'
+  source_type: synthesized
+  source_note: Voice diarization error consequences
+  active: false
+- id: ca_case_31
+  title: E-Commerce Cart Abandonment Email Cannibalization
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - growth
+  - monetization
+  difficulty: fresher
+  text: 'Context: Savvy shoppers intentionally abandon carts to wait for an automated
+    15% discount email 2 hours later. Resolution: Personalized dynamic discounts restricted
+    to first-time shoppers and high-intent margin items.'
+  source_type: synthesized
+  source_note: Discount gaming behavior
+  active: false
+- id: ca_case_32
+  title: Cloud Infrastructure Cost Runaway in Generative AI
+  type: case_archetype
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - unit_economics
+  difficulty: fresher
+  text: 'Context: A free trial of an AI video storyboard app consumes $50,000 in GPU
+    cloud compute in 72 hours due to unmetered video generation. Resolution: Token
+    quotas, queue concurrency limits, and credit card pre-authorization.'
+  source_type: synthesized
+  source_note: AI cloud cost control
+  active: false
+- id: ca_case_33
+  title: Dating App Gender Ratio Imbalance
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - social_dynamics
+  difficulty: fresher
+  text: 'Context: A dating app has an 80:20 male-to-female ratio, leading to poor
+    match rates and high churn on both sides. Resolution: Asymmetrical messaging mechanics,
+    verified profile badges, and female-first UX design.'
+  source_type: synthesized
+  source_note: Demographic imbalance in social apps
+  active: false
+- id: ca_case_34
+  title: Local Service Contractor Fake Lead Complaints
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - monetization
+  difficulty: fresher
+  text: 'Context: Plumbers pay $40 per lead on a home services app, but 35% of homeowner
+    phone numbers are disconnected or spam. Resolution: Verified phone OTP checks
+    and instant lead refund dispute portals.'
+  source_type: synthesized
+  source_note: Pay-per-lead quality assurance
+  active: false
+- id: ca_case_35
+  title: Medical Telehealth Prescription Verification
+  type: case_archetype
+  role: pm
+  competency_tags:
+  - healthcare
+  - compliance
+  difficulty: fresher
+  text: 'Context: Telehealth doctors prescribe controlled substances without verifying
+    state pharmacy board licenses. Resolution: Real-time National Provider Identifier
+    (NPI) integration and cross-state prescription compliance blocks.'
+  source_type: synthesized
+  source_note: High-stakes healthcare compliance
+  active: false

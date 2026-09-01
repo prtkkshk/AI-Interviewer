@@ -1,0 +1,44 @@
+role: pm
+mode: product_sense
+questions:
+- id: pm_ps_001
+  competency: problem_framing
+  text: How would you design a physical alarm clock for someone who is completely
+    deaf?
+- id: pm_ps_002
+  competency: user_understanding
+  text: Imagine you are building a grocery delivery app exclusively for elderly users.
+    What are the key differences compared to an app like Instacart?
+- id: pm_ps_003
+  competency: prioritization_logic
+  text: You are the PM for Spotify podcast discovery. You can either build a social
+    feed of what friends are listening to, or an AI-based personal recommendation
+    engine. How do you choose?
+- id: pm_ps_004
+  competency: tradeoff_awareness
+  text: If we were to remove the "like" button from Twitter/X completely, what would
+    happen? Walk me through the pros and cons.
+- id: pm_ps_005
+  competency: structure
+  text: How would you improve the experience of finding a parking spot in a crowded
+    city?
+- id: pm_ps_006
+  competency: reasoning
+  text: Design a system to prevent users from sharing their Netflix passwords. What
+    is the right balance between security and user friction?
+- id: pm_ps_007
+  competency: problem_framing
+  text: A major airline wants to improve the baggage claim experience. How would you
+    approach this problem?
+- id: pm_ps_008
+  competency: user_understanding
+  text: How would you design a smart refrigerator for a shared college dorm?
+- id: pm_ps_009
+  competency: tradeoff_awareness
+  text: You are designing an emergency SOS feature for a smartwatch. Should it trigger
+    automatically if it detects a fall, or always require user confirmation?
+- id: pm_ps_010
+  competency: prioritization_logic
+  text: Your team is building a new fitness app. You have resources to build either
+    Apple Watch integration or social leaderboards for v1. Walk me through your decision
+    process.

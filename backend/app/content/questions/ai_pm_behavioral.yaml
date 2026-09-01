@@ -1,0 +1,35 @@
+role: ai_pm
+mode: behavioral
+questions:
+- id: ai_beh_001
+  competency: evidence
+  text: Tell me about a time you had to explain a complex technical concept (like
+    ML/AI) to a non-technical stakeholder.
+- id: ai_beh_002
+  competency: impact
+  text: Describe a time you worked on a project involving data or machine learning.
+    What was your role and the outcome?
+- id: ai_beh_003
+  competency: communication
+  text: Tell me about a time you disagreed with an engineer or data scientist on a
+    technical approach. How did you resolve it?
+- id: ai_beh_004
+  competency: ai_feasibility_awareness
+  text: Have you ever had to dial back the scope of a feature because the technology
+    wasn't ready or reliable enough? Walk me through it.
+- id: ai_beh_005
+  competency: structure
+  text: Tell me about a time you had to define success for a project where the outcomes
+    were inherently uncertain or probabilistic.
+- id: ai_beh_006
+  competency: specificity
+  text: Describe a situation where you had to manage expectations around a highly
+    anticipated feature.
+- id: ai_beh_007
+  competency: evidence
+  text: Tell me about a time you identified a flaw in a process or system and fixed
+    it.
+- id: ai_beh_008
+  competency: impact
+  text: Give an example of a time you successfully delivered a project despite significant
+    ambiguity.

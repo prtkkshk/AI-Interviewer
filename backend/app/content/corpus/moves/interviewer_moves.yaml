@@ -1,0 +1,681 @@
+- id: im_move_01
+  title: Probe Unstated User Persona Assumptions
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  difficulty: fresher
+  text: 'When a candidate immediately jumps to proposing a feature without defining
+    who the target user is, ask: ''Who specifically is experiencing this problem,
+    and why are existing alternatives failing them?'''
+  source_type: synthesized
+  source_note: Technique for challenging missing persona foundation
+  active: false
+- id: im_move_02
+  title: Challenge Optimistic Unit Economics
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - monetization
+  - unit_economics
+  - tradeoffs
+  difficulty: fresher
+  text: 'When a candidate proposes a high-cost operational solution (e.g. white-glove
+    manual inspection), challenge: ''How does this scale unit economics if your average
+    transaction value is only $15?'''
+  source_type: synthesized
+  source_note: Testing financial and scaling realism
+  active: false
+- id: im_move_03
+  title: Isolate Root Cause from Correlated Noise
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - problem_solving
+  difficulty: fresher
+  text: 'When a candidate lists 5 unrelated hypotheses for a metric drop, press: ''If
+    you could only look at one chart or segment first to prove or disprove your primary
+    hypothesis, what would it be?'''
+  source_type: synthesized
+  source_note: Focusing diagnostic clarity
+  active: false
+- id: im_move_04
+  title: Test Secondary Metric Tradeoffs
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - tradeoffs
+  - experimentation
+  difficulty: fresher
+  text: 'When a candidate declares an A/B test a clear winner based solely on click-through
+    rate, push back: ''What secondary guardrail metric could be silently degrading
+    while CTR is rising?'''
+  source_type: synthesized
+  source_note: Testing guardrail awareness
+  active: false
+- id: im_move_05
+  title: Demand Concrete MVP Scope Boundary
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - execution
+  - prioritization
+  difficulty: fresher
+  text: 'When a candidate describes a massive multi-quarter vision, interrupt: ''What
+    is the absolute minimum you would ship to 100 users in 2 weeks to validate your
+    riskiest assumption?'''
+  source_type: synthesized
+  source_note: Cutting to MVP essentials
+  active: false
+- id: im_move_06
+  title: Redirect Generic Vague Answers
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - structure
+  - communication
+  difficulty: fresher
+  text: 'When a candidate offers generic buzzwords (''we will use AI and data to optimize
+    user engagement''), redirect: ''Can you give me a specific, concrete example of
+    how that works from the user''s perspective?'''
+  source_type: synthesized
+  source_note: Enforcing specificity
+  active: false
+- id: im_move_07
+  title: STAR Probing on Behavioral Stories
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - behavioral
+  - communication
+  difficulty: fresher
+  text: 'When a candidate describes a team project using ''we'', probe for individual
+    agency: ''What was your specific individual contribution, and what decision did
+    you personally make that altered the outcome?'''
+  source_type: synthesized
+  source_note: Isolating personal ownership
+  active: false
+- id: im_move_08
+  title: Check Counter-Metrics on Gaming Risks
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - guardrails
+  difficulty: fresher
+  text: 'When a candidate sets an aggressive target for customer support response
+    time, ask: ''How could agents game this metric, and what counter-metric prevents
+    that behavior?'''
+  source_type: synthesized
+  source_note: Metric gaming safeguards
+  active: false
+- id: im_move_09
+  title: Probe Technical Feasibility Limits
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - technical_acumen
+  - latency_cost_accuracy
+  difficulty: fresher
+  text: 'When a candidate assumes instant real-time frontier LLM reasoning on mobile
+    devices, challenge: ''What are the latency and connectivity constraints of running
+    that model on edge hardware?'''
+  source_type: synthesized
+  source_note: Testing technical reality
+  active: false
+- id: im_move_10
+  title: Challenge Precision vs Recall Calibration
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - precision_recall
+  - tradeoffs
+  difficulty: fresher
+  text: 'When a candidate optimizes an automated fraud filter for 100% recall, ask:
+    ''What happens to honest VIP users if your false positive rate is 5% during Black
+    Friday?'''
+  source_type: synthesized
+  source_note: Evaluating business impact of classifier errors
+  active: false
+- id: im_move_11
+  title: Test Hallucination Safeguard Robustness
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - hallucination_mitigation
+  - trust_and_safety
+  difficulty: fresher
+  text: 'When a candidate relies solely on system prompt instructions to prevent hallucinations,
+    challenge: ''Prompts alone cannot guarantee factual accuracy. What programmatic
+    or retrieval verification layer enforces this in production?'''
+  source_type: synthesized
+  source_note: Probing safety architectures
+  active: false
+- id: im_move_12
+  title: De-Escalate After Floundering Streak
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - communication
+  - fairness
+  difficulty: fresher
+  text: 'When a candidate visibly struggles across two consecutive turns, pivot to
+    a collaborative grounding question: ''Let''s step back and look at the core user
+    need. What is the main outcome they are trying to achieve?'''
+  source_type: synthesized
+  source_note: Fairness and de-escalation protocol
+  active: false
+- id: im_move_13
+  title: Press on User Segmentation Nuance
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  difficulty: fresher
+  text: 'When a candidate segments users by demographics alone (e.g. ''18-25 year
+    olds''), push: ''What behavioral trigger or intent differentiates users who convert
+    from those who bounce, regardless of age?'''
+  source_type: synthesized
+  source_note: Behavioral vs demographic segmentation
+  active: false
+- id: im_move_14
+  title: Test Discontinuation & Deprecation Strategy
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - execution
+  - stakeholder_management
+  difficulty: fresher
+  text: 'When discussing legacy feature debt, ask: ''How would you measure whether
+    it is safe to turn off a feature used by only 1% of total users?'''
+  source_type: synthesized
+  source_note: Feature sunsetting rigor
+  active: false
+- id: im_move_15
+  title: Probe Cold-Start Mitigation in Recommenders
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - machine_learning
+  - growth
+  difficulty: fresher
+  text: 'When a candidate proposes a collaborative filtering engine, challenge: ''How
+    does your algorithm provide relevant recommendations to a brand-new user on their
+    very first session?'''
+  source_type: synthesized
+  source_note: Cold-start testing
+  active: false
+- id: im_move_16
+  title: Verify Metric Calculation Clarity
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - analytical_rigor
+  difficulty: fresher
+  text: 'When a candidate proposes ''Engagement'' as their primary metric, stop and
+    ask: ''Define engagement as a strict mathematical formula: what is in the numerator
+    and what is in the denominator?'''
+  source_type: synthesized
+  source_note: Formula precision check
+  active: false
+- id: im_move_17
+  title: Test Privacy Safeguards in Data Logging
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - privacy
+  - security
+  difficulty: fresher
+  text: 'When a candidate suggests logging raw user inputs to improve models, ask:
+    ''How do you ensure GDPR and PII compliance before user messages enter training
+    pipelines?'''
+  source_type: synthesized
+  source_note: Data privacy compliance probing
+  active: false
+- id: im_move_18
+  title: Probe Tradeoff Between Speed and Quality
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - prioritization
+  - execution
+  difficulty: fresher
+  text: 'When facing an aggressive launch deadline, ask: ''If you have to cut 40%
+    of the scope to make the marketing launch date, what do you keep and what do you
+    drop?'''
+  source_type: synthesized
+  source_note: Forced ranking and scope cutting
+  active: false
+- id: im_move_19
+  title: Test Human Reviewer Bottleneck Scaling
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - human_in_the_loop
+  - unit_economics
+  difficulty: fresher
+  text: 'When a candidate suggests human review for uncertain AI predictions, ask:
+    ''If traffic spikes 10x overnight, how does your human review queue handle the
+    load without breaking SLAs?'''
+  source_type: synthesized
+  source_note: Scaling operational bottlenecks
+  active: false
+- id: im_move_20
+  title: Challenge A/B Test Peeking Bias
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - experimentation
+  - analytical_rigor
+  difficulty: fresher
+  text: 'When a candidate says they check the A/B test dashboard every morning and
+    stop when p < 0.05, challenge: ''Why does early stopping inflate false positive
+    rates, and what should you do instead?'''
+  source_type: synthesized
+  source_note: Statistical validity check
+  active: false
+- id: im_move_21
+  title: Probe Edge-Case Failure Modes
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - product_sense
+  - execution
+  difficulty: fresher
+  text: 'When a candidate describes a smooth happy-path user flow, interrupt: ''What
+    is the most likely edge-case where this flow breaks, and what does the error recovery
+    state look like?'''
+  source_type: synthesized
+  source_note: Error state and edge-case design
+  active: false
+- id: im_move_22
+  title: Test Incentive Alignment in Marketplaces
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - strategy
+  difficulty: fresher
+  text: 'When a candidate proposes a policy favorable to buyers but punitive to sellers,
+    ask: ''How do you prevent high-volume sellers from defecting to your primary competitor?'''
+  source_type: synthesized
+  source_note: Marketplace stakeholder balance
+  active: false
+- id: im_move_23
+  title: Probe Model Drift Monitoring Plan
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - mlops
+  - metrics
+  difficulty: fresher
+  text: 'When deploying a production ML model, ask: ''What automated alerting triggers
+    a model rollback or retraining alert after deployment?'''
+  source_type: synthesized
+  source_note: ML observability
+  active: false
+- id: im_move_24
+  title: Challenge Feature Feasibility without Dependencies
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - execution
+  - technical_acumen
+  difficulty: fresher
+  text: 'When a candidate assumes third-party partner integration is trivial, ask:
+    ''What is your fallback plan if the external partner API has a 500ms latency and
+    99.0% uptime SLA?'''
+  source_type: synthesized
+  source_note: Dependency risk management
+  active: false
+- id: im_move_25
+  title: Probe Qualitative User Research Methods
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - user_empathy
+  - product_sense
+  difficulty: fresher
+  text: 'When quantitative data is ambiguous, ask: ''How would you structure a 5-person
+    user interview study to uncover the emotional blocker behind this drop-off?'''
+  source_type: synthesized
+  source_note: Qualitative research design
+  active: false
+- id: im_move_26
+  title: Test Confidence Interval Interpretation
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - analytical_rigor
+  difficulty: fresher
+  text: 'When an A/B test shows +2% conversion with a 95% confidence interval of [-0.5%,
+    +4.5%], ask: ''Would you ship this feature? Explain the statistical risk.'''
+  source_type: synthesized
+  source_note: Interpreting confidence intervals
+  active: false
+- id: im_move_27
+  title: Probe Data Flywheel Authenticity
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - competitive_moats
+  difficulty: fresher
+  text: 'When a candidate claims ''more data will make our AI better'', ask: ''Specifically
+    what new signal does user interaction generate that public open-source datasets
+    lack?'''
+  source_type: synthesized
+  source_note: Challenging generic data flywheel claims
+  active: false
+- id: im_move_28
+  title: Test Multilingual & Localization Awareness
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - accessibility
+  - product_sense
+  difficulty: fresher
+  text: 'When expanding a product globally, ask: ''What cultural assumptions in your
+    US-based checkout flow fail in Southeast Asian markets?'''
+  source_type: synthesized
+  source_note: Internationalization nuances
+  active: false
+- id: im_move_29
+  title: Probe Feedback Loop Ergonomics in AI
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - human_in_the_loop
+  - ai_product_sense
+  difficulty: fresher
+  text: 'When designing AI copilot interactions, ask: ''How do you capture user corrections
+    without adding annoying popup survey modals to their workflow?'''
+  source_type: synthesized
+  source_note: Implicit UX feedback
+  active: false
+- id: im_move_30
+  title: Challenge Sunk Cost Bias in Stalled Projects
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - prioritization
+  - leadership
+  difficulty: fresher
+  text: 'When a feature has been in development for 6 months with underwhelming beta
+    metrics, ask: ''Under what specific conditions do you make the call to kill the
+    project entirely?'''
+  source_type: synthesized
+  source_note: Killing failing features
+  active: false
+- id: im_move_31
+  title: Test Cost of Delay Calculations
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - prioritization
+  - tradeoffs
+  difficulty: fresher
+  text: 'When two critical features compete for one team, ask: ''How do you quantify
+    which feature incurs the greater cost of delay over the next 6 months?'''
+  source_type: synthesized
+  source_note: Economic scheduling
+  active: false
+- id: im_move_32
+  title: Probe Synthetic Data Validation Limits
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - technical_acumen
+  difficulty: fresher
+  text: 'When using synthetic data for training, ask: ''How do you prove that synthetic
+    distributions haven''t introduced subtle mode collapse or unrepresentative artifacts?'''
+  source_type: synthesized
+  source_note: Synthetic data validation
+  active: false
+- id: im_move_33
+  title: Challenge Overly Complex Solutioning
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - product_sense
+  - execution
+  difficulty: fresher
+  text: 'When a candidate proposes a complex multi-service architecture for a simple
+    problem, push: ''Is there a non-software or low-code process change that solves
+    80% of this problem by Monday?'''
+  source_type: synthesized
+  source_note: Occam's razor in product design
+  active: false
+- id: im_move_34
+  title: Test A/B Interaction Effects
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - experimentation
+  - technical_acumen
+  difficulty: fresher
+  text: 'When two teams run simultaneous experiments on the search page and checkout
+    funnel, ask: ''How do you isolate interaction effects between the two tests?'''
+  source_type: synthesized
+  source_note: Multi-test collision management
+  active: false
+- id: im_move_35
+  title: Probe Guardrail Latency Overhead
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - guardrails
+  difficulty: fresher
+  text: 'When adding 3 sequential guardrail classifier calls to an LLM app, challenge:
+    ''If each guardrail adds 150ms, how do you prevent user perception of lag?'''
+  source_type: synthesized
+  source_note: Guardrail latency budgeting
+  active: false
+- id: im_move_36
+  title: Test Cross-Functional Alignment Strategy
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - stakeholder_management
+  - communication
+  difficulty: fresher
+  text: 'When engineering and sales fundamentally disagree on roadmap priorities,
+    ask: ''How do you facilitate the alignment meeting and what decision framework
+    do you use?'''
+  source_type: synthesized
+  source_note: Stakeholder conflict resolution
+  active: false
+- id: im_move_37
+  title: Probe Model Explainability to End Users
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - user_empathy
+  difficulty: fresher
+  text: 'When an AI denies a loan application, ask: ''How do you explain the decision
+    to the applicant in plain English to comply with adverse action regulations?'''
+  source_type: synthesized
+  source_note: Regulatory explainability UX
+  active: false
+- id: im_move_38
+  title: Challenge Superficial North Star Metrics
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - strategy
+  difficulty: fresher
+  text: 'When a candidate picks ''Total Registered Users'' as their North Star, challenge:
+    ''Why is cumulative signups a vanity metric, and what active value metric should
+    replace it?'''
+  source_type: synthesized
+  source_note: Vanity vs actionable metrics
+  active: false
+- id: im_move_39
+  title: Test Crisis PR & Outage Communication
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - execution
+  - communication
+  difficulty: fresher
+  text: 'When a core service goes down for 3 hours during peak business hours, ask:
+    ''What is your communication protocol for affected users, status pages, and enterprise
+    accounts?'''
+  source_type: synthesized
+  source_note: Incident response communication
+  active: false
+- id: im_move_40
+  title: Probe Latency Budget Allocation in RAG
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: 'When your total end-to-end SLA is 1,200ms, ask: ''How do you budget milliseconds
+    across Embedding (50ms), Vector Search (30ms), Re-Ranking (100ms), and Token Generation
+    (1,000ms)?'''
+  source_type: synthesized
+  source_note: Latency budgeting
+  active: false
+- id: im_move_41
+  title: Test Cannibalization in Marketplace Expansions
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - tradeoffs
+  difficulty: fresher
+  text: 'When launching a premium express delivery tier, ask: ''How do you ensure
+    standard tier users don''t experience degraded delivery times?'''
+  source_type: synthesized
+  source_note: Tiered service cannibalization
+  active: false
+- id: im_move_42
+  title: Probe Token Pruning & Prompt Optimization
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: 'When system prompt size exceeds 4,000 tokens, ask: ''How do you systematically
+    compress context without losing instruction following?'''
+  source_type: synthesized
+  source_note: Context window pruning
+  active: false
+- id: im_move_43
+  title: Challenge Lack of Competitive Moats
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - strategy
+  - product_sense
+  difficulty: fresher
+  text: 'When a proposed feature is easy for competitors to copy within weeks, ask:
+    ''What structural advantage (network effects, proprietary data, switching costs)
+    makes your solution defensible?'''
+  source_type: synthesized
+  source_note: Competitive advantage analysis
+  active: false
+- id: im_move_44
+  title: Test Active Directory & SSO Onboarding
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - b2b
+  - execution
+  difficulty: fresher
+  text: 'When selling to enterprise Fortune 500 IT departments, ask: ''What administrative
+    compliance requirements (SAML, SCIM, SOC2) gate enterprise adoption?'''
+  source_type: synthesized
+  source_note: Enterprise compliance prerequisites
+  active: false
+- id: im_move_45
+  title: Probe Fine-Tuning Catastrophic Forgetting
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - machine_learning
+  - technical_acumen
+  difficulty: fresher
+  text: 'When fine-tuning a model on medical terminology, ask: ''How do you prevent
+    the model from losing its general reasoning capabilities?'''
+  source_type: synthesized
+  source_note: Catastrophic forgetting mitigations
+  active: false
+- id: im_move_46
+  title: Test User Sentiment Beyond NPS
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - metrics
+  - user_empathy
+  difficulty: fresher
+  text: 'When NPS is positive but cohort retention is declining, ask: ''What behavioral
+    analytics explain why happy survey respondents are still churning?'''
+  source_type: synthesized
+  source_note: Survey vs behavioral discrepancy
+  active: false
+- id: im_move_47
+  title: Probe Real-Time Model Rollback Protocol
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - mlops
+  - execution
+  difficulty: fresher
+  text: 'When a newly deployed model begins generating toxic outputs for 0.1% of users,
+    ask: ''Walk me through the exact rollback and blast-radius containment procedure.'''
+  source_type: synthesized
+  source_note: Safety incident rollback
+  active: false
+- id: im_move_48
+  title: Test Cannibalization in Subscription Tiers
+  type: interviewer_move
+  role: pm
+  competency_tags:
+  - monetization
+  - tradeoffs
+  difficulty: fresher
+  text: 'When launching a lower-priced ad-supported tier, ask: ''How do you prevent
+    high-paying ad-free subscribers from downgrading?'''
+  source_type: synthesized
+  source_note: Subscription tier cannibalization
+  active: false
+- id: im_move_49
+  title: Probe LLM Cache Invalidation Strategy
+  type: interviewer_move
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: 'When using semantic caching for dynamic customer data, ask: ''How and when
+    do you invalidate cached responses when underlying user data changes?'''
+  source_type: synthesized
+  source_note: Semantic cache TTL and invalidation
+  active: false
+- id: im_move_50
+  title: Summarize and Close with Clear Tradeoffs
+  type: interviewer_move
+  role: both
+  competency_tags:
+  - structure
+  - communication
+  difficulty: fresher
+  text: 'At the end of an interview loop, prompt: ''Summarize your proposal in 60
+    seconds: what is the core bet, what is the biggest remaining risk, and what is
+    your immediate next step?'''
+  source_type: synthesized
+  source_note: Final synthesis check
+  active: false

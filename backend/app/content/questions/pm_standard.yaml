@@ -1,0 +1,66 @@
+# Curated seed questions - Product Manager, Standard mode, fresher bar.
+# Phase 1 starter set (10). Phase 2 builds the full bank across both roles and all four modes.
+# Every `competency` id must resolve in the rubric registry once Phase 2 lands.
+role: pm
+mode: standard
+questions:
+  - id: pm_std_001
+    competency: problem_framing
+    text: >-
+      Pick a product you use almost every day. What problem does it solve, for whom, and how
+      would you tell whether it is actually solving it well?
+
+  - id: pm_std_002
+    competency: user_understanding
+    text: >-
+      Think about the last time a product frustrated you. Walk me through what happened, and
+      tell me who else you think hits that same friction.
+
+  - id: pm_std_003
+    competency: prioritization_logic
+    text: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+
+  - id: pm_std_004
+    competency: metric_literacy
+    text: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+
+  - id: pm_std_005
+    competency: tradeoff_awareness
+    text: >-
+      Your team can either ship a rough version of a feature in two weeks or a polished one in
+      eight. How would you make that call, and what would change your mind?
+
+  - id: pm_std_006
+    competency: structure
+    text: >-
+      How would you decide whether your company should build a mobile app, given you currently
+      only have a web product?
+
+  - id: pm_std_007
+    competency: reasoning
+    text: >-
+      A feature you shipped last month is being used by far fewer people than you expected.
+      What are the first few things you would look at, and why those?
+
+  - id: pm_std_008
+    competency: impact
+    text: >-
+      Tell me about something you built, organised, or changed where you can point to a real
+      result. What actually changed because of it?
+
+  - id: pm_std_009
+    competency: specificity
+    text: >-
+      Describe a product decision you disagreed with, either at work or as a user. What would
+      you have done instead, and what would you have needed to know to be sure?
+
+  - id: pm_std_010
+    competency: user_understanding
+    text: >-
+      You are asked to improve onboarding for a product where 60% of new users never finish
+      setup. Where do you start, and what would you want to know first?

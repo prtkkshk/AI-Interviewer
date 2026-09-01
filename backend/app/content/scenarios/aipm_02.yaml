@@ -1,0 +1,35 @@
+id: metrics_aipm_latency_01
+role: [ai_pm]
+title: "Summarization endpoint latency increased to 4.5s"
+brief: |
+  You are the AI PM for a legal tech app. The average latency on your document summarization endpoint jumped from 1.2s to 4.5s starting Monday morning.
+  Investigate the cause.
+hidden_root_cause: |
+  A new regex-based PII scrubber was added to the pre-processing pipeline on Monday. It runs efficiently on short text, but has exponential complexity (catastrophic backtracking) on long legal documents.
+dimensions_probed: [metric_literacy, problem_framing, ml_concept_fluency, reasoning]
+clues:
+  - id: c_model_inference
+    unlock_keywords: [llm, inference, model, tokens, generation, api provider, openai, anthropic]
+    unlock_intent: "Candidate asks if the latency is coming from the LLM inference time or token generation."
+    reveal: "LLM inference time is unchanged (averaging 0.8s). The delay is happening before the LLM is called."
+    weight: critical
+  - id: c_traffic_red_herring
+    unlock_keywords: [traffic, volume, load, requests, spikes, ddos, usage]
+    unlock_intent: "Candidate asks if there is a spike in traffic or request volume."
+    reveal: "Request volume is completely flat compared to last week. No spikes."
+    is_red_herring: true
+    weight: neutral
+  - id: c_document_size
+    unlock_keywords: [size, length, document, characters, long, short]
+    unlock_intent: "Candidate asks if the size of the documents being processed has changed."
+    reveal: "The average document size is unchanged. However, the latency spike is completely isolated to the top 10% longest documents (over 50 pages)."
+    weight: important
+  - id: c_pipeline_changes
+    unlock_keywords: [pipeline, preprocess, scrubber, release, change, monday, code]
+    unlock_intent: "Candidate asks if any code or pipeline changes were released on Monday."
+    reveal: "A PII (Personally Identifiable Information) scrubber using regex was added to the pre-processing step on Monday morning."
+    weight: critical
+ideal_path: [c_traffic_red_herring, c_model_inference, c_pipeline_changes, c_document_size]
+closing_criteria:
+  must_name: [regex, pii, preprocess, processing, pipeline, length]
+  min_critical_clues: 2

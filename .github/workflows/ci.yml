@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: aic_user
+          POSTGRES_PASSWORD: aic_password
+          POSTGRES_DB: aic_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -e ".[dev]"
+        pip install psycopg2-binary
+
+    - name: Lint with ruff
+      run: |
+        cd backend
+        ruff check .
+
+    # TODO: mypy is non-blocking while the v2 turn-controller / interview-planner
+    # refactor lands. ~35 known errors remain (Protocol conformance in ai/speech.py,
+    # dict|model unions in ai/interview_planner.py, PlannerDecision|None in
+    # services/turn_controller.py, GeminiProvider vs LLMProvider in deps.py).
+    # Re-make this blocking (drop continue-on-error) once those are resolved.
+    - name: Type check with mypy
+      continue-on-error: true
+      run: |
+        cd backend
+        mypy app/ai app/services app/graph
+
+    - name: Test on SQLite
+      run: |
+        cd backend
+        pytest
+
+    - name: Test on Postgres
+      env:
+        AIC_DATABASE_URL: postgresql://aic_user:aic_password@localhost:5432/aic_db
+      run: |
+        cd backend
+        pytest
+

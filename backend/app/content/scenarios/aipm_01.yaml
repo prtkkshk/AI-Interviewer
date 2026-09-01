@@ -1,0 +1,40 @@
+id: metrics_aipm_thumbs_down_01
+role: [ai_pm]
+title: "RAG chatbot's thumbs-down rate doubled"
+brief: |
+  You are the AI PM for an internal IT helpdesk RAG chatbot. Over the weekend, the thumbs-down feedback rate doubled from 5% to 10%.
+  Investigate the cause.
+hidden_root_cause: |
+  An automated IT script archived thousands of old Confluence pages on Friday night, but they weren't removed from the vector database, leading to the bot hallucinating outdated IT policies.
+dimensions_probed: [metric_literacy, problem_framing, ai_feasibility_awareness, failure_mode_awareness]
+clues:
+  - id: c_query_types_red_herring
+    unlock_keywords: [topic, query, category, intent, question type, what are they asking]
+    unlock_intent: "Candidate asks what topics the users are asking about."
+    reveal: "The distribution of topics (password reset, VPN, hardware requests) is identical to last week."
+    is_red_herring: true
+    weight: neutral
+  - id: c_model_changes
+    unlock_keywords: [model, prompt, update, deploy, system prompt, temperature, llm]
+    unlock_intent: "Candidate asks if there were any changes to the LLM, prompt, or generation parameters."
+    reveal: "No changes were made to the model, prompt, or generation parameters."
+    weight: important
+  - id: c_retrieval_docs
+    unlock_keywords: [documents, index, vector, database, corpus, sources, context, retrieval, rag]
+    unlock_intent: "Candidate asks about the retrieved documents or the vector database."
+    reveal: "The retrieved documents are heavily citing Confluence pages from 2019-2021 that IT recently marked as 'Archived'."
+    weight: critical
+  - id: c_archive_event
+    unlock_keywords: [confluence, content, changed, weekend, archived, status, pages]
+    unlock_intent: "Candidate asks whether anything changed in Confluence or the source content itself over the weekend."
+    reveal: "A scheduled Friday-night IT script changed the status of several thousand old pages to 'Archived' in Confluence."
+    weight: important
+  - id: c_sync_behavior
+    unlock_keywords: [pipeline, ingestion, sync, refresh, delete, remove, reindex, indexing job]
+    unlock_intent: "Candidate asks specifically how the vector database's ingestion or sync job handles pages that are deleted, archived, or changed at the source."
+    reveal: "The nightly sync job only adds newly created or edited pages to the vector index. It has no step that removes or re-indexes pages whose Confluence status changes."
+    weight: critical
+ideal_path: [c_model_changes, c_query_types_red_herring, c_retrieval_docs, c_archive_event, c_sync_behavior]
+closing_criteria:
+  must_name: [vector, database, sync, archived, outdated, source]
+  min_critical_clues: 2

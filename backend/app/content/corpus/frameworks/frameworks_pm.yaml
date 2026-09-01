@@ -1,0 +1,442 @@
+- id: fw_pm_01
+  title: CIRCLES Framework
+  type: framework
+  role: pm
+  competency_tags:
+  - product_sense
+  - framework
+  - structure
+  difficulty: fresher
+  text: 'CIRCLES Method for Product Design: Comprehend situation -> Identify customer
+    -> Report needs -> Cut through prioritization -> List solutions -> Evaluate tradeoffs
+    -> Summarize recommendation. Ensures structured, user-centered product design.'
+  source_type: synthesized
+  source_note: Standard PM interview design framework
+  active: false
+- id: fw_pm_02
+  title: RICE Prioritization
+  type: framework
+  role: pm
+  competency_tags:
+  - prioritization
+  - framework
+  - tradeoffs
+  difficulty: fresher
+  text: 'RICE Scoring: (Reach * Impact * Confidence) / Effort. Reach is users affected
+    per time period; Impact is individual effect (0.25 to 3); Confidence is certainty
+    (50% to 100%); Effort is person-months. Eliminates subjective bias.'
+  source_type: synthesized
+  source_note: Standard prioritization framework
+  active: false
+- id: fw_pm_03
+  title: HEART Framework
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - framework
+  - user_empathy
+  difficulty: fresher
+  text: 'Google HEART Framework for UX metrics: Happiness (satisfaction, NPS), Engagement
+    (frequency, intensity), Adoption (new users), Retention (churn, cohorts), Task
+    Success (time on task, error rate).'
+  source_type: synthesized
+  source_note: UX and product health metrics
+  active: false
+- id: fw_pm_04
+  title: North Star Metric (NSM)
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - strategy
+  - framework
+  difficulty: fresher
+  text: 'A North Star Metric is the single key metric that best captures the core
+    value product delivers to customers. Must reflect customer value, lead to revenue,
+    and be measurable (e.g. Spotify: Time spent listening).'
+  source_type: synthesized
+  source_note: Product alignment and goal setting
+  active: false
+- id: fw_pm_05
+  title: Kano Model
+  type: framework
+  role: pm
+  competency_tags:
+  - product_sense
+  - prioritization
+  - user_empathy
+  difficulty: fresher
+  text: 'Classifies customer preferences into 5 categories: Basic Needs (Must-be),
+    Performance (Linear satisfaction), Delighters (Attractive), Indifferent, and Reverse
+    features. Helps prevent over-indexing on basic table-stakes.'
+  source_type: synthesized
+  source_note: Customer expectation mapping
+  active: false
+- id: fw_pm_06
+  title: A/B Testing Guardrail & Secondary Metrics
+  type: framework
+  role: pm
+  competency_tags:
+  - experimentation
+  - metrics
+  - tradeoffs
+  difficulty: fresher
+  text: 'Every experiment must define: (1) Primary Success Metric (test hypothesis),
+    (2) Secondary Supporting Metrics (explain mechanism), (3) Guardrail Metrics (ensure
+    no damage to latency, margins, crash rate, or retention).'
+  source_type: synthesized
+  source_note: Experimentation rigor
+  active: false
+- id: fw_pm_07
+  title: Cohort Retention Analysis
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - retention
+  - analytics
+  difficulty: fresher
+  text: Segmenting users by acquisition date to track how retention curves flatten
+    over time. A flattening curve indicates product-market fit; a curve heading to
+    zero indicates leaky bucket.
+  source_type: synthesized
+  source_note: Retention diagnostics
+  active: false
+- id: fw_pm_08
+  title: 5 Whys Root-Cause Analysis
+  type: framework
+  role: pm
+  competency_tags:
+  - execution
+  - metrics
+  - problem_solving
+  difficulty: fresher
+  text: Iterative interrogative technique to explore cause-and-effect relationships
+    underlying a problem. Moving past superficial symptoms to systemic, operational,
+    or technical root causes.
+  source_type: synthesized
+  source_note: Diagnostic methodology
+  active: false
+- id: fw_pm_09
+  title: Jobs To Be Done (JTBD)
+  type: framework
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  - strategy
+  difficulty: fresher
+  text: 'Focuses on the underlying progress a customer is trying to make in a specific
+    circumstance: ''When I [situation], I want to [motivation], so I can [expected
+    outcome].'' Transcends feature-level thinking.'
+  source_type: synthesized
+  source_note: Customer motivation framework
+  active: false
+- id: fw_pm_10
+  title: MoSCoW Method
+  type: framework
+  role: pm
+  competency_tags:
+  - prioritization
+  - execution
+  - scope
+  difficulty: fresher
+  text: 'Categorizes release requirements into: Must Have (non-negotiable MVP), Should
+    Have (important but workaround exists), Could Have (nice-to-have delighters),
+    Won''t Have (explicitly out of scope for this release).'
+  source_type: synthesized
+  source_note: Scope management
+  active: false
+- id: fw_pm_11
+  title: Unit Economics & LTV/CAC
+  type: framework
+  role: pm
+  competency_tags:
+  - unit_economics
+  - monetization
+  - strategy
+  difficulty: fresher
+  text: 'Lifetime Value (LTV) = (ARPU * Gross Margin) / Churn Rate. Customer Acquisition
+    Cost (CAC) = Total Sales & Marketing Spend / New Customers Acquired. Healthy SaaS
+    target: LTV/CAC >= 3x; Payback period < 12 months.'
+  source_type: synthesized
+  source_note: Business viability analysis
+  active: false
+- id: fw_pm_12
+  title: Hook Model (Habit Formation)
+  type: framework
+  role: pm
+  competency_tags:
+  - engagement
+  - habit_formation
+  - behavioral_psychology
+  difficulty: fresher
+  text: 'Four-phase loop for habit formation: Trigger (external/internal) -> Action
+    (simplest behavior in anticipation of reward) -> Variable Reward (social, hunt,
+    self) -> Investment (data, effort, reputation).'
+  source_type: synthesized
+  source_note: Consumer engagement loops
+  active: false
+- id: fw_pm_13
+  title: AARRR Pirate Metrics
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - growth
+  - funnel_optimization
+  difficulty: fresher
+  text: Acquisition (how users find you) -> Activation (first 'Aha!' moment) -> Retention
+    (do they come back) -> Referral (do they tell others) -> Revenue (how do you monetize).
+  source_type: synthesized
+  source_note: Growth funnel diagnostics
+  active: false
+- id: fw_pm_14
+  title: Two-Sided Marketplace Liquidity
+  type: framework
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - metrics
+  - strategy
+  difficulty: fresher
+  text: 'Marketplace health requires balancing supply and demand: Buyer-to-Seller
+    ratio, Match Rate (search to transaction), Fill Rate, Time-to-Match, and Supply
+    Utilization rate.'
+  source_type: synthesized
+  source_note: Marketplace liquidity metrics
+  active: false
+- id: fw_pm_15
+  title: ICE Prioritization
+  type: framework
+  role: pm
+  competency_tags:
+  - prioritization
+  - growth
+  - speed
+  difficulty: fresher
+  text: 'Rapid prioritization score: Impact (1-10) * Confidence (1-10) * Ease (1-10).
+    Optimized for fast-moving growth experiment backlogs.'
+  source_type: synthesized
+  source_note: Lightweight experiment scoring
+  active: false
+- id: fw_pm_16
+  title: Root-Cause Tree Decomposition
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - execution
+  - problem_solving
+  difficulty: fresher
+  text: 'Decomposing a metric delta into MECE components: Metric = Segment A * Segment
+    B. Break down by Platform (iOS/Android/Web), Geography, User Tenure (New vs Existing),
+    and Funnel Step.'
+  source_type: synthesized
+  source_note: MECE metric troubleshooting
+  active: false
+- id: fw_pm_17
+  title: Product-Market Fit Engine (Sean Ellis)
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - growth
+  - strategy
+  difficulty: fresher
+  text: 'Survey question: ''How would you feel if you could no longer use [product]?''
+    PMF benchmark is achieved when >= 40% of users answer ''Very Disappointed''.'
+  source_type: synthesized
+  source_note: PMF quantification
+  active: false
+- id: fw_pm_18
+  title: DAU/MAU Stickiness Ratio
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - engagement
+  - retention
+  difficulty: fresher
+  text: Daily Active Users / Monthly Active Users. Measures user habit and engagement
+    frequency. 20% is acceptable for utility apps; 50%+ represents world-class social/communication
+    products.
+  source_type: synthesized
+  source_note: Product stickiness metric
+  active: false
+- id: fw_pm_19
+  title: Net Promoter Score (NPS) Mechanics
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - user_empathy
+  - satisfaction
+  difficulty: fresher
+  text: NPS = % Promoters (9-10) - % Detractors (0-6). Passives (7-8) are excluded.
+    Best used with qualitative follow-up 'Why did you give this score?' rather than
+    as an isolated number.
+  source_type: synthesized
+  source_note: Customer sentiment analysis
+  active: false
+- id: fw_pm_20
+  title: Customer Journey Mapping
+  type: framework
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  - ux
+  difficulty: fresher
+  text: Mapping the end-to-end user lifecycle across Awareness, Consideration, Purchase,
+    Onboarding, Daily Use, Support, and Renewal, highlighting emotional highs, lows,
+    and friction points.
+  source_type: synthesized
+  source_note: End-to-end user journey analysis
+  active: false
+- id: fw_pm_21
+  title: Feature Cannibalization Analysis
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - tradeoffs
+  - product_sense
+  difficulty: fresher
+  text: When launching Feature B, measuring whether its engagement is additive to
+    net product usage or simply cannibalizing traffic and revenue from existing Feature
+    A.
+  source_type: synthesized
+  source_note: Internal feature competition
+  active: false
+- id: fw_pm_22
+  title: Network Effects Types
+  type: framework
+  role: pm
+  competency_tags:
+  - strategy
+  - growth
+  - marketplace_dynamics
+  difficulty: fresher
+  text: Direct (more users benefit same users, e.g. WhatsApp), Two-Sided (more buyers
+    attract more sellers, e.g. Uber), Data (more usage improves ML models, e.g. Google
+    Search).
+  source_type: synthesized
+  source_note: Competitive moat analysis
+  active: false
+- id: fw_pm_23
+  title: Time-to-Value (TTV) Optimization
+  type: framework
+  role: pm
+  competency_tags:
+  - onboarding
+  - conversion
+  - growth
+  difficulty: fresher
+  text: The elapsed time between a user signing up and experiencing their first core
+    value 'Aha!' moment. Minimizing TTV directly increases Day-1 and Day-7 retention.
+  source_type: synthesized
+  source_note: Onboarding conversion optimization
+  active: false
+- id: fw_pm_24
+  title: Cost of Delay (WSJF)
+  type: framework
+  role: pm
+  competency_tags:
+  - prioritization
+  - execution
+  - tradeoffs
+  difficulty: fresher
+  text: 'Weighted Shortest Job First: Cost of Delay (User Value + Time Criticality
+    + Risk Reduction) / Job Size. Prioritizes items that lose maximum value if delayed.'
+  source_type: synthesized
+  source_note: Agile economic scheduling
+  active: false
+- id: fw_pm_25
+  title: 'Churn Breakdown: Voluntary vs Involuntary'
+  type: framework
+  role: pm
+  competency_tags:
+  - retention
+  - metrics
+  - fintech
+  difficulty: fresher
+  text: Voluntary Churn (user actively cancels due to lack of value/fit) vs Involuntary
+    Churn (payment card expiry, billing failure). Involuntary churn requires dunning
+    optimization, not product redesign.
+  source_type: synthesized
+  source_note: Churn segmentation
+  active: false
+- id: fw_pm_26
+  title: Counter-Metrics & Unintended Consequences
+  type: framework
+  role: pm
+  competency_tags:
+  - metrics
+  - guardrails
+  - ethics
+  difficulty: fresher
+  text: 'Every team target must have a counter-metric to prevent gaming. Target: Increase
+    Support Ticket Resolution Speed -> Counter-metric: Re-open rate and CSAT score.'
+  source_type: synthesized
+  source_note: Preventing metric gaming
+  active: false
+- id: fw_pm_27
+  title: Pricing Elasticity Testing
+  type: framework
+  role: pm
+  competency_tags:
+  - monetization
+  - experimentation
+  - strategy
+  difficulty: fresher
+  text: Measuring % change in quantity demanded divided by % change in price. Inelastic
+    (<1) indicates strong pricing power; elastic (>1) indicates high sensitivity to
+    price increases.
+  source_type: synthesized
+  source_note: Monetization strategy
+  active: false
+- id: fw_pm_28
+  title: User Persona Archetyping
+  type: framework
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  - segmentation
+  difficulty: fresher
+  text: Developing data-driven archetypes detailing Goals, Workflows, Pain Points,
+    Technical Proficiency, and Buying Trigger for each distinct target segment.
+  source_type: synthesized
+  source_note: User segmentation modeling
+  active: false
+- id: fw_pm_29
+  title: A/B Sample Size & Statistical Power
+  type: framework
+  role: pm
+  competency_tags:
+  - experimentation
+  - technical_acumen
+  - metrics
+  difficulty: fresher
+  text: Minimum Detectable Effect (MDE), Statistical Significance (p < 0.05, alpha=5%),
+    and Statistical Power (1 - beta = 80%). Running tests until pre-calculated sample
+    size is reached prevents peeking bias.
+  source_type: synthesized
+  source_note: Experimentation validity
+  active: false
+- id: fw_pm_30
+  title: Technical Debt vs Velocity Tradeoff
+  type: framework
+  role: pm
+  competency_tags:
+  - execution
+  - technical_acumen
+  - tradeoffs
+  difficulty: fresher
+  text: Allocating a constant capacity slice (e.g. 20%) to refactoring, automated
+    testing, and CI/CD upgrades to maintain long-term feature delivery velocity.
+  source_type: synthesized
+  source_note: Engineering capacity planning
+  active: false

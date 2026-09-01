@@ -1,0 +1,64 @@
+dimensions:
+  - id: relevance
+    name: Relevance
+    definition: "Addresses the core question asked directly and completely without evading constraints or drifting into unrelated topics."
+    anchors:
+      1: "Completely ignores or misses the question; provides an irrelevant monologue or off-topic answer."
+      2: "Provides only a superficial, unelaborated, or partial response; skips key constraints or tradeoffs asked in the question."
+      3: "Directly answers the core prompt with a basic, relevant response covering the main question."
+      4: "Thoroughly and thoughtfully addresses all parts and constraints of the prompt with depth and continuous relevance."
+      5: "Masterfully addresses the full scope and underlying nuances of the question with deep, comprehensive, and focused relevance."
+  - id: structure
+    name: Structure
+    definition: "Organizes the answer logically with clear progression, categorization, and transitions."
+    anchors:
+      1: "Chaotic, fragmented, or stream of consciousness with zero logical organization."
+      2: "Simplistic, unelaborated, or conversational flow; lacks structured progression or clear rationale."
+      3: "Follows a clear, recognizable structure (e.g. sequential steps or basic categorization) that is easy to follow."
+      4: "Uses a well-defined framework with distinct points, logical hierarchy, and smooth transitions."
+      5: "Masterfully structured; uses explicit signposting, clear prioritization frameworks, and seamless synthesis."
+  - id: specificity
+    name: Specificity
+    definition: "Uses concrete examples, mechanisms, and details rather than high-level platitudes."
+    anchors:
+      1: "Purely vague buzzwords and high-level generalizations with zero concrete details or mechanisms."
+      2: "Mostly abstract or generic; offers high-level statements but lacks concrete details, mechanisms, or realistic examples."
+      3: "Grounds main arguments in concrete details, realistic examples, or sensible operational steps."
+      4: "Consistently provides specific, realistic examples, concrete metrics, and operational mechanisms."
+      5: "Exceptionally rich in precise, believable details; clearly explains the exact mechanisms, numbers, and operational nuances."
+  - id: communication
+    name: Communication
+    definition: "Expresses ideas clearly, professionally, and concisely, without evaluating grammar or accent."
+    anchors:
+      1: "Incoherent, disorganized, or extremely hard to decipher."
+      2: "Overly brief, dismissive, casual, or filled with unpolished hedging and filler ('honestly', 'I guess', 'just go with whatever')."
+      3: "Clear, understandable, and coherent baseline communication; expresses basic ideas plainly."
+      4: "Polished, structured, and articulate professional communication; expresses nuanced points with clarity and economy."
+      5: "Exceptionally articulate, structured, and compelling; delivers complex ideas with precision, executive polish, and clarity."
+  - id: evidence
+    name: Evidence
+    definition: "Supports claims with data, past experiences, or logical deduction."
+    anchors:
+      1: "Makes unsupported assertions with zero backing, data, or logical deduction."
+      2: "Offers weak, superficial, or hand-waving support; relies on unexamined assumptions or raw intuition."
+      3: "Supports core claims with sound logical reasoning, plausible assumptions, or relevant examples."
+      4: "Consistently backs up key assertions with solid logic, realistic metrics, or grounded domain experience."
+      5: "Builds a watertight, highly persuasive case; every major claim is backed by rigorous logic, specific data, and clear causal links."
+  - id: impact
+    name: Impact
+    definition: "Focuses on the expected business/user outcome and value delivery ('so what') rather than just listing tasks."
+    anchors:
+      1: "Purely task-focused or arbitrary preference with zero consideration of business outcomes or user value."
+      2: "Mentions vague, generic platitudes ('it helps users', 'good for business') without explaining any outcome or mechanism."
+      3: "Connects actions to general user or business outcomes with basic awareness of why the work matters (e.g., keeping users happy, completing tasks)."
+      4: "Explicitly grounds decisions in strategic user and business drivers (e.g., retention, revenue risk, velocity, adoption), explaining the mechanism of value creation."
+      5: "Deeply impact-driven; systematically frames the entire strategy around core business outcomes, user retention, counter-metrics, and long-term value."
+  - id: reasoning
+    name: Reasoning
+    definition: "Demonstrates logical progression from premises to conclusions."
+    anchors:
+      1: "Conclusions do not follow from premises; contains blatant contradictions or severe logical fallacies."
+      2: "Reasoning is superficial, circular, or contains obvious gaps in cause-and-effect logic."
+      3: "Reasoning is sound and follows a sensible step-by-step logic from premises to conclusions."
+      4: "Demonstrates clear, rigorous logical progression; justifies choices with sound arguments and evaluates key factors."
+      5: "Exceptional analytical rigor; articulates explicit causal mechanisms, anticipates counterarguments, and defends conclusions thoroughly."

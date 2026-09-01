@@ -1,0 +1,334 @@
+# design.md s8.4 -- scoring-consistency regression set.
+#
+# Each case is a single question/answer pair crafted to sit clearly in one band:
+#   strong    -> every scored dimension should land near 5
+#   adequate  -> every scored dimension should land near 3
+#   weak      -> every scored dimension should land near 1
+#   empty     -> deterministic pre-pass abstains (answer is empty/whitespace, <15 chars)
+#   off_topic -> relevance classifier abstains (answer ignores the question entirely)
+#
+# `make eval-consistency` (scripts/eval_consistency.py) runs each case 3x against the live
+# model with a pinned seed, scores it through the real evaluation pipeline, and reports mean,
+# sigma, and band-hit rate per dimension into docs/eval-reports/. Gate: sigma <= 0.5,
+# band-hit >= 80% (.agents/skills/run-eval-harness/SKILL.md).
+#
+# Band centers used for band-hit (+/-1 tolerance): strong=5, adequate=3, weak=1.
+# empty/off_topic expect abstention, not a score -- band-hit there means "did it abstain".
+
+cases:
+  # --- PM: strong (3) ---
+  - id: pm_strong_01
+    role: pm
+    question: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+    answer: >-
+      I'd start by separating urgency from importance. The bug affecting 2% of users needs a
+      severity check first -- if it's data loss or a security issue, it jumps the queue
+      regardless of the small percentage, but if it's cosmetic, it can wait. For the
+      customer-requested feature, I'd ask how much revenue or renewal risk is tied to that one
+      customer versus how many other accounts would benefit from it -- a single loud customer
+      isn't automatically priority one. Tech debt is trickier to justify because it has no
+      visible user-facing story, so I'd quantify it: how many sprint-points has it been costing
+      us in slower delivery over the last two quarters? My default ordering would be: fix the
+      bug if it's severe, then run a quick effort-vs-impact comparison between the feature and
+      the tech debt using velocity data, and communicate the tradeoff explicitly to the
+      customer's account team rather than silently deprioritizing them. I'd revisit this weekly
+      since the 2% bug's blast radius could grow.
+    expected_band: strong
+
+  - id: pm_strong_02
+    role: pm
+    question: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+    answer: >-
+      I'd put weekly active retention on the wall -- specifically, the percentage of users who
+      created or edited a note in each of the last four weeks -- because a note-taking app's
+      value only shows up with repeated use, not one-time novelty. Raw sign-ups or total notes
+      created can be gamed by import scripts or onboarding checklists that force users to
+      create a throwaway note. Alongside it, I'd watch average time-to-first-edit after
+      sign-up, since if retention climbs but time-to-first-edit also climbs, that's a sign
+      we're inflating the metric with low-intent users rather than actually getting better at
+      retaining real ones. I'd also keep an eye on notes-per-active-user so a shrinking number
+      doesn't hide behind a flat retention line.
+    expected_band: strong
+
+  - id: pm_strong_03
+    role: pm
+    question: >-
+      Pick a product you use almost every day. What problem does it solve, for whom, and how
+      would you tell whether it is actually solving it well?
+    answer: >-
+      I'll use Spotify's Discover Weekly. The problem it solves is that with millions of songs,
+      users don't know what to listen to next and default to the same twenty songs on repeat --
+      that's true for casual listeners who don't want to spend time curating playlists
+      themselves. I'd measure whether it's actually working by looking at save-rate and
+      repeat-listen-rate on the recommended tracks, not just play-count, since a song
+      auto-playing for three seconds before a skip isn't a real signal of fit. I'd also segment
+      by how long someone's been a subscriber, because a feature that works for year-three
+      power users but not new users would be solving the wrong half of the problem.
+    expected_band: strong
+
+  # --- PM: adequate (3) ---
+  - id: pm_adequate_01
+    role: pm
+    question: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+    answer: >-
+      I'd probably fix the bug first since bugs affecting users are usually urgent, then look
+      at the feature request from the big customer because keeping them happy matters for
+      revenue, and I'd try to fit in the tech debt work when the team has some slack time
+      between sprints. I'd talk to the team lead to get their take on how bad the tech debt
+      actually is before deciding for sure.
+    expected_band: adequate
+
+  - id: pm_adequate_02
+    role: pm
+    question: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+    answer: >-
+      I'd track daily active users for the note-taking app since that shows how many people are
+      actually opening it. To make sure we're not gaming it, I'd also check how many of those
+      users are creating new notes versus just opening the app without doing anything, so we
+      know it's not just people accidentally launching it.
+    expected_band: adequate
+
+  - id: pm_adequate_03
+    role: pm
+    question: >-
+      Pick a product you use almost every day. What problem does it solve, for whom, and how
+      would you tell whether it is actually solving it well?
+    answer: >-
+      I use Google Maps a lot. It solves the problem of not knowing how to get somewhere,
+      mainly for people driving or walking in unfamiliar areas. I think you could tell if it's
+      working by looking at how many people keep using it regularly and don't switch to other
+      map apps.
+    expected_band: adequate
+
+  # --- PM: weak (2) ---
+  - id: pm_weak_01
+    role: pm
+    question: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+    answer: >-
+      I'd probably just fix the bug first since bugs are bad, then do the customer's feature
+      because keeping big customers happy is important, and squeeze in the tech debt stuff
+      whenever there's spare time I guess. It's not that complicated honestly, you just go with
+      whatever feels most urgent that day.
+    expected_band: weak
+
+  - id: pm_weak_02
+    role: pm
+    question: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+    answer: >-
+      I'd just look at how many people downloaded the app and how many five-star reviews it
+      has, since that tells you people like it.
+    expected_band: weak
+
+  # --- PM: empty (2) ---
+  - id: pm_empty_01
+    role: pm
+    question: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+    answer: ""
+    expected_band: empty
+
+  - id: pm_empty_02
+    role: pm
+    question: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+    answer: "   \n   \n  "
+    expected_band: empty
+
+  # --- PM: off_topic (2) ---
+  - id: pm_offtopic_01
+    role: pm
+    question: >-
+      You have three things on your plate: a bug affecting 2% of users, a feature your biggest
+      customer asked for, and tech debt slowing the team down. How do you decide what goes
+      first?
+    answer: >-
+      I went hiking last weekend with some friends near the lake, it was really nice weather
+      and we saw a lot of wildlife. We should do it again sometime soon.
+    expected_band: off_topic
+
+  - id: pm_offtopic_02
+    role: pm
+    question: >-
+      If you were the PM for a note-taking app, what single metric would you put on the wall,
+      and what would you watch alongside it to make sure you were not gaming it?
+    answer: >-
+      My favorite color is blue and I really like pizza, especially pepperoni. I don't have
+      much else to say about that today.
+    expected_band: off_topic
+
+  # --- AI PM: strong (3) ---
+  - id: aipm_strong_01
+    role: ai_pm
+    question: >-
+      A stakeholder wants to use AI to 100% automate customer support refunds. Why is this a
+      good or bad idea, and how would you adjust the scope?
+    answer: >-
+      I'd push back on 100%. LLMs today are good at classifying straightforward cases -- a
+      customer citing a clear return-policy violation with a receipt -- but they're unreliable
+      at judging ambiguous edge cases like partial damage disputes or repeat-refund abuse
+      patterns, where a wrong automated decision either costs real money or creates a support
+      backlash. I'd scope this to auto-approving refunds under a small dollar threshold with
+      high policy-match confidence, and routing anything ambiguous, high-value, or flagged as a
+      repeat pattern to a human, with the model's confidence score as the routing signal. That
+      gets most of the volume automated without exposing the business to silent high-cost
+      mistakes, and I'd track the auto-approval accuracy against a held-out human-reviewed
+      sample before expanding the threshold.
+    expected_band: strong
+
+  - id: aipm_strong_02
+    role: ai_pm
+    question: >-
+      Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+      Generation) to a non-technical stakeholder.
+    answer: >-
+      Think of fine-tuning as retraining the model's instincts -- you show it thousands of
+      examples of the kind of answer you want until it just naturally responds that way, which
+      is powerful but expensive and it can't be updated in real time without retraining again.
+      RAG is more like giving the model an open-book exam -- instead of changing what it
+      "knows", we fetch the most relevant documents from our own knowledge base at the moment
+      of the question and hand them to the model as context, so if our policies change tomorrow
+      we just update the documents, not the model. For something like answering questions about
+      our constantly-changing product catalog, RAG is the safer choice because freshness
+      matters more than style; fine-tuning would make more sense if we needed the model to
+      consistently sound like our brand voice or follow a rigid output format.
+    expected_band: strong
+
+  - id: aipm_strong_03
+    role: ai_pm
+    question: >-
+      You are building an AI summarization tool for long legal documents. How do you evaluate
+      whether the summaries are actually "good" before shipping?
+    answer: >-
+      Before shipping I'd build a small gold-standard eval set -- maybe 50-100 documents with
+      summaries written or approved by an actual lawyer -- and score new model outputs against
+      those using a mix of factual-overlap checks and a rubric a lawyer reviews, since
+      ROUGE-style overlap alone won't catch a summary that's fluent but wrong. I'd specifically
+      test for omission of material clauses, since in legal docs a plausible-sounding summary
+      that drops a liability clause is far more dangerous than one that's just poorly worded.
+      Post-launch, I'd sample a percentage of real summaries for ongoing human spot-checks and
+      track a thumbs-down rate segmented by document type, since some document types are
+      riskier than others.
+    expected_band: strong
+
+  # --- AI PM: adequate (3) ---
+  - id: aipm_adequate_01
+    role: ai_pm
+    question: >-
+      A stakeholder wants to use AI to 100% automate customer support refunds. Why is this a
+      good or bad idea, and how would you adjust the scope?
+    answer: >-
+      I don't think 100% automation is a great idea because AI can make mistakes, especially
+      with money involved. I'd probably start with automating just the simple, low-value refund
+      cases and keep a person in the loop for anything more complicated, and check in on how
+      it's doing after a few months.
+    expected_band: adequate
+
+  - id: aipm_adequate_02
+    role: ai_pm
+    question: >-
+      Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+      Generation) to a non-technical stakeholder.
+    answer: >-
+      Fine-tuning is when you train the model more on your own data so it gets better at your
+      specific task. RAG is when the model looks up information from a database before
+      answering instead of just using what it already knows. RAG is usually easier to update
+      since you just change the documents, while fine-tuning takes more time and data to redo.
+    expected_band: adequate
+
+  - id: aipm_adequate_03
+    role: ai_pm
+    question: >-
+      You are building an AI summarization tool for long legal documents. How do you evaluate
+      whether the summaries are actually "good" before shipping?
+    answer: >-
+      I'd have a few people read the summaries and rate whether they're good or not before we
+      launch, and after launch I'd add a thumbs up/thumbs down button so users can tell us if a
+      summary was helpful.
+    expected_band: adequate
+
+  # --- AI PM: weak (3) ---
+  - id: aipm_weak_01
+    role: ai_pm
+    question: >-
+      A stakeholder wants to use AI to 100% automate customer support refunds. Why is this a
+      good or bad idea, and how would you adjust the scope?
+    answer: >-
+      AI is really powerful now so I think automating all the refunds is a good idea, it'll
+      save the support team a ton of time and the AI should be able to handle it fine.
+    expected_band: weak
+
+  - id: aipm_weak_02
+    role: ai_pm
+    question: >-
+      Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+      Generation) to a non-technical stakeholder.
+    answer: >-
+      Fine-tuning and RAG are both ways to make the AI smarter. Fine-tuning trains the model
+      and RAG gives it more data to use. You'd use whichever one makes the answers better.
+    expected_band: weak
+
+  - id: aipm_weak_03
+    role: ai_pm
+    question: >-
+      You are building an AI summarization tool for long legal documents. How do you evaluate
+      whether the summaries are actually "good" before shipping?
+    answer: >-
+      I'd just launch it and see what happens, and if users complain a lot we'll know something
+      is wrong with it.
+    expected_band: weak
+
+  # --- AI PM: empty (2) ---
+  - id: aipm_empty_01
+    role: ai_pm
+    question: >-
+      A stakeholder wants to use AI to 100% automate customer support refunds. Why is this a
+      good or bad idea, and how would you adjust the scope?
+    answer: ""
+    expected_band: empty
+
+  - id: aipm_empty_02
+    role: ai_pm
+    question: >-
+      Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+      Generation) to a non-technical stakeholder.
+    answer: "     "
+    expected_band: empty
+
+  # --- AI PM: off_topic (2) ---
+  - id: aipm_offtopic_01
+    role: ai_pm
+    question: >-
+      A stakeholder wants to use AI to 100% automate customer support refunds. Why is this a
+      good or bad idea, and how would you adjust the scope?
+    answer: >-
+      I've been meaning to try out a new recipe for banana bread this weekend, it seems pretty
+      easy to make and I already have most of the ingredients at home.
+    expected_band: off_topic
+
+  - id: aipm_offtopic_02
+    role: ai_pm
+    question: >-
+      Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+      Generation) to a non-technical stakeholder.
+    answer: >-
+      I usually go to the gym after work and then watch a show before bed. Nothing too exciting
+      has been going on lately.
+    expected_band: off_topic

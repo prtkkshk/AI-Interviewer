@@ -1,0 +1,41 @@
+role: ai_pm
+mode: product_sense
+questions:
+- id: ai_ps_001
+  competency: user_understanding
+  text: Design an AI-powered travel planning app. How do you make it better than a
+    user just prompting ChatGPT directly?
+- id: ai_ps_002
+  competency: tradeoff_awareness
+  text: You are designing an AI medical scribe that listens to doctor-patient conversations
+    and generates notes. Should the AI automatically save the notes to the medical
+    record, or require doctor approval? Walk me through the tradeoffs.
+- id: ai_ps_003
+  competency: ai_feasibility_awareness
+  text: How would you build a product that uses AI to detect when a driver is falling
+    asleep at the wheel?
+- id: ai_ps_004
+  competency: evaluation_thinking
+  text: Design a feature for a news app that uses AI to detect and flag clickbait
+    headlines. How will you know it's working?
+- id: ai_ps_005
+  competency: prioritization_logic
+  text: Your AI writing assistant can either get better at long-form generation (e.g.,
+    essays) or short-form refinement (e.g., tweets, emails). Which do you prioritize
+    for v1?
+- id: ai_ps_006
+  competency: failure_mode_awareness
+  text: Design an AI tutor for middle school math. How do you prevent it from just
+    giving the students the answers?
+- id: ai_ps_007
+  competency: problem_framing
+  text: Spotify wants to use GenAI to let users create custom music. How would you
+    scope this to avoid alienating artists while still delighting users?
+- id: ai_ps_008
+  competency: ai_feasibility_awareness
+  text: Design an AI system for a fast-food drive-thru that takes orders. What constraints
+    make this hard?
+- id: ai_ps_009
+  competency: tradeoff_awareness
+  text: You are building an AI email sorter. A false positive (missing an important
+    email) is much worse than a false negative. How does this shape your product design?

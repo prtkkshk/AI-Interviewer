@@ -1,0 +1,36 @@
+role: ai_pm
+mode: metrics
+questions:
+- id: ai_met_001
+  competency: evaluation_thinking
+  text: Our AI customer support bot is deflecting 40% of tickets, but customer satisfaction
+    (CSAT) has plummeted. What do you investigate first?
+- id: ai_met_002
+  competency: reasoning
+  text: We rolled out an LLM feature to summarize meetings. Usage was very high week
+    1, but dropped to near zero by week 3. Why might this happen?
+- id: ai_met_003
+  competency: metric_literacy
+  text: How do you measure the success of an AI auto-complete feature in a text editor
+    (like GitHub Copilot or Gmail Smart Compose)?
+- id: ai_met_004
+  competency: failure_mode_awareness
+  text: The latency of our GenAI image generation feature doubled overnight. What
+    components do you check?
+- id: ai_met_005
+  competency: evaluation_thinking
+  text: We shipped a new embedding model for our semantic search, and offline evals
+    showed it was 10% better. But online CTR didn't change at all. What could explain
+    this?
+- id: ai_met_006
+  competency: reasoning
+  text: Users are regenerating answers from our AI chatbot an average of 4 times per
+    session, up from 1.2 last week. Is this good or bad? How do you investigate?
+- id: ai_met_007
+  competency: metric_literacy
+  text: You run a text-to-speech AI product. What metrics indicate that your generated
+    voices sound natural to users?
+- id: ai_met_008
+  competency: failure_mode_awareness
+  text: Our RAG pipeline is suddenly returning "I don't know" for 30% of user queries,
+    up from 5%. Walk me through your debugging process.

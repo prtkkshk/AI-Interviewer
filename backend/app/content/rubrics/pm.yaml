@@ -1,0 +1,46 @@
+dimensions:
+  - id: problem_framing
+    name: Problem Framing
+    definition: "Defines the core problem and user goal clearly before jumping to solutions."
+    anchors:
+      1: "Immediately pitches solutions without understanding or defining the actual problem."
+      2: "Mentions the problem only vaguely or superficially; jumps into execution without clarifying scope or intent."
+      3: "Defines the core problem and user goal clearly before discussing solutions or actions."
+      4: "Breaks the problem down into distinct components, scopes the target use case, and identifies root needs."
+      5: "Sharply frames the problem from first principles, clarifies ambiguities, and uncovers the core strategic opportunity."
+  - id: user_understanding
+    name: User Understanding
+    definition: "Demonstrates empathy for the user and identifies distinct user segments, behaviors, and needs."
+    anchors:
+      1: "Ignores the user entirely; designs only for internal convenience or treats users as a generic monolith."
+      2: "Superficial understanding; merely repeats prompt keywords or relies on simplistic stereotypes without exploring user intent."
+      3: "Identifies target user segments and describes their core needs, motivations, and context of use."
+      4: "Logically differentiates user cohorts (e.g. new vs power users, low-intent vs high-intent) with distinct pain points and behaviors."
+      5: "Deeply insightful empathy; uncovers non-obvious user psychology, behavioral friction, and centers the solution entirely on user needs."
+  - id: prioritization_logic
+    name: Prioritization Logic
+    definition: "Uses a structured approach and sensible criteria to decide what matters most and what to cut."
+    anchors:
+      1: "No prioritization logic; tries to do everything, acts on pure impulse, or cannot make a cut."
+      2: "Superficial prioritization based on raw gut feel, convenience, or arbitrary urgency without evaluating criteria."
+      3: "Applies sensible criteria (e.g. urgency vs importance, customer impact, or core vs secondary goals) to choose what to do first."
+      4: "Applies a structured multi-factor framework or clear decision criteria (e.g. severity vs reach, primary vs guardrail metrics, user segment focus) with clear rationale."
+      5: "Decisive and strategically rigorous; systematically evaluates competing tradeoffs and clearly defends what gets prioritized and what gets cut."
+  - id: tradeoff_awareness
+    name: Tradeoff Awareness
+    definition: "Recognizes the costs, risks, gaming potential, and downsides of a proposed decision."
+    anchors:
+      1: "Presents solutions as completely flawless; oblivious to downsides, costs, or risks."
+      2: "Acknowledges a basic risk or downside only when prompted, or dismisses risks without any thought of mitigation."
+      3: "Acknowledges basic tradeoffs or constraints (e.g. speed vs quality, user friction, competitive alternatives, relationship vs tech debt)."
+      4: "Proactively identifies key tradeoffs, risks of metric gaming, or cohort divergences, explaining the rationale for the chosen compromise."
+      5: "Embraces complex tradeoffs explicitly; evaluates secondary effects and opportunity costs, defending the chosen path with robust mitigations."
+  - id: metric_literacy
+    name: Metric Literacy
+    definition: "Chooses relevant, measurable success metrics and counter-metrics that reflect true value delivery."
+    anchors:
+      1: "Proposes non-measurable aspirations ('make it better') or has no understanding of metrics."
+      2: "Relies on vanity or superficial metrics (e.g. total downloads, app store stars) that do not reflect retention or true product value."
+      3: "Selects relevant, measurable success metrics (e.g. active retention, repeat usage, task completion) tied to core value."
+      4: "Selects a strong primary success metric paired with a sensible counter-metric or guardrail to prevent metric gaming."
+      5: "Defines a precise North Star metric directly tied to value delivery, supported by paired counter-metrics, leading indicators, and cohort segmentation."

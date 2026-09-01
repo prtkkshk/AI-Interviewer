@@ -1,0 +1,37 @@
+id: metrics_signup_drop_01
+role: [pm]
+title: "Signups dropped 15% week over week"
+brief: |
+  You're the PM for a B2C productivity app. Last week signups fell 15% vs the prior week.
+  The team is looking at you. Investigate.
+hidden_root_cause: |
+  A marketing partner's referral link broke after a URL-structure change shipped Tuesday;
+  organic signups are flat, paid is flat, referral is down ~90%.
+dimensions_probed: [metric_literacy, problem_framing, prioritization_logic, reasoning]
+clues:
+  - id: c_segment_channel
+    unlock_keywords: [channel, source, referral, organic, paid, utm, acquisition]
+    unlock_intent: "Candidate asks to break the drop down by acquisition channel."
+    reveal: "Organic and paid are flat week over week. Referral signups are down 91%."
+    is_red_herring: false
+    weight: critical
+  - id: c_timing
+    unlock_keywords: [when, day, timeline, gradual, sudden, spike]
+    unlock_intent: "Candidate asks when the drop started or whether it was gradual."
+    reveal: "The drop starts sharply on Tuesday and stays flat-low after."
+    weight: important
+  - id: c_platform_red_herring
+    unlock_keywords: [ios, android, platform, device, app version, mobile, web]
+    unlock_intent: "Candidate asks about platform/device split."
+    reveal: "iOS, Android, and Web are proportionally identical. No platform skew."
+    is_red_herring: true
+    weight: neutral
+  - id: c_deploys
+    unlock_keywords: [deploy, release, ship, change, code, experiment, ab test]
+    unlock_intent: "Candidate asks what changed or shipped around the drop."
+    reveal: "A URL-structure change shipped Tuesday morning."
+    weight: critical
+ideal_path: [c_timing, c_platform_red_herring, c_segment_channel, c_deploys]
+closing_criteria:
+  must_name: [referral, link, url]
+  min_critical_clues: 2

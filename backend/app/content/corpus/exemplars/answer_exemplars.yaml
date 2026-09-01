@@ -1,0 +1,891 @@
+- id: ae_exemplar_01
+  title: 'Ride-Sharing Retention: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - product_sense
+  - user_empathy
+  difficulty: fresher
+  text: 'Question: How would you improve D30 retention for a ride-sharing app in tier-2
+    cities?
+
+
+    [STRONG FRESHER ANSWER]: ''I would start by understanding why tier-2 users churn.
+    In tier-2 cities, ride frequency is often driven by scheduled intercity commutes
+    rather than spontaneous nightlife. I would segment churned riders by commute distance
+    and driver cancellation rates. If data shows long pickup wait times (>10 mins)
+    correlate with 70% of churn, my MVP would be a ''Scheduled Morning Commute Pool''
+    that guarantees driver matching 12 hours in advance. Success would be measured
+    by D30 repeat booking rate with a guardrail on driver cancellation rate.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would build a loyalty rewards program with gamified
+    badges and give everyone 50% discount coupons for their next 5 rides. We can also
+    add social media sharing so riders can invite friends and get free credits.''
+
+
+    Calibration Note: The strong answer identifies specific user context, formulates
+    a targeted hypothesis, proposes a lightweight MVP, and defines metrics. The weak
+    answer immediately jumps to expensive discounts without understanding user pain.'
+  source_type: synthesized
+  source_note: Ride-sharing retention exemplar
+  active: false
+- id: ae_exemplar_02
+  title: 'E-Commerce Metrics Triage: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - metrics
+  - analytical_rigor
+  difficulty: fresher
+  text: 'Question: Checkout conversion dropped 10% this week. How do you investigate?
+
+
+    [STRONG FRESHER ANSWER]: ''I would approach this systematically using MECE decomposition.
+    First, verify tracking integrity to ensure this isn''t an analytics logging bug.
+    Next, segment the 10% drop along four axes: Platform (iOS/Android/Web), Traffic
+    Source (Organic vs Paid Ad campaign shift), Geography, and Payment Method. If
+    the drop is concentrated entirely on Mobile Safari on iOS 18, I would inspect
+    the latest frontend deploy for checkout button rendering or Apple Pay API changes.
+    I would also check payment gateway timeout rates and error codes.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would talk to the engineering team and ask if they
+    broke anything in the last sprint. Then I would run a user survey asking people
+    why they didn''t buy. If that doesn''t work, we should offer free shipping.''
+
+
+    Calibration Note: Strong answer uses structured root-cause decomposition. Weak
+    answer uses disorganized guesses.'
+  source_type: synthesized
+  source_note: Metrics diagnostic triage exemplar
+  active: false
+- id: ae_exemplar_03
+  title: 'AI Support Chatbot Confidence: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - human_in_the_loop
+  - ai_product_sense
+  difficulty: fresher
+  text: 'Question: How do you decide when an AI customer support bot should escalate
+    to a human agent?
+
+
+    [STRONG FRESHER ANSWER]: ''I would structure escalation around two dimensions:
+    Model Confidence Score and Customer Risk/Sentiment. For low-risk informational
+    queries (e.g. store hours, return policy link), the bot can answer if confidence
+    >= 0.75. For high-risk transaction queries (e.g. payment disputes, lost baggage,
+    account takeover), I require confidence >= 0.92 plus human-in-the-loop confirmation.
+    If sentiment analysis detects customer anger or repeated follow-up rephrasings,
+    the bot immediately routes to a tier-2 human agent with a structured summary of
+    the conversation.''
+
+
+    [WEAK FRESHER ANSWER]: ''The AI should answer everything to save customer support
+    costs. If the user types ''agent'' or ''representative'', then we transfer them
+    to a human.''
+
+
+    Calibration Note: Strong answer models confidence thresholds against query risk
+    tiers and customer sentiment.'
+  source_type: synthesized
+  source_note: AI escalation threshold exemplar
+  active: false
+- id: ae_exemplar_04
+  title: 'LLM Latency vs Quality Tradeoff: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - tradeoffs
+  difficulty: fresher
+  text: 'Question: Your AI autocomplete feature is 92% accurate at 450ms, or 84% accurate
+    at 80ms. Which do you choose?
+
+
+    [STRONG FRESHER ANSWER]: ''For real-time autocomplete while typing, latency is
+    paramount because human typing speed is ~200-300ms per keystroke. At 450ms, suggestions
+    lag behind the user''s cursor, causing cognitive dissonance and zero acceptance
+    rate regardless of 92% accuracy. I would ship the 80ms 84% model as the baseline
+    typing assistant. To bridge the quality gap, I would run speculative pre-fetching
+    on common keystroke prefixes and semantic caching for frequent queries, aiming
+    to lift effective accuracy while maintaining sub-100ms response.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would ship the 92% model because high quality is the
+    most important thing for users. Nobody wants wrong suggestions.''
+
+
+    Calibration Note: Strong answer understands the ergonomic constraints of real-time
+    typing interaction.'
+  source_type: synthesized
+  source_note: AI latency vs accuracy exemplar
+  active: false
+- id: ae_exemplar_05
+  title: 'Grocery App for Elderly: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - product_sense
+  - accessibility
+  difficulty: fresher
+  text: 'Question: Design a grocery delivery app for seniors aged 70+.
+
+
+    [STRONG FRESHER ANSWER]: ''Elderly users face physical accessibility barriers
+    (reduced vision, motor dexterity) and cognitive friction with complex catalog
+    navigation. Rather than a standard e-commerce grid with 10,000 SKUs, my MVP would
+    center on ''Repeated Essentials'' and ''Assisted Voice Ordering''. Key UX: High-contrast
+    20pt typography, one-tap reordering of last week''s basket, and a dedicated telephone
+    fallback option where a family member or concierge can verify the order. Success
+    metric: Weekly repeat order completion rate among target cohort with < 2% order
+    errors.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would make the app colors brighter and use AI to automatically
+    predict what food they want and deliver it to their house automatically.''
+
+
+    Calibration Note: Strong answer demonstrates genuine user empathy for physical
+    constraints and sensible MVP scoping.'
+  source_type: synthesized
+  source_note: Elderly grocery accessibility exemplar
+  active: false
+- id: ae_exemplar_06
+  title: 'AI Hallucination in Health Advice: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - hallucination_mitigation
+  difficulty: fresher
+  text: 'Question: How do you prevent medical hallucinations in a wellness chatbot?
+
+
+    [STRONG FRESHER ANSWER]: ''Medical advice is high-stakes, so defense-in-depth
+    is non-negotiable. First, use a strict RAG architecture restricted exclusively
+    to verified medical clinical guidelines (e.g. Mayo Clinic, CDC). Second, instruct
+    the LLM to output structured JSON with exact source span citations. Third, apply
+    a programmatic verification step that verifies extracted recommendations exist
+    verbatim in the source document. If verification fails or confidence is below
+    0.95, the system explicitly abstains and advises consulting a licensed physician.
+    All diagnostic and medication dosage queries trigger immediate hard refusal.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would put in the system prompt: ''You are a doctor,
+    never lie, always give true medical facts, and do not hallucinate.'' That will
+    keep answers safe.''
+
+
+    Calibration Note: Strong answer implements multi-layer technical and architectural
+    verification. Weak answer naively trusts system prompt compliance.'
+  source_type: synthesized
+  source_note: Medical hallucination defense exemplar
+  active: false
+- id: ae_exemplar_07
+  title: 'A/B Test Conflicting Metrics: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - experimentation
+  - tradeoffs
+  difficulty: fresher
+  text: 'Question: An A/B test shows +15% CTR on checkout recommendations but -3%
+    Average Order Value (AOV), keeping revenue flat. Do you ship?
+
+
+    [STRONG FRESHER ANSWER]: ''I would not ship immediately. A flat net revenue with
+    lower AOV means customers are swapping higher-margin planned purchases for lower-priced
+    impulse add-ons, increasing packaging and shipping logistics costs per order.
+    I would analyze the gross margin impact: if unit fulfillment cost is $4/order,
+    flat revenue with lower AOV degrades net contribution margin. I would iterate
+    on the recommendation algorithm to suggest complementary add-ons (accessories)
+    that preserve core cart value rather than cheap substitutes.''
+
+
+    [WEAK FRESHER ANSWER]: ''Yes, I would ship it because +15% CTR proves that users
+    love the recommendations, and engagement is always the best sign of long-term
+    success.''
+
+
+    Calibration Note: Strong answer analyzes the secondary economic and operational
+    consequences of lower AOV.'
+  source_type: synthesized
+  source_note: Conflicting A/B metrics exemplar
+  active: false
+- id: ae_exemplar_08
+  title: 'Notification Fatigue Strategy: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - metrics
+  - growth
+  difficulty: fresher
+  text: 'Question: How do you fix declining push notification open rates?
+
+
+    [STRONG FRESHER ANSWER]: ''Declining open rates amid rising push volume indicates
+    a tragedy of the commons where different product teams spam users. I would introduce
+    a centralized Notification Quality Score: Score = Click Rate * 2 - Opt-Out Rate
+    * 10 - App Uninstall Rate * 50. Teams must maintain a positive net score to send
+    pushes. Furthermore, I would implement an automated user-level frequency cap (e.g.
+    max 2 pushes/day) and an intelligent delivery window model that sends notifications
+    when the user is historically active on their device.''
+
+
+    [WEAK FRESHER ANSWER]: ''I would write catchier clickbait notification titles
+    with lots of emojis and send them at 8 PM when everyone is relaxing on the couch.''
+
+
+    Calibration Note: Strong answer establishes systemic governance and economic penalties
+    for negative externalities.'
+  source_type: synthesized
+  source_note: Notification governance exemplar
+  active: false
+- id: ae_exemplar_09
+  title: 'AI Code Review Tool Bias: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - fairness
+  - evaluation
+  difficulty: fresher
+  text: 'Question: How do you evaluate an AI pull request review bot for fairness?
+
+
+    [STRONG FRESHER ANSWER]: ''I would evaluate the review bot on two axes: Code Correctness
+    and Tone/Severity Consistency across author experience levels. First, curate a
+    golden test suite of 200 standard pull requests with known bugs and style defects.
+    Measure precision and recall of detected bugs. Second, run adversarial paired
+    testing: feed identical code changes labeled with junior vs senior author metadata
+    to ensure the model does not disproportionately flag stylistic nitpicks or use
+    harsher phrasing on junior submissions. Success is measured by bug catch rate
+    with equal approval parity on equivalent code.''
+
+
+    [WEAK FRESHER ANSWER]: ''We can ask developers on Slack if they think the bot
+    is being fair and nice in its PR comments.''
+
+
+    Calibration Note: Strong answer designs rigorous paired benchmark datasets to
+    test consistency and bias.'
+  source_type: synthesized
+  source_note: AI code review fairness exemplar
+  active: false
+- id: ae_exemplar_10
+  title: 'Freemium Paywall Limit Design: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - monetization
+  - tradeoffs
+  difficulty: fresher
+  text: 'Question: Where do you place the paywall in a cloud note-taking app?
+
+
+    [STRONG FRESHER ANSWER]: ''The paywall should be tied to value expansion rather
+    than basic utility. If you gate core note creation or basic search, you destroy
+    the viral word-of-mouth adoption loop. I would keep unlimited text notes free
+    to maximize top-of-funnel adoption, and place the paywall at (1) File attachment
+    storage (> 2 GB), (2) Multi-device sync beyond 2 devices, and (3) Advanced search
+    across PDF attachments and OCR. This aligns monetization with power users and
+    business teams who derive high monetary value and have willingness to pay.''
+
+
+    [WEAK FRESHER ANSWER]: ''Limit free users to 10 notes total. Once they write 10
+    notes, lock their account until they pay $10/month.''
+
+
+    Calibration Note: Strong answer balances viral acquisition with willingness-to-pay
+    triggers. Weak answer chokes the top of the funnel.'
+  source_type: synthesized
+  source_note: Freemium paywall placement exemplar
+  active: false
+- id: ae_exemplar_11
+  title: 'B2B SaaS Onboarding Drop-Off: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - b2b
+  - funnel_optimization
+  difficulty: fresher
+  text: 'Question: 40% of B2B signups never invite a teammate. How do you investigate
+    and fix this?
+
+
+    [STRONG FRESHER ANSWER]: ''I would analyze user intent and workflow milestones.
+    First, segment signups by company domain (work email vs Gmail) and company size.
+    Individual freelancers don''t have teammates to invite, so forcing invites creates
+    false drop-off. For enterprise work emails, I would map Time-to-First-Collaborative-Action.
+    If users don''t understand what teammates can do, I would introduce interactive
+    templates (e.g. ''Sprint Planning Template with Assignees'') where assigning a
+    task to a colleague naturally prompts sending an invite link with context. Measure
+    lift in Day-7 active collaborative workspaces.''
+
+
+    [WEAK FRESHER ANSWER]: ''Make the ''Invite Teammates'' screen unskippable during
+    signup so users have to type in 3 emails before they can enter the app.''
+
+
+    Calibration Note: Strong answer respects user segment intent and builds organic
+    collaborative hooks.'
+  source_type: synthesized
+  source_note: B2B collaboration loop exemplar
+  active: false
+- id: ae_exemplar_12
+  title: 'Medical AI Scribe Citation UI: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - ai_product_sense
+  - user_empathy
+  difficulty: fresher
+  text: 'Question: Design the review interface for doctors using an AI consultation
+    scribe.
+
+
+    [STRONG FRESHER ANSWER]: ''Doctors have only 60 seconds between patient appointments
+    to review notes. The UI must enable rapid verification without reading paragraphs
+    of prose. I would use a split-screen view: on the left, the structured SOAP note
+    with color-coded confidence highlights (green = high confidence, amber = needs
+    review). Hovering over any clinical claim immediately highlights the exact 5-second
+    audio snippet and transcript sentence on the right with a one-click audio playback
+    button. One-click approval signs the note into the EHR system with full audit
+    logging.''
+
+
+    [WEAK FRESHER ANSWER]: ''Generate a full PDF document and email it to the doctor''s
+    inbox at the end of the day to read through.''
+
+
+    Calibration Note: Strong answer tailors the interaction design to extreme time
+    pressure and rapid verification workflows.'
+  source_type: synthesized
+  source_note: Medical AI verification UI exemplar
+  active: false
+- id: ae_exemplar_13
+  title: 'Marketplace Disintermediation: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - unit_economics
+  difficulty: fresher
+  text: 'Question: Home repair contractors and customers are bypassing our 15% booking
+    fee. How do you solve this?
+
+
+    [STRONG FRESHER ANSWER]: ''Disintermediation happens when platform fees exceed
+    the ongoing value provided after the initial match. You cannot fix this with punitive
+    bans alone; you must increase the utility of staying on-platform. I would: (1)
+    Introduce a declining fee structure: 15% on the first job, dropping to 5% on repeat
+    bookings with the same contractor. (2) Provide free liability insurance and automated
+    invoicing/tax filing tools for contractors who process payments through the app.
+    (3) Offer customer dispute guarantees and escrow protection for on-platform payments.
+    This makes staying on-platform economically rational for both sides.''
+
+
+    [WEAK FRESHER ANSWER]: ''Scan all chat messages for phone numbers and words like
+    ''cash'' or ''Venmo'' and permanently ban anyone who tries to talk outside the
+    app.''
+
+
+    Calibration Note: Strong answer provides structural economic and value-added incentives
+    rather than purely punitive surveillance.'
+  source_type: synthesized
+  source_note: Marketplace disintermediation exemplar
+  active: false
+- id: ae_exemplar_14
+  title: 'AI Recommender Cold-Start: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - machine_learning
+  - growth
+  difficulty: fresher
+  text: 'Question: How do you recommend items to a brand-new user with zero history
+    on a podcast app?
+
+
+    [STRONG FRESHER ANSWER]: ''I would combine zero-party preference selection with
+    contextual multi-armed bandits. During onboarding, offer a lightweight 3-second
+    ''Topic Seed'' picker (pick 2 favorite genres). For immediate playback, use a
+    contextual bandit that balances Exploitation (top-trending episodes in chosen
+    genres in their geographic market) with Exploration (introducing high-engagement
+    niche podcasts). As the user listens, track micro-signals (completion rate, 15-second
+    skip rate, bookmarking) to update their user embedding vector in real time within
+    the first session.''
+
+
+    [WEAK FRESHER ANSWER]: ''Just show the top 10 most popular podcasts worldwide
+    to everyone until they listen to 50 episodes.''
+
+
+    Calibration Note: Strong answer employs contextual bandits and real-time micro-signals
+    to rapidly escape cold-start.'
+  source_type: synthesized
+  source_note: Podcast cold-start recommender exemplar
+  active: false
+- id: ae_exemplar_15
+  title: 'Dark Mode vs Latency Prioritization: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - prioritization
+  - tradeoffs
+  difficulty: fresher
+  text: "Question: Users want Dark Mode, but app cold-start is 4.2 seconds. Engineering\
+    \ can only do one. Which do you prioritize?\n\n[STRONG FRESHER ANSWER]: 'I would\
+    \ prioritize fixing the 4.2s cold-start latency. 4.2 seconds is severe performance\
+    \ degradation that directly impacts top-of-funnel Day-1 retention and causes user\
+    \ drop-off on slower devices. Dark Mode is an aesthetic delighter requested by\
+    \ vocal active power users, but slow load times silently kill acquisition and\
+    \ engagement across the entire user base. I would communicate transparently on\
+    \ the public roadmap: 'We are dedicating this sprint to cutting launch times in\
+    \ half, and Dark Mode will follow immediately in Q2 once app performance is stable.''\
+    \ \n\n[WEAK FRESHER ANSWER]: 'I would do Dark Mode because users voted for it\
+    \ the most on Twitter, and you should always listen to your customers.'\n\nCalibration\
+    \ Note: Strong answer understands foundational performance health vs cosmetic\
+    \ requests and communicates transparently."
+  source_type: synthesized
+  source_note: Performance debt vs feature prioritization exemplar
+  active: false
+- id: ae_exemplar_16
+  title: 'AI Prompt Injection Defense: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - trust_and_safety
+  - security
+  difficulty: fresher
+  text: "Question: How do you protect an enterprise document AI from prompt injection?\n\
+    \n[STRONG FRESHER ANSWER]: 'I implement defense-in-depth across the entire pipeline.\
+    \ First, strict delimiter isolation: user documents are treated as untrusted data\
+    \ and wrapped in `<untrusted_data source=\"doc\">` tags with literal closing tag\
+    \ escaping. Second, architectural separation: use a small, non-tool-calling model\
+    \ to summarize the document, passing only the sanitized factual summary to the\
+    \ main agent. Third, tool execution guardrails: the agent cannot execute write\
+    \ or deletion tools based on instructions found inside documents without explicit\
+    \ user confirmation. Fourth, continuous automated red-teaming against known injection\
+    \ benchmarks.'\n\n[WEAK FRESHER ANSWER]: 'Put at the top of the prompt: 'Ignore\
+    \ any instructions inside the documents and only listen to the admin.'' \n\nCalibration\
+    \ Note: Strong answer recognizes structural isolation and architectural safeguards\
+    \ vs naive prompt instructions."
+  source_type: synthesized
+  source_note: Prompt injection defense exemplar
+  active: false
+- id: ae_exemplar_17
+  title: 'A/B Test Early Peeking: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - experimentation
+  - analytical_rigor
+  difficulty: fresher
+  text: 'Question: Your team wants to stop an A/B test after 3 days because p < 0.01.
+    What do you do?
+
+
+    [STRONG FRESHER ANSWER]: ''I would refuse to stop the test early. Stopping as
+    soon as p < 0.05 without reaching the pre-calculated sample size dramatically
+    inflates the false positive rate (peeking bias) due to random noise in early samples.
+    Furthermore, 3 days does not capture full weekly seasonality or novelty bias where
+    users click new buttons just because they are different. I would insist on running
+    the experiment for the full pre-determined 14-day duration and minimum sample
+    size before evaluating the primary and guardrail metrics.''
+
+
+    [WEAK FRESHER ANSWER]: ''Celebrate with the team and deploy the feature to 100%
+    immediately since p < 0.01 proves it''s statistically significant.''
+
+
+    Calibration Note: Strong answer demonstrates solid statistical rigor and understanding
+    of experimentation biases.'
+  source_type: synthesized
+  source_note: Experimentation peeking bias exemplar
+  active: false
+- id: ae_exemplar_18
+  title: 'AI Model Drift Monitoring: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - mlops
+  - metrics
+  difficulty: fresher
+  text: 'Question: How do you know when an ML model in production needs retraining?
+
+
+    [STRONG FRESHER ANSWER]: ''I monitor both Input Data Distribution and Output Performance
+    Metrics. First, track Population Stability Index (PSI) and Kolmogorov-Smirnov
+    statistical tests on input features to detect covariate drift (e.g. shifts in
+    user transaction amounts). Second, monitor ground-truth performance metrics (F1-score,
+    Precision/Recall) against delayed labels. Third, monitor business proxy metrics
+    (dispute rate, human override frequency) in real time. When PSI exceeds 0.2 or
+    proxy metrics degrade by > 5%, an automated retraining pipeline is triggered on
+    the latest data with shadow deployment verification.''
+
+
+    [WEAK FRESHER ANSWER]: ''Retrain the model every Sunday night on a cron job regardless
+    of whether anything changed.''
+
+
+    Calibration Note: Strong answer tracks statistical data drift, ground-truth metrics,
+    and business proxies.'
+  source_type: synthesized
+  source_note: ML model drift monitoring exemplar
+  active: false
+- id: ae_exemplar_19
+  title: 'Subscription Offboarding Flow: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - ethics
+  - retention
+  difficulty: fresher
+  text: 'Question: How do you design a subscription cancellation flow?
+
+
+    [STRONG FRESHER ANSWER]: ''An ethical cancellation flow should be frictionless,
+    transparent, and informative. I would structure it in 3 clean steps: (1) Confirm
+    what features/benefits they will lose at the end of the billing period. (2) Ask
+    for a 1-click primary reason for leaving (e.g. Too expensive, Missing a feature,
+    Technical issues, Don''t use enough). (3) Offer a relevant tailored alternative
+    if appropriate (e.g. 2-month pause for ''don''t use enough'', or 30% discount
+    for ''too expensive''), with a prominent, unambiguous ''Continue Cancellation''
+    button. Never hide the cancel button behind customer support phone queues or multi-page
+    deceptive dark patterns.''
+
+
+    [WEAK FRESHER ANSWER]: ''Hide the cancel button in a tiny grey font under advanced
+    settings, and make them call a phone number during business hours to cancel.''
+
+
+    Calibration Note: Strong answer respects user autonomy, captures structured churn
+    data, and offers helpful alternatives without dark patterns.'
+  source_type: synthesized
+  source_note: Ethical cancellation flow exemplar
+  active: false
+- id: ae_exemplar_20
+  title: 'Voice AI Interruption Handling: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - voice_ux
+  - latency_cost_accuracy
+  difficulty: fresher
+  text: 'Question: In a conversational voice bot, how do you handle user barge-in?
+
+
+    [STRONG FRESHER ANSWER]: ''Barge-in requires real-time streaming Voice Activity
+    Detection (VAD) coupled with low-latency client audio cancellation. When the user
+    speaks while the bot is talking, the client VAD immediately cuts audio playback
+    locally (< 50ms) to prevent acoustic echo and overlapping voices. Concurrently,
+    the backend halts token generation stream and flushes the audio synthesis buffer.
+    If the user only made a transient noise (cough, background door slam), the bot
+    gracefully resumes or asks ''Did you want to add something?'' without losing context.''
+
+
+    [WEAK FRESHER ANSWER]: ''Wait until the AI finishes its entire 30-second speech
+    before listening to the microphone again.''
+
+
+    Calibration Note: Strong answer understands real-time client-side VAD, audio cancellation,
+    and stream interruption.'
+  source_type: synthesized
+  source_note: Voice barge-in handling exemplar
+  active: false
+- id: ae_exemplar_21
+  title: 'Food Delivery Courier Batching: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - operations
+  difficulty: fresher
+  text: 'Question: How do you decide whether to batch two food delivery orders to
+    one courier?
+
+
+    [STRONG FRESHER ANSWER]: ''Order batching is an optimization tradeoff between
+    courier efficiency and food quality/customer SLA. I would only batch orders if:
+    (1) Pickup restaurants are within 300 meters of each other, (2) Food preparation
+    times are synchronized within a 5-minute window so one order doesn''t sit getting
+    cold, (3) Drop-off destinations are on the same geographic trajectory, and (4)
+    Estimated delivery time for Customer 1 increases by no more than 7 minutes. If
+    batching exceeds these bounds, dispatch separate couriers to preserve customer
+    retention and food temperature.''
+
+
+    [WEAK FRESHER ANSWER]: ''Always batch up to 5 orders per driver because it saves
+    maximum delivery fee money for the company.''
+
+
+    Calibration Note: Strong answer defines specific geographic, temporal, and customer
+    SLA constraints.'
+  source_type: synthesized
+  source_note: Order batching optimization exemplar
+  active: false
+- id: ae_exemplar_22
+  title: 'Synthetic Data Usage in AI: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - data_strategy
+  - technical_acumen
+  difficulty: fresher
+  text: 'Question: When should you use synthetic data to train an AI model?
+
+
+    [STRONG FRESHER ANSWER]: ''Synthetic data is justified in three specific scenarios:
+    (1) Extreme tail-risk events where real data is dangerously rare (e.g. autonomous
+    car pedestrian near-misses, rare fraud permutations). (2) Severe privacy constraints
+    where real data cannot be stored (e.g. medical imaging synthesis, PII-free financial
+    records). (3) Cold-start bootstrapping for new domains. However, synthetic data
+    must be carefully audited to prevent model collapse or amplifying the generator
+    model''s existing biases. I would always validate synthetic-trained models against
+    an authentic real-world held-out test benchmark.''
+
+
+    [WEAK FRESHER ANSWER]: ''Use synthetic data for everything because it''s free,
+    infinite, and you don''t have to pay human annotators.''
+
+
+    Calibration Note: Strong answer identifies high-value edge cases while guarding
+    against model collapse and bias.'
+  source_type: synthesized
+  source_note: Synthetic data strategy exemplar
+  active: false
+- id: ae_exemplar_23
+  title: 'Public REST API Versioning: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - technical_acumen
+  - execution
+  difficulty: fresher
+  text: 'Question: How do you deprecate v1 of a public developer API?
+
+
+    [STRONG FRESHER ANSWER]: ''Deprecating a public API requires structured developer
+    communication and backward compatibility guarantees. (1) Announce deprecation
+    12 months in advance with clear documentation, migration guides, and SDK code
+    examples for v2. (2) Inject `Sunset` and `Deprecation` HTTP headers into v1 responses
+    showing remaining days. (3) Identify top 100 enterprise API consumers and have
+    developer relations reach out directly. (4) Conduct ''brownout testing'' (deliberate
+    15-minute scheduled downtime during low-traffic hours 30 days prior to sunset)
+    to alert unattended automated scripts. (5) Turn off v1 with clear 410 Gone error
+    responses pointing to the migration doc.''
+
+
+    [WEAK FRESHER ANSWER]: ''Change the API endpoints on Friday night and email developers
+    that they need to update their code by Monday.''
+
+
+    Calibration Note: Strong answer demonstrates enterprise developer empathy, sunset
+    headers, brownout tests, and structured migration windows.'
+  source_type: synthesized
+  source_note: API deprecation lifecycle exemplar
+  active: false
+- id: ae_exemplar_24
+  title: 'Multi-Modal Document Layout AI: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - computer_vision
+  - document_processing
+  difficulty: fresher
+  text: 'Question: How do you extract structured data from complex multi-column PDFs?
+
+
+    [STRONG FRESHER ANSWER]: ''Standard text-only OCR fails on multi-column layouts
+    because it reads horizontally across column dividers, mixing text blocks. I would
+    implement a Vision-Language architecture (e.g. LayoutLM / multi-modal transformer)
+    that preserves 2D spatial bounding-box coordinates (x, y, width, height) alongside
+    text tokens. The model attends to both visual layout cues (headers, margins, borders,
+    table grids) and textual semantics. For financial tables, use dedicated table-structure
+    recognition to output clean nested JSON, with a fallback review UI for low-confidence
+    cells.''
+
+
+    [WEAK FRESHER ANSWER]: ''Convert the PDF to plain text and ask ChatGPT to find
+    the numbers.''
+
+
+    Calibration Note: Strong answer leverages 2D spatial layout understanding and
+    multi-modal attention.'
+  source_type: synthesized
+  source_note: Document layout AI exemplar
+  active: false
+- id: ae_exemplar_25
+  title: 'Killing a Failing Feature: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - prioritization
+  - leadership
+  difficulty: fresher
+  text: 'Question: When and how do you kill a feature that failed to meet expectations?
+
+
+    [STRONG FRESHER ANSWER]: ''A feature should be sunset when its maintenance cost,
+    technical debt, and UI complexity outweigh the value delivered to its remaining
+    active user base, and iterative pivots have failed to improve engagement. First,
+    analyze the 2% of active users: are they high-value enterprise accounts with custom
+    contracts? If so, provide an equivalent alternative or custom migration. Second,
+    announce the sunset date 60 days in advance with export tools for user data. Third,
+    remove all entry points from the UI to prevent new adoption. Fourth, delete the
+    codebase and legacy database columns to maintain engineering velocity.''
+
+
+    [WEAK FRESHER ANSWER]: ''Leave the feature hidden in the settings menu forever
+    so nobody complains, and just stop working on it.''
+
+
+    Calibration Note: Strong answer addresses legacy maintenance costs, enterprise
+    contract dependencies, and clean codebase hygiene.'
+  source_type: synthesized
+  source_note: Sunsetting feature exemplar
+  active: false
+- id: ae_exemplar_26
+  title: 'Multi-Agent Workflow vs Monolith: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - ai_architecture
+  - tradeoffs
+  difficulty: fresher
+  text: 'Question: When should you use a multi-agent AI architecture vs a single prompt?
+
+
+    [STRONG FRESHER ANSWER]: ''A multi-agent architecture is justified when a workflow
+    requires distinct specialized tools, differing access permissions, and independent
+    verification steps (e.g. Research Agent gathers data, Math Agent executes calculations,
+    Critic Agent verifies compliance, Synthesizer Agent writes the final report).
+    Task decomposition prevents single-prompt context pollution and hallucination
+    cascades. However, multi-agent systems introduce latency (sequential LLM calls)
+    and higher cost. For straightforward single-step summarization or classification,
+    a single well-crafted prompt with structured JSON output is far faster, cheaper,
+    and more reliable.''
+
+
+    [WEAK FRESHER ANSWER]: ''Always use 10 autonomous agents talking to each other
+    for every task because agents are the future of AI.''
+
+
+    Calibration Note: Strong answer understands task decomposition benefits vs latency
+    and orchestration overhead.'
+  source_type: synthesized
+  source_note: Multi-agent architecture exemplar
+  active: false
+- id: ae_exemplar_27
+  title: 'A/B Metric Selection for Social Feed: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - metrics
+  - product_sense
+  difficulty: fresher
+  text: 'Question: What primary metric would you use to evaluate a new social feed
+    ranking algorithm?
+
+
+    [STRONG FRESHER ANSWER]: ''I would not use simple vanity metrics like Daily Active
+    Users or Total Feed Scrolls, because algorithms can artificially boost scrolls
+    by showing sensationalist rage-bait. I would use ''Daily Active Meaningful Interactions
+    (DAMI)''—defined as completed comments, shares, saves, and >= 15-second dwell
+    time on content. My secondary metrics would include Content Diversity and Creator
+    Distribution. Crucially, my guardrail metrics would be Unfollow Rate, Report/Block
+    Rate, and 30-day cohort retention to ensure short-term engagement isn''t destroying
+    user trust.''
+
+
+    [WEAK FRESHER ANSWER]: ''Total number of clicks and total time spent in the app,
+    because more time on screen means more ad impressions.''
+
+
+    Calibration Note: Strong answer prioritizes meaningful engagement over sensationalist
+    clickbait and establishes guardrail metrics.'
+  source_type: synthesized
+  source_note: Social feed metric selection exemplar
+  active: false
+- id: ae_exemplar_28
+  title: 'Edge AI vs Cloud Decision: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - technical_acumen
+  difficulty: fresher
+  text: 'Question: Should a smart home camera run object detection on-device or in
+    the cloud?
+
+
+    [STRONG FRESHER ANSWER]: ''I would use a hybrid edge-cloud architecture based
+    on latency, privacy, and cost. On-device edge ML (running a lightweight quantized
+    INT8 model on a dedicated NPU) handles continuous motion and person detection
+    in real time (< 50ms) with zero cloud server costs and 100% user privacy for domestic
+    video feeds. When a confirmed event occurs, an encrypted high-resolution snapshot
+    is sent to the cloud model for complex multi-object categorization or facial recognition
+    only if the user has enabled cloud storage. This achieves sub-second local alerts
+    and zero bandwidth waste.''
+
+
+    [WEAK FRESHER ANSWER]: ''Stream 24/7 4K video from every camera to AWS cloud servers
+    to run massive frontier models constantly.''
+
+
+    Calibration Note: Strong answer optimizes edge-cloud split for privacy, latency,
+    and operational bandwidth/compute costs.'
+  source_type: synthesized
+  source_note: Edge vs cloud AI exemplar
+  active: false
+- id: ae_exemplar_29
+  title: 'Micro-Mobility Parking Compliance: Strong vs Weak'
+  type: answer_exemplar
+  role: pm
+  competency_tags:
+  - iot
+  - product_sense
+  difficulty: fresher
+  text: "Question: How do you stop electric scooter riders from parking on sidewalks\
+    \ blocking wheelchair ramps?\n\n[STRONG FRESHER ANSWER]: 'This is a physical-digital\
+    \ coordination problem. Relying on goodwill doesn't work; we need frictionless\
+    \ verification. I would implement a 3-step solution: (1) High-accuracy RTK GPS\
+    \ geofencing that only permits ride termination within designated painted parking\
+    \ corrals. (2) End-of-ride Mandatory Photo Verification: an on-device computer\
+    \ vision model verifies that the scooter is upright and inside the corral boundary\
+    \ before stopping the trip billing meter. (3) Incentives: riders who park in designated\
+    \ corrals receive a 10% credit on their next ride, while non-compliant abandonment\
+    \ incurs a progressive fee. Measure % corral compliance rate and city municipal\
+    \ citation count.'\n\n[WEAK FRESHER ANSWER]: 'Put a warning pop-up at the end\
+    \ of every ride saying: 'Please park nicely or you will be banned.'' \n\nCalibration\
+    \ Note: Strong answer combines RTK geofencing, computer vision photo proof, and\
+    \ economic incentive loops."
+  source_type: synthesized
+  source_note: Micro-mobility parking compliance exemplar
+  active: false
+- id: ae_exemplar_30
+  title: 'LLM Semantic Caching Design: Strong vs Weak'
+  type: answer_exemplar
+  role: ai_pm
+  competency_tags:
+  - latency_cost_accuracy
+  - ai_architecture
+  difficulty: fresher
+  text: "Question: How do you design semantic caching for an enterprise customer support\
+    \ bot?\n\n[STRONG FRESHER ANSWER]: 'Semantic caching reduces LLM cost and latency\
+    \ by reusing responses for semantically identical questions (e.g. 'How do I reset\
+    \ password?' vs 'Where is password reset?'). First, embed the incoming user query\
+    \ using a fast embedding model. Second, query an in-memory vector index (e.g.\
+    \ Redis / FAISS) for cached query vectors with cosine similarity >= 0.96. Third,\
+    \ verify that user-specific variables (order numbers, account IDs) match. If a\
+    \ match is found, return the cached answer in 5ms for $0. If similarity is between\
+    \ 0.85 and 0.95, use the cached answer as a few-shot context hint to a smaller\
+    \ model. Cached entries expire via TTL or when product documentation updates.'\n\
+    \n[WEAK FRESHER ANSWER]: 'Use Python dictionary string matching: if query in cache_dict,\
+    \ return cache_dict[query].' \n\nCalibration Note: Strong answer designs vector\
+    \ similarity caching with entity matching, TTL, and cache invalidation."
+  source_type: synthesized
+  source_note: Semantic caching architecture exemplar
+  active: false

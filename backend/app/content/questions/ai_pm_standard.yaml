@@ -1,0 +1,39 @@
+role: ai_pm
+mode: standard
+questions:
+- id: ai_std_001
+  competency: ai_feasibility_awareness
+  text: A stakeholder wants to use AI to 100% automate customer support refunds. Why
+    is this a good or bad idea, and how would you adjust the scope?
+- id: ai_std_002
+  competency: ml_concept_fluency
+  text: Explain the difference between fine-tuning an LLM and using RAG (Retrieval-Augmented
+    Generation) to a non-technical stakeholder.
+- id: ai_std_003
+  competency: evaluation_thinking
+  text: You are building an AI summarization tool for long legal documents. How do
+    you evaluate whether the summaries are actually "good" before shipping?
+- id: ai_std_004
+  competency: failure_mode_awareness
+  text: What are the main risks of deploying an LLM-based chatbot for mental health
+    support, and how would you mitigate them?
+- id: ai_std_005
+  competency: problem_framing
+  text: A team wants to "add AI" to your company's e-commerce search. What questions
+    should you ask before writing any requirements?
+- id: ai_std_006
+  competency: metric_literacy
+  text: If you launch an AI coding assistant, what metrics tell you it's actually
+    saving developers time?
+- id: ai_std_007
+  competency: ai_feasibility_awareness
+  text: Is it feasible today to use an LLM to accurately parse unstructured resumes
+    and automatically reject candidates based on strict criteria? Why or why not?
+- id: ai_std_008
+  competency: ml_concept_fluency
+  text: When would you choose to use a smaller, less capable model over a massive,
+    state-of-the-art one?
+- id: ai_std_009
+  competency: failure_mode_awareness
+  text: How do you handle a scenario where your AI feature starts generating biased
+    or offensive content in production?

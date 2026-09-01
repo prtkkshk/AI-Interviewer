@@ -1,0 +1,31 @@
+role: pm
+mode: behavioral
+questions:
+- id: pm_beh_001
+  competency: evidence
+  text: Tell me about a time you had to make a decision without enough data.
+- id: pm_beh_002
+  competency: communication
+  text: Describe a situation where you had to convince a team or stakeholder to change
+    direction.
+- id: pm_beh_003
+  competency: impact
+  text: Tell me about a project you led that failed. What did you learn from it?
+- id: pm_beh_004
+  competency: specificity
+  text: Give an example of a time you had to resolve a conflict between two team members
+    with opposing views on a product feature.
+- id: pm_beh_005
+  competency: structure
+  text: Walk me through a time when you had to manage a project with a very tight
+    deadline.
+- id: pm_beh_006
+  competency: relevance
+  text: Tell me about a time you identified a user need that wasn't obvious to the
+    rest of the team.
+- id: pm_beh_007
+  competency: evidence
+  text: Describe a time you used data to push back on a feature request from leadership.
+- id: pm_beh_008
+  competency: impact
+  text: Tell me about the most impactful thing you've built or delivered.

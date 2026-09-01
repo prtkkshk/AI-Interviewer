@@ -1,0 +1,40 @@
+id: metrics_aipm_cost_01
+role: [ai_pm]
+title: "Cost per user jumped 300%"
+brief: |
+  You are the AI PM for a coding assistant. The LLM API cost per user jumped 300% over the last three days, despite Daily Active Users (DAU) and queries per user staying flat.
+  Investigate the cause.
+hidden_root_cause: |
+  A recent IDE plugin update started sending the entire project's Git history in the context window for every request, maxing out the input tokens.
+dimensions_probed: [metric_literacy, problem_framing, ml_concept_fluency, reasoning]
+clues:
+  - id: c_model_version_red_herring
+    unlock_keywords: [model, gpt4, claude, provider, version, switch, expensive]
+    unlock_intent: "Candidate asks if we switched to a more expensive model version."
+    reveal: "We are using the exact same model version and API pricing tier as last week."
+    is_red_herring: true
+    weight: neutral
+  - id: c_tokens
+    unlock_keywords: [tokens, input, output, length, prompt, generation]
+    unlock_intent: "Candidate asks if the number of input or output tokens per request has changed."
+    reveal: "Output tokens per request are stable. Input tokens per request have spiked by ~50,000 tokens on average."
+    weight: critical
+  - id: c_client_version
+    unlock_keywords: [client, plugin, extension, update, release, ide, version]
+    unlock_intent: "Candidate asks if there was a recent update to the client, plugin, or IDE extension."
+    reveal: "A new version of the VS Code extension was rolled out three days ago."
+    weight: important
+  - id: c_payload_structure
+    unlock_keywords: [payload, prompt content, what is being sent, context window, structure, format, block]
+    unlock_intent: "Candidate asks what is actually included in the prompt payload or context window, without naming a specific content type."
+    reveal: "Telemetry shows a new text block is now appended before every user message. That block alone averages several thousand lines."
+    weight: important
+  - id: c_payload_content
+    unlock_keywords: [git, history, diff, diffs, workspace, repo, repository, commit, log]
+    unlock_intent: "Candidate asks specifically what content is inside that extra block, or whether git data is being sent."
+    reveal: "The appended block is the plain-text output of 'git log' and 'git diff' for the entire local repository."
+    weight: critical
+ideal_path: [c_model_version_red_herring, c_tokens, c_client_version, c_payload_structure, c_payload_content]
+closing_criteria:
+  must_name: [input, tokens, context, git, history, payload]
+  min_critical_clues: 2

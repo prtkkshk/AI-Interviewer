@@ -1,0 +1,35 @@
+role: pm
+mode: metrics
+questions:
+- id: pm_met_001
+  competency: reasoning
+  text: Signups for our B2B SaaS product dropped 20% this week. How would you investigate
+    the root cause?
+- id: pm_met_002
+  competency: metric_literacy
+  text: We noticed a sudden spike in daily active users, but revenue stayed completely
+    flat. What hypotheses would you test first?
+- id: pm_met_003
+  competency: structure
+  text: Our food delivery app shows that average order value has slowly declined over
+    the last 3 months. How do you break down this problem?
+- id: pm_met_004
+  competency: problem_framing
+  text: Users are spending 30% more time in our app per session, but our churn rate
+    has increased. What might be going on?
+- id: pm_met_005
+  competency: metric_literacy
+  text: If you had to measure the success of the Uber driver app (not the rider app),
+    what metrics would you look at?
+- id: pm_met_006
+  competency: reasoning
+  text: Our customer support ticket volume doubled overnight without any major new
+    feature launches. Walk me through your debugging steps.
+- id: pm_met_007
+  competency: impact
+  text: You ran an A/B test changing the checkout button color. Conversion increased
+    by 5%, but cart abandonment also increased by 2%. Do you ship it? Why?
+- id: pm_met_008
+  competency: structure
+  text: The number of rides completed on our scooter-sharing platform is down 15%
+    month-over-month in just one specific city. How do you investigate?

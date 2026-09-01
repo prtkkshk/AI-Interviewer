@@ -1,0 +1,495 @@
+- id: qp_pm_01
+  title: Ride-Sharing Retention Diagnostics
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - retention
+  - user_empathy
+  difficulty: fresher
+  text: Imagine you are the PM for a ride-sharing app. D30 rider retention in tier-2
+    cities dropped 8% over two quarters. How would you understand the user problem
+    and design an MVP intervention?
+  source_type: synthesized
+  source_note: Core PM retention diagnostics
+  active: false
+- id: qp_pm_02
+  title: Grocery Delivery for Seniors
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - accessibility
+  - user_empathy
+  difficulty: fresher
+  text: Design a grocery delivery experience tailored for elderly users aged 70+.
+    What are the top friction points and what does your MVP look like?
+  source_type: synthesized
+  source_note: Accessibility and user segment design
+  active: false
+- id: qp_pm_03
+  title: Freemium Cloud Storage Paywall
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - monetization
+  - tradeoffs
+  - growth
+  difficulty: fresher
+  text: In a cloud note-taking app, free users generate high infrastructure costs.
+    How do you design a tier limit that maximizes paid conversion without destroying
+    organic word-of-mouth adoption?
+  source_type: synthesized
+  source_note: Freemium monetization tradeoff
+  active: false
+- id: qp_pm_04
+  title: Podcast Discovery Snippet Feed
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - discovery
+  - engagement
+  difficulty: fresher
+  text: Spotify wants to help casual listeners discover niche podcasts. Would you
+    build a short-form audio snippet feed or an algorithmic topic graph? How do you
+    decide?
+  source_type: synthesized
+  source_note: Content discovery tradeoffs
+  active: false
+- id: qp_pm_05
+  title: Apparel E-Commerce Return Rate
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - unit_economics
+  - user_empathy
+  difficulty: fresher
+  text: An apparel marketplace has a 30% return rate due to sizing issues. How do
+    you solve this through software and UX?
+  source_type: synthesized
+  source_note: E-commerce operational UX
+  active: false
+- id: qp_pm_06
+  title: Food Delivery Driver Cancellations
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - metrics
+  - marketplace_dynamics
+  - execution
+  difficulty: fresher
+  text: Driver-initiated order cancellations increased from 3% to 9% during peak dinner
+    hours. What metrics would you examine to isolate root cause?
+  source_type: synthesized
+  source_note: Marketplace operational metrics
+  active: false
+- id: qp_pm_07
+  title: Fintech KYC Drop-Off
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - metrics
+  - funnel_optimization
+  - conversion
+  difficulty: fresher
+  text: 40% of signups drop off during the ID verification step in a digital bank.
+    How do you diagnose whether this is technical friction, trust deficit, or regulatory
+    mismatch?
+  source_type: synthesized
+  source_note: Funnel conversion triage
+  active: false
+- id: qp_pm_08
+  title: EdTech Course Completion
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - engagement
+  - habit_formation
+  difficulty: fresher
+  text: Only 12% of users who enroll in free self-paced coding courses finish the
+    final project. Design a feature set to double completion rates.
+  source_type: synthesized
+  source_note: Habit formation & engagement
+  active: false
+- id: qp_pm_09
+  title: B2B SaaS Team Invites
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - product_led_growth
+  - b2b
+  difficulty: fresher
+  text: In a project management SaaS tool, individual signups are strong but only
+    15% invite a teammate within 7 days. How do you design product-led loops to drive
+    team adoption?
+  source_type: synthesized
+  source_note: Product-led growth loops
+  active: false
+- id: qp_pm_10
+  title: Group Travel Collaborative Planner
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - collaboration
+  - user_journey
+  difficulty: fresher
+  text: Design a collaborative trip planner for 4 to 8 friends traveling together.
+    How do you resolve conflicts over budget and activity preferences?
+  source_type: synthesized
+  source_note: Collaborative multi-user UX
+  active: false
+- id: qp_pm_11
+  title: 'A/B Test Metric Conflict: CTR vs AOV'
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - tradeoffs
+  - experimentation
+  - metrics
+  difficulty: fresher
+  text: An A/B test on checkout recommendations increases click-through rate by 14%
+    but average order value drops 3%, leaving net revenue flat. Do you ship?
+  source_type: synthesized
+  source_note: Experimentation tradeoff analysis
+  active: false
+- id: qp_pm_12
+  title: Messaging Privacy vs Read Receipts
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - tradeoffs
+  - privacy
+  - social_dynamics
+  difficulty: fresher
+  text: Leadership wants mandatory read receipts in a team chat app to boost reply
+    speed. Privacy advocates object. How do you structure this decision?
+  source_type: synthesized
+  source_note: Product values and policy tradeoffs
+  active: false
+- id: qp_pm_13
+  title: Short-Form Video Ad Frequency
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - monetization
+  - retention
+  - tradeoffs
+  difficulty: fresher
+  text: Leadership wants to increase ad load from 1 in 8 videos to 1 in 5. How would
+    you design an experiment to quantify long-term retention risk?
+  source_type: synthesized
+  source_note: Holdout experimentation
+  active: false
+- id: qp_pm_14
+  title: Push Notification Fatigue
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - metrics
+  - engagement
+  - governance
+  difficulty: fresher
+  text: Notification open rates declined 25% over the past year while total pushes
+    sent doubled. How do you design an internal notification governance framework?
+  source_type: synthesized
+  source_note: Externalities and notification scoring
+  active: false
+- id: qp_pm_15
+  title: Zero-Result Search Query Triage
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - execution
+  - search
+  - conversion
+  difficulty: fresher
+  text: 8% of product searches on an electronics store return zero results. How do
+    you systematically categorize and resolve them?
+  source_type: synthesized
+  source_note: Search relevancy triage
+  active: false
+- id: qp_pm_16
+  title: Creator Economy Minimum Payouts
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - creator_economy
+  - fintech
+  difficulty: fresher
+  text: A creator platform requires a $100 minimum balance for payouts, discouraging
+    80% of micro-creators. Lowering it increases payment fees. How do you solve this?
+  source_type: synthesized
+  source_note: Micro-economics & creator loyalty
+  active: false
+- id: qp_pm_17
+  title: Home Service Contractor Verification
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - trust_and_safety
+  - marketplace_dynamics
+  difficulty: fresher
+  text: Design a trust and background-check badge system for a home repair contractor
+    platform without creating unfair barriers for honest new entrants.
+  source_type: synthesized
+  source_note: Trust and safety mechanics
+  active: false
+- id: qp_pm_18
+  title: Public REST API Deprecation
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - execution
+  - technical_acumen
+  - stakeholder_management
+  difficulty: fresher
+  text: You need to deprecate v1 of a public REST API used by 5,000 external developers.
+    How do you plan the migration schedule and communication?
+  source_type: synthesized
+  source_note: Developer experience & migrations
+  active: false
+- id: qp_pm_19
+  title: Dark Mode vs Cold-Start Latency
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - prioritization
+  - tradeoffs
+  - execution
+  difficulty: fresher
+  text: Top requested user feature is Dark Mode, but app cold-start is 4.2 seconds
+    on Android. Engineering can only do one this sprint. How do you prioritize?
+  source_type: synthesized
+  source_note: Feature demand vs technical health
+  active: false
+- id: qp_pm_20
+  title: Ethical Subscription Offboarding
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - retention
+  - ethics
+  difficulty: fresher
+  text: Design an offboarding and subscription cancellation flow that gathers actionable
+    churn data and offers targeted pauses without deceptive dark patterns.
+  source_type: synthesized
+  source_note: Ethical retention mechanics
+  active: false
+- id: qp_pm_21
+  title: Music App Offline Mode Sync
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - mobile_ux
+  - technical_acumen
+  difficulty: fresher
+  text: Design the offline synchronization and download management experience for
+    a music streaming service on low-end devices with limited storage.
+  source_type: synthesized
+  source_note: Edge-case and offline UX
+  active: false
+- id: qp_pm_22
+  title: Marketplace Fake Reviews
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - trust_and_safety
+  - marketplace_dynamics
+  - metrics
+  difficulty: fresher
+  text: Sellers are buying 5-star fake reviews on your e-commerce platform. What signals
+    would you use to detect review manipulation?
+  source_type: synthesized
+  source_note: Trust and safety detection
+  active: false
+- id: qp_pm_23
+  title: B2B Enterprise Role Permissions
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - b2b
+  - security
+  difficulty: fresher
+  text: Design the role-based access control (RBAC) permission settings UI for an
+    enterprise document management platform.
+  source_type: synthesized
+  source_note: Enterprise administrative UX
+  active: false
+- id: qp_pm_24
+  title: Fitness Habit Formation Loop
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - behavioral_psychology
+  - retention
+  difficulty: fresher
+  text: Design a daily workout reminder system that adapts to user procrastination
+    patterns without being annoying.
+  source_type: synthesized
+  source_note: Behavioral habit loops
+  active: false
+- id: qp_pm_25
+  title: Micro-Mobility Geofencing Parking
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - iot
+  - urban_mobility
+  difficulty: fresher
+  text: Electric scooter riders frequently abandon scooters on sidewalks blocking
+    pedestrians. Design a hardware-software parking verification experience.
+  source_type: synthesized
+  source_note: Physical-digital product interaction
+  active: false
+- id: qp_pm_26
+  title: Video Streaming Buffering Recovery
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - execution
+  - metrics
+  - technical_acumen
+  difficulty: fresher
+  text: During live sports broadcasts, 4% of viewers experience persistent buffering
+    loops. How do you instrument and mitigate live playback degradation?
+  source_type: synthesized
+  source_note: Technical metrics triage
+  active: false
+- id: qp_pm_27
+  title: Social Feed Cold-Start Onboarding
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - growth
+  - personalization
+  difficulty: fresher
+  text: How do you build a 3-step onboarding flow for a news aggregator that learns
+    user topic preferences without high cognitive load?
+  source_type: synthesized
+  source_note: Onboarding personalization
+  active: false
+- id: qp_pm_28
+  title: Restaurant Table Booking No-Shows
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - marketplace_dynamics
+  - product_sense
+  - unit_economics
+  difficulty: fresher
+  text: A restaurant reservation app experiences a 15% weekend no-show rate. Design
+    product mechanisms to reduce no-shows while keeping booking frictionless.
+  source_type: synthesized
+  source_note: Commitment mechanics
+  active: false
+- id: qp_pm_29
+  title: Collaborative Whiteboard Canvas Latency
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - collaboration
+  - technical_acumen
+  difficulty: fresher
+  text: In a virtual whiteboard tool, users on high-latency connections see cursor
+    jitter and stroke lag. How do you design optimistic UI feedback?
+  source_type: synthesized
+  source_note: Real-time collaborative UX
+  active: false
+- id: qp_pm_30
+  title: Gaming In-App Purchase Microtransactions
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - monetization
+  - product_sense
+  - ethics
+  difficulty: fresher
+  text: Design a cosmetics store for a free-to-play mobile game that encourages fair
+    spending without predatory loot box mechanics.
+  source_type: synthesized
+  source_note: Ethical monetization design
+  active: false
+- id: qp_pm_31
+  title: Doctor-Patient Telehealth Waiting Room
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - healthcare
+  - user_journey
+  difficulty: fresher
+  text: Design the virtual waiting room experience for a telehealth app to reduce
+    patient anxiety during unexpected doctor delays.
+  source_type: synthesized
+  source_note: Healthcare empathy & UX
+  active: false
+- id: qp_pm_32
+  title: B2B SaaS Data Export Migration
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - execution
+  - b2b
+  - compliance
+  difficulty: fresher
+  text: Customers leaving your analytics platform need to export terabytes of historical
+    data. Design the bulk export pipeline and status dashboard.
+  source_type: synthesized
+  source_note: Data migration experience
+  active: false
+- id: qp_pm_33
+  title: Student Campus Ride Pool
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - marketplace_dynamics
+  - trust_and_safety
+  difficulty: fresher
+  text: Design a university-specific carpooling network where students share rides
+    between campus and nearby suburbs.
+  source_type: synthesized
+  source_note: Niche marketplace design
+  active: false
+- id: qp_pm_34
+  title: Job Board Candidate Application Ghosting
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - marketplace_dynamics
+  - communication
+  difficulty: fresher
+  text: Job seekers complain that 90% of job applications receive no employer feedback.
+    Design incentives to increase employer response rates.
+  source_type: synthesized
+  source_note: Two-sided communication incentives
+  active: false
+- id: qp_pm_35
+  title: Smart Home Thermostat First-Time Setup
+  type: question_pattern
+  role: pm
+  competency_tags:
+  - product_sense
+  - iot
+  - accessibility
+  difficulty: fresher
+  text: Design the mobile Bluetooth pairing and WiFi onboarding flow for a smart thermostat
+    to minimize setup failures.
+  source_type: synthesized
+  source_note: IoT device onboarding UX
+  active: false
