@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -65,7 +66,7 @@ _load_rubrics()
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     settings = get_settings()
-    if engine.dialect.name == "sqlite":
+    if engine.dialect.name == "sqlite" and not os.environ.get("VERCEL"):
         # Local dev / tests: set everything up automatically.
         Base.metadata.create_all(bind=engine)
         db = SessionLocal()

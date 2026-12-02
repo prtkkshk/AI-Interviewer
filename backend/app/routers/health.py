@@ -15,10 +15,17 @@ router = APIRouter(prefix="/api", tags=["health"])
 @router.get("/health")
 def health() -> dict[str, Any]:
     settings = get_settings()
+    from app.db import engine
+    from app.services.setup import corpus_ready
+
     return {
         "ok": True,
         "model_profile": settings.model_profile,
         "model_name": settings.resolved_model_name,
+        "database": engine.dialect.name,
+        "corpus_ready": corpus_ready(),
+        "invite_required": bool(settings.invite_code),
+        "openai_key_set": bool(settings.resolved_openai_api_key),
     }
 
 
