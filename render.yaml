@@ -17,8 +17,6 @@ services:
         value: "true"
       - key: AIC_MODEL_PROFILE
         value: openai-fast
-      - key: AIC_DAILY_SPEND_LIMIT_USD
-        value: "2"
       - key: AIC_OPENAI_API_KEY
         sync: false
       - key: OPENAI_API_KEY

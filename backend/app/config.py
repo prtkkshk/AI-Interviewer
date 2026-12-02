@@ -372,7 +372,6 @@ class Settings(BaseSettings):
     cookie_secure: bool = False  # set AIC_COOKIE_SECURE=true in production (HTTPS)
 
     # Money safety
-    daily_spend_limit_usd: float = 2.0  # total AI spend per UTC day across all users
     invite_code: str | None = None  # if set, sign-up requires this code
 
     # V2 Feature Flags

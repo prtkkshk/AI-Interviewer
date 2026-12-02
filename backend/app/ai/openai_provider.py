@@ -183,6 +183,11 @@ class OpenAIProvider:
             api_kwargs["max_completion_tokens"] = effective_max
         if seed is not None:
             api_kwargs["seed"] = seed
+        if _needs_reasoning_headroom(resolved_model):
+            is_eval = call_type == "evaluator" or bool(
+                prompt_name and prompt_name.startswith("evaluator")
+            )
+            api_kwargs["reasoning_effort"] = "low" if is_eval else "minimal"
 
         # JSON schema path: use Structured Outputs as primary
         if json_schema is not None:
@@ -232,6 +237,8 @@ class OpenAIProvider:
                 }
                 if resolved_model not in self._models_without_temperature:
                     repair_kwargs["temperature"] = temperature
+                if "reasoning_effort" in api_kwargs:
+                    repair_kwargs["reasoning_effort"] = api_kwargs["reasoning_effort"]
                 if json_schema is not None:
                     repair_kwargs["response_format"] = api_kwargs["response_format"]
                 text = await self._call_with_temperature_retry(repair_kwargs, timeout)

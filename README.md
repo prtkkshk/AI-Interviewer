@@ -15,8 +15,8 @@ A mock-interview app for entry-level **Product Manager** and **AI PM** candidate
 
 1. Open the live link and choose **Create an Account**. Use any email and an 8+ character password, and enter the invite code above.
 2. Start a new interview and pick **Short**.
-3. Answer 2–3 questions in a few sentences each (each AI reply takes roughly 20–30 seconds).
-4. Click **End interview** and open the evaluation. Scoring takes about 1–2 minutes.
+3. Answer 2–3 questions in a few sentences each (each AI reply takes roughly 5–10 seconds).
+4. Click **End interview** and open the evaluation. Scoring takes about 10–30 seconds.
 
 ## How it works
 
@@ -27,7 +27,7 @@ A mock-interview app for entry-level **Product Manager** and **AI PM** candidate
 
 ## Cost
 
-About **$0.002 per answered question**, so roughly **2–5 cents for a full short interview** including the evaluation. The deployment has a hard **$2/day** total spend limit; when it's reached, users see a friendly "come back tomorrow" message.
+Under **1 cent for a short interview** in my test (3 turns cost about $0.001, plus a small evaluation cost). Each interview also has a built-in per-session cost cap ($0.50).
 
 ## Run locally
 
@@ -49,4 +49,4 @@ The interview corpus is loaded and embedded automatically on server start.
 
 ## Deploy
 
-`render.yaml` (backend + Postgres) and `frontend/vercel.json` (frontend, forwards `/api` to the backend) are included. Key environment variables: `AIC_OPENAI_API_KEY`, `AIC_INVITE_CODE`, `AIC_DAILY_SPEND_LIMIT_USD` (default 2), `AIC_COOKIE_SECURE=true`, `AIC_SESSION_SECRET_KEY`.
+`render.yaml` (backend + Postgres) and `frontend/vercel.json` (frontend, forwards `/api` to the backend) are included. Key environment variables: `AIC_OPENAI_API_KEY`, `AIC_INVITE_CODE`, `AIC_COOKIE_SECURE=true`, `AIC_SESSION_SECRET_KEY`.
