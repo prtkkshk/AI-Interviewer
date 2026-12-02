@@ -14,7 +14,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from app.db import Base, utcnow
 from app.models.enums import SessionStatus
@@ -87,6 +87,12 @@ class SessionTurn(Base):
     user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     index: Mapped[int] = mapped_column(Integer)
     turn_type: Mapped[str] = mapped_column(String(64))
+
+    @validates("turn_type")
+    def _clean_turn_type(self, _key: str, value: str) -> str:
+        # The model sometimes echoes a whole option list ("a|b|c"); keep the first option.
+        value = (value or "main").split("|")[0].strip() or "main"
+        return value[:60]
     question_id: Mapped[str | None] = mapped_column(String(64), default=None)
     scenario_id: Mapped[str | None] = mapped_column(String(64), default=None)
     question_text: Mapped[str] = mapped_column(Text)

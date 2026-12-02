@@ -50,7 +50,7 @@ export default function App() {
     mode: "standard",
     depth: "medium",
     difficulty: "standard",
-    modality: "voice",
+    modality: "text",
   });
   const [resuming, setResuming] = useState<boolean>(() => {
     const saved = readSavedView();

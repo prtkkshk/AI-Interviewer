@@ -4,7 +4,6 @@ import { api, v2Api, isV2Unavailable, newClientTurnId } from "../api/client";
 import { Elapsed } from "../components/Elapsed";
 import { InterviewClock } from "../components/InterviewClock";
 import { Transcript } from "../components/Transcript";
-import { VoicePTT } from "../components/VoicePTT";
 import { useSSE } from "../hooks/useSSE";
 import type { SessionOut } from "../types/api";
 
@@ -19,9 +18,6 @@ export function InterviewPage({
 }) {
   const sse = useSSE();
   const [draft, setDraft] = useState("");
-  const [modality, setModality] = useState<"voice" | "text">(
-    (session.modality as "voice" | "text") || "voice"
-  );
   const bootstrapFiredRef = useRef(false);
   // Loading state for the opening-question fetch ONLY. It is deliberately a
   // local flag rather than a React-Query `isPending`: the bootstrap request is
@@ -37,7 +33,6 @@ export function InterviewPage({
   // the mutation observer's `isError` can also be lost when the request fails
   // across the simulated unmount, so `onError` writes the message here instead.
   const [bootstrapError, setBootstrapError] = useState<string | null>(null);
-  const [voiceError, setVoiceError] = useState<string | null>(null);
   const [showEndModal, setShowEndModal] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>("");
 
@@ -73,7 +68,6 @@ export function InterviewPage({
   };
 
   const isPaused = session.status === "paused";
-  const isVoiceMode = modality === "voice";
 
   // Helper to map V2 session response to SessionOut preserving turns
   const mergeSession = (newSess: any, currentTurns: any[]) => {
@@ -350,23 +344,6 @@ export function InterviewPage({
       setLiveAnnouncement("Could not end the interview. Please try again."),
   });
 
-  // If the opening-question bootstrap somehow stays "pending" after it has
-  // already produced turns (a stalled/duplicated request, or a StrictMode-stuck
-  // observer), clear its loading flag so the text composer is never stuck
-  // showing "Loading question…" with no way to submit.
-  const clearStuckBootstrap = () => {
-    if (isBootstrapping && session.turns.length > 0) {
-      sse.reset();
-      setIsBootstrapping(false);
-      bootstrapTurn.reset();
-    }
-  };
-
-  const switchModality = (next: "voice" | "text") => {
-    clearStuckBootstrap();
-    setModality(next);
-  };
-
   const canSend = draft.trim().length > 0 && !submitTextTurn.isPending && !isPaused;
 
   const getRoleLabel = (role: string) =>
@@ -413,9 +390,6 @@ export function InterviewPage({
                   Difficulty: {session.difficulty_label}
                 </span>
               )}
-              <span className="bg-indigo-50 border border-indigo-200 text-indigo-700 px-2 py-0.5 rounded font-medium capitalize">
-                Modality: {modality}
-              </span>
               <span className="text-slate-400" aria-hidden="true">·</span>
               <span className="text-slate-600 font-medium">
                 {session.status_message || `Turn ${answeredCount + 1}`}
@@ -429,34 +403,6 @@ export function InterviewPage({
 
           {/* Action Controls */}
           <div className="flex items-center gap-2 self-start sm:self-center">
-            {/* Modality Toggle */}
-            <div role="radiogroup" aria-label="Interview modality" className="flex rounded-lg border border-slate-200 overflow-hidden text-xs">
-              <button
-                type="button"
-                role="radio"
-                aria-checked={modality === "text"}
-                onClick={() => switchModality("text")}
-                disabled={isPaused}
-                className={`px-3 py-1.5 font-medium transition min-h-[36px] focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                  modality === "text" ? "bg-indigo-600 text-white" : "bg-white text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                Text
-              </button>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={modality === "voice"}
-                onClick={() => switchModality("voice")}
-                disabled={isPaused}
-                className={`px-3 py-1.5 font-medium transition min-h-[36px] focus-visible:ring-2 focus-visible:ring-indigo-600 ${
-                  modality === "voice" ? "bg-indigo-600 text-white" : "bg-white text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                Voice
-              </button>
-            </div>
-
             {/* Pause / Resume Button */}
             {isPaused ? (
               <button
@@ -611,42 +557,9 @@ export function InterviewPage({
           </div>
         )}
 
-        {/* Voice PTT Interface — audio mode has no text composer; the "Type
-            instead" link inside VoicePTT switches to text mode when needed. */}
-        {isVoiceMode && !isPaused && (
-          <VoicePTT
-            session={session}
-            modality={modality}
-            onModalityChange={switchModality}
-            onSessionUpdate={(updated) => onSession(mergeSession(updated, session.turns))}
-            onFinished={(finished) => onFinished(mergeSession(finished, session.turns))}
-          />
-        )}
-
         {/* Text Input Interface */}
-        {!isVoiceMode && !isPaused && (
+        {!isPaused && (
           <div className="space-y-3">
-            {voiceError && (
-              <div role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-xs flex items-center gap-1.5">
-                    <span aria-hidden="true">⚠️</span> Voice mode unavailable
-                  </p>
-                  <p className="text-xs text-amber-700 mt-0.5">{voiceError}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setVoiceError(null);
-                    setModality("voice");
-                  }}
-                  className="rounded bg-amber-700 px-3 py-1 text-xs font-semibold text-white hover:bg-amber-800 transition focus-visible:ring-2 focus-visible:ring-amber-700"
-                >
-                  Try Voice
-                </button>
-              </div>
-            )}
-
             <label htmlFor="turn-answer-input" className="sr-only">
               Your answer to the interview question
             </label>

@@ -81,21 +81,6 @@ const DIFFICULTIES: { value: InterviewDifficulty; label: string; desc: string }[
   },
 ];
 
-const MODALITIES: { value: InterviewModality; label: string; badge: string; desc: string }[] = [
-  {
-    value: "voice",
-    label: "Voice (Push-to-Talk)",
-    badge: "Primary Experience",
-    desc: "Realistic conversational mock interview with speech recognition and audio responses.",
-  },
-  {
-    value: "text",
-    label: "Text",
-    badge: "Alternative / Fallback",
-    desc: "Type structured answers with keyboard shortcuts and markdown formatting.",
-  },
-];
-
 export function StartPage({
   initialConfig,
   onProfileCreated,
@@ -111,9 +96,7 @@ export function StartPage({
   const [difficulty, setDifficulty] = useState<InterviewDifficulty>(
     initialConfig?.difficulty || "standard"
   );
-  const [modality, setModality] = useState<InterviewModality>(
-    initialConfig?.modality || "voice"
-  );
+  const modality: InterviewModality = "text";
 
   const [resumeText, setResumeText] = useState("");
   const [jdText, setJdText] = useState("");
@@ -299,39 +282,6 @@ export function StartPage({
         </div>
       </section>
 
-      {/* Modality Selection */}
-      <section className="space-y-3" aria-labelledby="modality-heading">
-        <h2 id="modality-heading" className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          5. Modality
-        </h2>
-        <div role="radiogroup" aria-labelledby="modality-heading" className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {MODALITIES.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={modality === opt.value}
-              onClick={() => setModality(opt.value)}
-              className={`rounded-lg border p-4 text-left transition min-h-[52px] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
-                modality === opt.value
-                  ? "border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600"
-                  : "border-slate-200 bg-white hover:border-slate-300"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-900">{opt.label}</span>
-                <span className={`text-xs px-2 py-0.5 rounded font-medium ${
-                  opt.value === "voice" ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"
-                }`}>
-                  {opt.badge}
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-slate-500">{opt.desc}</p>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Optional Resume & JD Section */}
       <section className="space-y-3 border-t border-slate-200 pt-6" aria-labelledby="resume-jd-heading">
         <div className="flex items-center justify-between">
@@ -397,7 +347,7 @@ export function StartPage({
             ? "Extracting Profile Evidence…"
             : hasProfileInput
               ? "Extract & Review Profile"
-              : "Continue to Readiness Check"}
+              : "Continue"}
         </button>
 
         {extractProfileMutation.isError && (

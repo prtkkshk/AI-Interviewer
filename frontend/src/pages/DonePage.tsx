@@ -298,11 +298,6 @@ export function DonePage({ session, onRestart }: DonePageProps) {
               Difficulty: {session.difficulty_label}
             </span>
           )}
-          {session.modality && (
-            <span className="rounded-md bg-slate-100 px-2.5 py-1 font-medium capitalize text-slate-700">
-              Modality: {session.modality}
-            </span>
-          )}
           <span className="rounded-md bg-indigo-50 border border-indigo-100 px-2.5 py-1 font-medium text-indigo-700">
             {answeredCount} of {session.target_turns || session.turns?.length || 6} Questions Answered
           </span>
