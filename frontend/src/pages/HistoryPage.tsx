@@ -62,7 +62,7 @@ export function HistoryPage({ onViewSession }: { onViewSession: (session: Sessio
                   Mode
                 </p>
                 <p className="text-xs text-slate-400 mt-1">
-                  {s.started_at ? new Date(s.started_at).toLocaleString() : "Unknown date"}
+                  {s.started_at ? new Date(/(Z|[+-]\d\d:?\d\d)$/.test(s.started_at) ? s.started_at : `${s.started_at}Z`).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) : "Unknown date"}
                   {s.evaluation_status === "succeeded"
                     ? " (Evaluated)"
                     : s.evaluation_status === "running" || s.evaluation_status === "queued"

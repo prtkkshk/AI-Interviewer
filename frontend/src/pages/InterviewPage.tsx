@@ -237,6 +237,7 @@ export function InterviewPage({
   // Submit Answer in Text Mode. Only ever fired from the candidate's click /
   // retry handler — never from an effect — so `submitTextTurn.isPending` is a
   // trustworthy "this candidate answer is in flight" signal.
+  const submittingRef = useRef(false);
   const submitTextTurn = useMutation({
     onMutate: () => {
       turnsAtSubmitRef.current = session.turns.length;
@@ -284,7 +285,17 @@ export function InterviewPage({
       sse.reset();
       // Draft is intentionally left intact so the candidate can retry.
     },
+    onSettled: () => {
+      submittingRef.current = false;
+    },
   });
+
+  // Synchronous guard so a fast double-click cannot send the same answer twice.
+  const sendAnswer = (answer: string) => {
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    submitTextTurn.mutate(answer);
+  };
 
   const isBootstrapError = !!bootstrapError && session.turns.length === 0;
 
@@ -580,7 +591,7 @@ export function InterviewPage({
               </span>
               <button
                 type="button"
-                onClick={() => submitTextTurn.mutate(draft)}
+                onClick={() => sendAnswer(draft)}
                 disabled={!canSend}
                 className="w-full sm:w-auto rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 shadow-xs min-h-[44px] focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:cursor-not-allowed disabled:hover:bg-slate-200"
               >

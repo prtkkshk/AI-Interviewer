@@ -273,7 +273,9 @@ export default function App() {
           className="flex items-center gap-2.5 text-left rounded-lg p-1 -m-1 focus-visible:ring-2 focus-visible:ring-indigo-600"
           aria-label="AI Interview Coach Home"
         >
-          <span className="text-xl" aria-hidden="true">🎙️</span>
+          <svg className="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
           <span className="font-bold text-lg tracking-tight text-slate-900">
             AI Interview Coach
           </span>

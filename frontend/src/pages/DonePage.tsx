@@ -1,5 +1,4 @@
 import { useEffect, useState, useMemo } from "react";
-import { FeedbackForm } from "../components/FeedbackForm";
 import { Transcript } from "../components/Transcript";
 import { api, v2Api, isV2Unavailable } from "../api/client";
 import type { SessionOut, EvaluationReportResponse, DimensionResult } from "../types/api";
@@ -299,7 +298,7 @@ export function DonePage({ session, onRestart }: DonePageProps) {
             </span>
           )}
           <span className="rounded-md bg-indigo-50 border border-indigo-100 px-2.5 py-1 font-medium text-indigo-700">
-            {answeredCount} of {session.target_turns || session.turns?.length || 6} Questions Answered
+            {answeredCount} {answeredCount === 1 ? "Question" : "Questions"} Answered
           </span>
         </div>
       </header>
@@ -670,7 +669,6 @@ export function DonePage({ session, onRestart }: DonePageProps) {
                               <p className="italic">"{ev.quote}"</p>
                               <div className="mt-1 flex items-center gap-2 text-[10px] text-slate-400">
                                 <span>✓ Verified against transcript</span>
-                                {ev.turn_id && <span>(Turn ID: {ev.turn_id})</span>}
                               </div>
                             </li>
                           ))}
@@ -715,8 +713,6 @@ export function DonePage({ session, onRestart }: DonePageProps) {
         </section>
       )}
 
-      {/* Feedback Submission Form */}
-      <FeedbackForm sessionId={session.id} />
 
       {/* Full Transcript Section */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
@@ -754,9 +750,6 @@ export function DonePage({ session, onRestart }: DonePageProps) {
           Start Another Interview
         </button>
 
-        <span className="text-xs text-slate-400">
-          Session ID: <code className="font-mono text-[11px]">{session.id}</code>
-        </span>
       </footer>
     </div>
   );
