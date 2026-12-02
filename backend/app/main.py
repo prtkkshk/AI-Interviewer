@@ -10,20 +10,20 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
+from app.net import client_ip
 
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine
 from app.errors import AICError
 from app.logging_config import configure_logging
-from app.routers import auth, competency, export, health, profiles, questions, sessions
+from app.routers import admin, auth, competency, export, health, profiles, questions, sessions
 from app.routers.v2 import sessions as v2_sessions
 from app.services.question_service import load_seed_bank
 from app.services.rubric_registry import registry
 from app.services.scenario_service import load_scenarios
 
 logger = logging.getLogger("aic")
-limiter = Limiter(key_func=get_remote_address)
+limiter = Limiter(key_func=client_ip)
 
 
 async def _ensure_corpus() -> None:
@@ -52,26 +52,42 @@ async def _ensure_corpus() -> None:
         db.close()
 
 
+def _load_rubrics() -> int:
+    registry.load_all(Path(__file__).resolve().parent / "content" / "rubrics")
+    return len(registry.dimensions)
+
+
+# Rubrics are in-memory YAML: load at import so serverless cold starts never skip it.
+_load_rubrics()
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     settings = get_settings()
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        inserted = load_seed_bank(db)
-        content_dir = Path(__file__).resolve().parent / "content" / "rubrics"
-        registry.load_all(content_dir)
-        load_scenarios(db)
-    finally:
-        db.close()
-    await _ensure_corpus()
+    if engine.dialect.name == "sqlite":
+        # Local dev / tests: set everything up automatically.
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            inserted = load_seed_bank(db)
+            load_scenarios(db)
+        finally:
+            db.close()
+        await _ensure_corpus()
+    else:
+        # Hosted Postgres: setup is a ONE-TIME step (GET /api/admin/setup). Never at cold start.
+        from app.services.setup import corpus_ready
+
+        inserted = 0
+        if not corpus_ready():
+            logger.warning("Corpus missing: run the one-time setup (/api/admin/setup).")
     logger.info(
         "startup profile=%s model=%s seeded=%d rubrics=%d",
         settings.model_profile,
         settings.resolved_model_name,
         inserted,
-        len(registry.dimensions),
+        _load_rubrics(),
     )
     yield
 
@@ -129,6 +145,7 @@ async def unhandled_exception_handler(_request: Request, exc: Exception) -> JSON
     )
 
 
+app.include_router(admin.router)
 app.include_router(auth.router)
 app.include_router(health.router)
 app.include_router(sessions.router)

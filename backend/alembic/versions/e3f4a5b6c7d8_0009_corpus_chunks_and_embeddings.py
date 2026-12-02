@@ -29,7 +29,7 @@ def upgrade() -> None:
         sa.Column("text", sa.Text(), nullable=False),
         sa.Column("source_type", sa.String(length=32), nullable=False),
         sa.Column("source_note", sa.Text(), nullable=False),
-        sa.Column("active", sa.Boolean(), nullable=False, server_default=sa.text("1")),
+        sa.Column("active", sa.Boolean(), nullable=False, server_default=sa.true()),
         sa.Column("metadata_json", sa.JSON(), nullable=False),
         sa.Column(
             "created_at",

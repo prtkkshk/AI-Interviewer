@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from slowapi import Limiter
-from slowapi.util import get_remote_address
+from app.net import client_ip
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -17,7 +17,7 @@ from app.services.auth_service import (
     register_user,
 )
 
-limiter = Limiter(key_func=get_remote_address)
+limiter = Limiter(key_func=client_ip)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 

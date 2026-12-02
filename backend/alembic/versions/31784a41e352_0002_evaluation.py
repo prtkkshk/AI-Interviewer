@@ -51,7 +51,7 @@ def downgrade() -> None:
         sa.Column("scenario_state", sqlite.JSON(), nullable=False),
         sa.Column("follow_up_queue", sqlite.JSON(), nullable=False),
         sa.Column("guardrail_counters", sqlite.JSON(), nullable=False),
-        sa.Column("follow_up_used", sa.BOOLEAN(), server_default=sa.text("0"), nullable=False),
+        sa.Column("follow_up_used", sa.BOOLEAN(), server_default=sa.false(), nullable=False),
         sa.ForeignKeyConstraint(["session_id"], ["interview_sessions.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("session_id"),
     )

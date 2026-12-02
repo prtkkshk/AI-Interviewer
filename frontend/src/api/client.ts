@@ -133,31 +133,11 @@ export const v2Api = {
   getEvaluation: (id: string) =>
     request<EvaluationReportResponse>(`${V2_BASE}/${id}/evaluation`),
 
-  // Start the turn (returns immediately), then poll until the next question is ready.
-  // Every HTTP request stays short, so proxies with request time limits are safe.
-  submitAnswer: async (id: string, answerText: string, clientTurnId?: string): Promise<V2TurnResponse> => {
-    const turnId = clientTurnId ?? `t-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const started = await request<{ turn_key: string }>(`${V2_BASE}/${id}/turns/start`, {
+  submitAnswer: (id: string, answerText: string, clientTurnId?: string) =>
+    request<V2TurnResponse>(`${V2_BASE}/${id}/turns`, {
       method: "POST",
-      body: JSON.stringify({ answer_text: answerText, client_turn_id: turnId }),
-      timeoutMs: 20000,
-    });
-    const deadline = Date.now() + 180000;
-    while (Date.now() < deadline) {
-      await new Promise((r) => setTimeout(r, 1500));
-      const res = await request<{ status: string; result: V2TurnResponse | null; error: { code?: string; message?: string } | null }>(
-        `${V2_BASE}/${id}/turns/result/${encodeURIComponent(started.turn_key)}`,
-        { timeoutMs: 20000 },
-      );
-      if (res.status === "done" && res.result) return res.result;
-      if (res.status === "error") {
-        const err = new Error(res.error?.message || "Something went wrong. Please try again.") as ApiError;
-        err.code = res.error?.code;
-        throw err;
-      }
-    }
-    throw new Error("The interviewer took too long to respond. Please try again.");
-  },
+      body: JSON.stringify({ answer_text: answerText, client_turn_id: clientTurnId }),
+    }),
 
   submitAnswerSSE: (id: string, answerText: string, clientTurnId?: string): EventSource => {
     // Use fetch + ReadableStream for POST-based SSE (EventSource only supports GET)

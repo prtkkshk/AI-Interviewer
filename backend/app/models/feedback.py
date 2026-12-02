@@ -12,10 +12,10 @@ from app.db import Base, utcnow
 class FeedbackSubmission(Base):
     __tablename__ = "feedback_submissions"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
     )
     rating: Mapped[int] = mapped_column(Integer)  # 1-5
     harder_than_chatgpt: Mapped[bool | None] = mapped_column(Boolean, nullable=True, default=None)

@@ -12,8 +12,8 @@ from app.db import Base, utcnow
 class CandidateProfile(Base):
     __tablename__ = "candidate_profiles"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     raw_resume_text: Mapped[str | None] = mapped_column(String, default=None)
     raw_jd_text: Mapped[str | None] = mapped_column(String, default=None)
     structured_profile: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -32,13 +32,13 @@ class CandidateProfile(Base):
 class CandidateProfileRevision(Base):
     __tablename__ = "candidate_profile_revisions"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     profile_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("candidate_profiles.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("candidate_profiles.id", ondelete="CASCADE"), index=True
     )
     version: Mapped[int] = mapped_column(Integer)
     structured_profile: Mapped[dict] = mapped_column(JSON)
-    edited_by: Mapped[str] = mapped_column(String(16))  # "user" or "system"
+    edited_by: Mapped[str] = mapped_column(String(64))  # "user" or "system"
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     profile: Mapped[CandidateProfile] = relationship(back_populates="revisions")

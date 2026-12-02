@@ -130,7 +130,6 @@ async def complete_v2_session(
         db.add(job)
         db.commit()
 
-        background_tasks.add_task(run_evaluation_pipeline_background, session_id, user_id, provider)
 
     return _session_to_response(session)
 
@@ -140,6 +139,7 @@ async def get_v2_evaluation(
     session_id: str,
     db: DBSession = Depends(get_db),
     user_id: str = Depends(current_user_id),
+    provider: LLMProvider = Depends(get_provider),
 ) -> EvaluationReportResponse:
     """Get evaluation report for a V2 session."""
     _require_v2_enabled()
@@ -148,6 +148,34 @@ async def get_v2_evaluation(
 
     if not job:
         raise HTTPException(status_code=404, detail="Evaluation job not found")
+
+    # Serverless: no background work after a response. The first poll that finds the
+    # job queued claims it (atomic UPDATE) and runs the evaluation inside this request.
+    # A job stuck "running" for >150s (instance died) is reclaimed the same way.
+    from datetime import timedelta
+
+    from sqlalchemy import or_, update
+
+    now = datetime.now(UTC).replace(tzinfo=None)
+    claimed = db.execute(
+        update(EvaluationJob)
+        .where(
+            EvaluationJob.id == job.id,
+            or_(
+                EvaluationJob.status == "queued",
+                (EvaluationJob.status == "running")
+                & (EvaluationJob.started_at < now - timedelta(seconds=150)),
+            ),
+        )
+        .values(status="running", started_at=now)
+    ).rowcount
+    db.commit()
+    if claimed:
+        from app.services.evaluation_service import run_evaluation_pipeline
+
+        await run_evaluation_pipeline(session_id, user_id, db, provider)
+        db.expire_all()
+        job = db.query(EvaluationJob).filter_by(session_id=session_id, user_id=user_id).first()
 
     results = []
     guardrails = []
@@ -481,90 +509,8 @@ async def submit_v2_turn(
             job = EvaluationJob(session_id=session_id, user_id=user_id)
             db.add(job)
             db.commit()
-            background_tasks.add_task(run_evaluation_pipeline_background, session_id, user_id, provider)
 
     return _output_to_response(output)
-
-# ---------------------------------------------------------------------------
-# Async turn (start + poll): keeps every HTTP request short behind proxies.
-# Results live in memory; this app runs as a single process.
-# ---------------------------------------------------------------------------
-
-_TURN_RESULTS: dict[str, dict] = {}
-_TURN_TASKS: set[asyncio.Task] = set()
-
-
-async def _run_turn_job(key: str, session_id: str, user_id: str, payload: V2SubmitTurnRequest) -> None:
-    from app.db import SessionLocal
-    from app.deps import get_provider
-    from app.services.turn_controller_factory import make_turn_controller
-
-    db = SessionLocal()
-    try:
-        provider = get_provider()
-        controller = make_turn_controller(db=db, provider=provider)
-        output = await controller.orchestrate_turn(
-            user_id=user_id,
-            session_id=session_id,
-            answer_text=payload.answer_text,
-            client_turn_id=payload.client_turn_id,
-            modality="text",
-        )
-        if output.is_finished:
-            existing = db.query(EvaluationJob).filter_by(session_id=session_id, user_id=user_id).first()
-            if not existing:
-                db.add(EvaluationJob(session_id=session_id, user_id=user_id))
-                db.commit()
-                t = asyncio.create_task(run_evaluation_pipeline_background(session_id, user_id, provider))
-                _TURN_TASKS.add(t)
-                t.add_done_callback(_TURN_TASKS.discard)
-        _TURN_RESULTS[key]["result"] = _output_to_response(output).model_dump(mode="json")
-        _TURN_RESULTS[key]["status"] = "done"
-    except Exception as exc:  # noqa: BLE001
-        db.rollback()
-        logger.exception("async turn failed")
-        code = getattr(exc, "code", "internal_error")
-        msg = str(exc) if hasattr(exc, "http_status") else "Something went wrong. Please try again."
-        _TURN_RESULTS[key]["error"] = {"code": code, "message": msg}
-        _TURN_RESULTS[key]["status"] = "error"
-    finally:
-        db.close()
-
-
-@router.post("/{session_id}/turns/start", status_code=202)
-async def start_v2_turn(
-    session_id: str,
-    payload: V2SubmitTurnRequest,
-    db: DBSession = Depends(get_db),
-    user_id: str = Depends(current_user_id),
-) -> dict:
-    """Start a turn in the background and return immediately."""
-    _require_v2_enabled()
-    _get_session_with_ownership(db, session_id, user_id)
-    key = f"{session_id}:{payload.client_turn_id or uuid4().hex}"
-    existing = _TURN_RESULTS.get(key)
-    if existing and existing["user_id"] == user_id:
-        return {"turn_key": key, "status": existing["status"]}
-    if len(_TURN_RESULTS) > 500:
-        _TURN_RESULTS.pop(next(iter(_TURN_RESULTS)))
-    _TURN_RESULTS[key] = {"user_id": user_id, "status": "pending", "result": None, "error": None}
-    task = asyncio.create_task(_run_turn_job(key, session_id, user_id, payload))
-    _TURN_TASKS.add(task)
-    task.add_done_callback(_TURN_TASKS.discard)
-    return {"turn_key": key, "status": "pending"}
-
-
-@router.get("/{session_id}/turns/result/{turn_key:path}")
-async def get_v2_turn_result(
-    session_id: str,
-    turn_key: str,
-    user_id: str = Depends(current_user_id),
-) -> dict:
-    entry = _TURN_RESULTS.get(turn_key)
-    if not entry or entry["user_id"] != user_id or not turn_key.startswith(f"{session_id}:"):
-        raise HTTPException(status_code=404, detail="Turn not found")
-    return {"status": entry["status"], "result": entry["result"], "error": entry["error"]}
-
 
 # ---------------------------------------------------------------------------
 # SSE Streaming endpoint (Phase 3.0.4)
@@ -827,7 +773,6 @@ async def end_session(
         db.add(job)
         db.commit()
 
-        background_tasks.add_task(run_evaluation_pipeline_background, session_id, user_id, provider)
 
     return V2EndSessionResponse(
         session=_session_to_response(session),
@@ -1024,7 +969,6 @@ async def submit_audio_turn(
             job = EvaluationJob(session_id=session_id, user_id=user_id)
             db.add(job)
             db.commit()
-            background_tasks.add_task(run_evaluation_pipeline_background, session_id, user_id, provider)
 
     # --- Step 3: TTS on the validated next question ---
     next_question = output.next_question

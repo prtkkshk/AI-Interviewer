@@ -18,13 +18,13 @@ class QuestionBank(Base):
     __tablename__ = "question_bank"
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
-    role: Mapped[str] = mapped_column(String(16), index=True)
-    mode: Mapped[str] = mapped_column(String(24), index=True)
+    role: Mapped[str] = mapped_column(String(64), index=True)
+    mode: Mapped[str] = mapped_column(String(64), index=True)
     competency: Mapped[str] = mapped_column(String(64), index=True)
     text: Mapped[str] = mapped_column(Text)
-    source_type: Mapped[str] = mapped_column(String(16), default="curated")
+    source_type: Mapped[str] = mapped_column(String(64), default="curated")
     parent_question_id: Mapped[str | None] = mapped_column(
         String(64), ForeignKey("question_bank.id"), default=None
     )
-    difficulty: Mapped[str] = mapped_column(String(16), default="fresher")
+    difficulty: Mapped[str] = mapped_column(String(64), default="fresher")
     active: Mapped[bool] = mapped_column(Boolean, default=True)

@@ -9,7 +9,7 @@ A mock-interview app for entry-level **Product Manager** and **AI PM** candidate
 - **Link:** LIVE_LINK_HERE
 - **Invite code (needed to sign up):** `COACH-DE71E5`
 
-> The backend runs on a free server that sleeps when idle. The **first load can take ~1 minute**; after that it's fast.
+> Everything runs on Vercel. The very first request after a quiet period can take a few extra seconds (serverless cold start).
 
 ## Try it in 2 minutes
 
@@ -23,7 +23,7 @@ A mock-interview app for entry-level **Product Manager** and **AI PM** candidate
 - **Interviewer:** a LangGraph agent that analyzes each answer, tracks coverage and difficulty, and decides the next question.
 - **Knowledge base:** 245 interview-guidance chunks, embedded and retrieved per turn.
 - **Evaluation:** rubric-based scoring across several dimensions with evidence quotes.
-- **Stack:** FastAPI + SQLAlchemy (Postgres) backend, React + Vite frontend, OpenAI `gpt-5-nano`.
+- **Stack:** FastAPI (Vercel Python function) + SQLAlchemy + Neon Postgres, React + Vite frontend, OpenAI `gpt-5-nano`. Frontend and API share one domain.
 
 ## Cost
 
@@ -45,8 +45,10 @@ npm install
 npm run dev                 # http://localhost:5183
 ```
 
-The interview corpus is loaded and embedded automatically on server start.
+Locally (SQLite) the database and interview corpus are set up automatically on start.
 
-## Deploy
+## Deploy (Vercel only)
 
-`render.yaml` (backend + Postgres) and `frontend/vercel.json` (frontend, forwards `/api` to the backend) are included. Key environment variables: `AIC_OPENAI_API_KEY`, `AIC_INVITE_CODE`, `AIC_COOKIE_SECURE=true`, `AIC_SESSION_SECRET_KEY`.
+`vercel.json` builds the frontend and serves the API from `api/index.py` (a Python serverless function) on the same domain. Create a Neon Postgres database from Vercel's Storage tab, set the environment variables below, then open `/api/admin/setup?token=<AIC_SETUP_TOKEN>` **once** to create tables and embed the 245-chunk corpus.
+
+Env vars: `OPENAI_API_KEY`, `AIC_OPENAI_API_KEY`, `AIC_INVITE_CODE`, `AIC_SESSION_SECRET_KEY`, `AIC_SETUP_TOKEN`, `AIC_COOKIE_SECURE=true` (`DATABASE_URL` is added by the Neon integration).

@@ -23,15 +23,15 @@ from app.models.enums import SessionStatus
 class InterviewSession(Base):
     __tablename__ = "interview_sessions"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     # Present from the first migration. Auth arrives in Phase 8; isolation is designed in now.
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
-    role: Mapped[str] = mapped_column(String(16))
-    mode: Mapped[str] = mapped_column(String(24))
-    status: Mapped[str] = mapped_column(String(16), default=SessionStatus.CREATED)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
+    role: Mapped[str] = mapped_column(String(64))
+    mode: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(64), default=SessionStatus.CREATED)
     profile_snapshot: Mapped[dict | None] = mapped_column(JSON, default=None)
     target_turns: Mapped[int] = mapped_column(Integer, default=6)
-    model_profile: Mapped[str] = mapped_column(String(16), default="fast")
+    model_profile: Mapped[str] = mapped_column(String(64), default="fast")
     model_name: Mapped[str] = mapped_column(String(120), default="")
     total_cost_usd: Mapped[float] = mapped_column(Float, default=0.0, server_default="0.0")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
@@ -39,15 +39,15 @@ class InterviewSession(Base):
     ended_at: Mapped[datetime | None] = mapped_column(DateTime, default=None)
 
     # V2 fields — additive, nullable for V1 compatibility
-    depth: Mapped[str | None] = mapped_column(String(16), default=None)
-    modality: Mapped[str | None] = mapped_column(String(16), default=None)
-    difficulty_label: Mapped[str | None] = mapped_column(String(16), default=None)
+    depth: Mapped[str | None] = mapped_column(String(64), default=None)
+    modality: Mapped[str | None] = mapped_column(String(64), default=None)
+    difficulty_label: Mapped[str | None] = mapped_column(String(64), default=None)
     difficulty_vector: Mapped[dict | None] = mapped_column(JSON, default=None)
-    blueprint_id: Mapped[str | None] = mapped_column(String(32), default=None)
+    blueprint_id: Mapped[str | None] = mapped_column(String(64), default=None)
     target_duration_min: Mapped[int | None] = mapped_column(Integer, default=None)
     hard_max_duration_min: Mapped[int | None] = mapped_column(Integer, default=None)
     safety_max_turns: Mapped[int | None] = mapped_column(Integer, default=None)
-    termination_reason: Mapped[str | None] = mapped_column(String(32), default=None)
+    termination_reason: Mapped[str | None] = mapped_column(String(64), default=None)
     paused_seconds: Mapped[int] = mapped_column(Integer, default=0)
     paused_at: Mapped[datetime | None] = mapped_column(DateTime, default=None)
 
@@ -80,13 +80,13 @@ class SessionTurn(Base):
         UniqueConstraint("session_id", "index", name="uq_session_turns_session_id_index"),
     )
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
     )
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     index: Mapped[int] = mapped_column(Integer)
-    turn_type: Mapped[str] = mapped_column(String(16))
+    turn_type: Mapped[str] = mapped_column(String(64))
     question_id: Mapped[str | None] = mapped_column(String(64), default=None)
     scenario_id: Mapped[str | None] = mapped_column(String(64), default=None)
     question_text: Mapped[str] = mapped_column(Text)
@@ -96,12 +96,12 @@ class SessionTurn(Base):
     latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)
 
     # V2 fields — additive, nullable for V1 compatibility
-    modality: Mapped[str | None] = mapped_column(String(16), default=None)
+    modality: Mapped[str | None] = mapped_column(String(64), default=None)
     target_dimension: Mapped[str | None] = mapped_column(String(64), default=None)
-    move_type: Mapped[str | None] = mapped_column(String(32), default=None)
+    move_type: Mapped[str | None] = mapped_column(String(64), default=None)
     objective: Mapped[str | None] = mapped_column(Text, default=None)
     difficulty_snapshot: Mapped[dict | None] = mapped_column(JSON, default=None)
-    turn_status: Mapped[str | None] = mapped_column(String(16), default=None)
+    turn_status: Mapped[str | None] = mapped_column(String(64), default=None)
     total_latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)
     first_token_latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)
     first_audio_latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)
@@ -125,7 +125,7 @@ class SessionState(Base):
     __tablename__ = "session_state"
 
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), primary_key=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), primary_key=True
     )
     pushback_state: Mapped[dict] = mapped_column(JSON, default=dict)
     scenario_state: Mapped[dict] = mapped_column(JSON, default=dict)
@@ -156,16 +156,16 @@ class InterviewBlueprint(Base):
     """V2 Interview Blueprint — planning prior generated from approved profile + JD."""
     __tablename__ = "interview_blueprints"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), unique=True, index=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), unique=True, index=True
     )
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
-    role: Mapped[str] = mapped_column(String(16))
-    mode: Mapped[str] = mapped_column(String(24))
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
+    role: Mapped[str] = mapped_column(String(64))
+    mode: Mapped[str] = mapped_column(String(64))
 
     # Profile revision reference
-    profile_revision_id: Mapped[str | None] = mapped_column(String(32), default=None)
+    profile_revision_id: Mapped[str | None] = mapped_column(String(64), default=None)
     profile_version: Mapped[int] = mapped_column(Integer, default=1)
     jd_version: Mapped[int] = mapped_column(Integer, default=1)
 
@@ -181,7 +181,7 @@ class InterviewBlueprint(Base):
 
     # Difficulty & depth
     difficulty_floor: Mapped[int] = mapped_column(Integer, default=1)
-    recommended_depth: Mapped[str] = mapped_column(String(16), default="medium")
+    recommended_depth: Mapped[str] = mapped_column(String(64), default="medium")
     estimated_duration_minutes: Mapped[int] = mapped_column(Integer, default=30)
 
     # Mode-specific guidance
@@ -201,19 +201,19 @@ class TurnAnalysis(Base):
     """V2 Turn Analysis — internal interview-engine state, never exposed to evaluator."""
     __tablename__ = "turn_analysis"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
     )
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     turn_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("session_turns.id", ondelete="CASCADE"), unique=True, index=True
+        String(64), ForeignKey("session_turns.id", ondelete="CASCADE"), unique=True, index=True
     )
     turn_index: Mapped[int] = mapped_column(Integer)
 
     # Coverage classification
     coverage_classifications: Mapped[list] = mapped_column(JSON, default=list)
-    overall_turn_quality: Mapped[str] = mapped_column(String(16), default="adequate")
+    overall_turn_quality: Mapped[str] = mapped_column(String(64), default="adequate")
 
     # Signal extraction
     strength_signals: Mapped[list] = mapped_column(JSON, default=list)
@@ -242,27 +242,27 @@ class AudioTurn(Base):
     """V2 Audio Turn metadata — voice turn metadata only, no raw audio storage."""
     __tablename__ = "audio_turns"
 
-    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=lambda: uuid4().hex)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=lambda: uuid4().hex)
     session_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("interview_sessions.id", ondelete="CASCADE"), index=True
     )
-    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
+    user_id: Mapped[str] = mapped_column(String(64), ForeignKey("users.id"), index=True)
     turn_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("session_turns.id", ondelete="CASCADE"), unique=True, index=True
+        String(64), ForeignKey("session_turns.id", ondelete="CASCADE"), unique=True, index=True
     )
     turn_index: Mapped[int] = mapped_column(Integer)
 
     # Modality
-    modality: Mapped[str] = mapped_column(String(16), default="text")
+    modality: Mapped[str] = mapped_column(String(64), default="text")
 
     # STT metadata
-    stt_provider: Mapped[str | None] = mapped_column(String(32), default=None)
+    stt_provider: Mapped[str | None] = mapped_column(String(64), default=None)
     stt_model: Mapped[str | None] = mapped_column(String(64), default=None)
     stt_latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)
     stt_confidence: Mapped[float | None] = mapped_column(Float, default=None)
 
     # TTS metadata
-    tts_provider: Mapped[str | None] = mapped_column(String(32), default=None)
+    tts_provider: Mapped[str | None] = mapped_column(String(64), default=None)
     tts_model: Mapped[str | None] = mapped_column(String(64), default=None)
     tts_voice: Mapped[str | None] = mapped_column(String(64), default=None)
     tts_first_audio_latency_ms: Mapped[int | None] = mapped_column(Integer, default=None)

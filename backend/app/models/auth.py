@@ -31,7 +31,7 @@ class UserSession(Base):
         String(64), primary_key=True, default=lambda: uuid4().hex + uuid4().hex
     )
     user_id: Mapped[str] = mapped_column(
-        String(32), ForeignKey("users.id", ondelete="CASCADE"), index=True
+        String(64), ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_session_expires)

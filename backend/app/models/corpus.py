@@ -40,7 +40,7 @@ class CorpusChunk(Base):
         index=True,
     )
     competency_tags: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
-    difficulty: Mapped[str] = mapped_column(String(32), nullable=False, default="fresher")
+    difficulty: Mapped[str] = mapped_column(String(64), nullable=False, default="fresher")
     text: Mapped[str] = mapped_column(Text, nullable=False)
     source_type: Mapped[ChunkSourceType] = mapped_column(
         Enum(ChunkSourceType, values_callable=lambda obj: [e.value for e in obj]),

@@ -38,6 +38,15 @@ def _load_env_file() -> None:
 _load_env_file()
 
 
+def normalize_database_url(v: str) -> str:
+    """Hosted Postgres gives postgres://... ; SQLAlchemy needs the psycopg driver name."""
+    if v.startswith("postgres://"):
+        v = "postgresql+psycopg://" + v[len("postgres://") :]
+    elif v.startswith("postgresql://"):
+        v = "postgresql+psycopg://" + v[len("postgresql://") :]
+    return v
+
+
 class ModelProfile(BaseModel):
     name: str
     provider_type: Literal["openai", "ollama", "mock", "gemini"]
@@ -347,12 +356,7 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _normalize_database_url(cls, v: str) -> str:
-        # Render gives postgres://... ; SQLAlchemy needs the psycopg driver name.
-        if v.startswith("postgres://"):
-            v = "postgresql+psycopg://" + v[len("postgres://"):]
-        elif v.startswith("postgresql://"):
-            v = "postgresql+psycopg://" + v[len("postgresql://"):]
-        return v
+        return normalize_database_url(v)
 
     # Provider & Model selection
     openai_api_key: str | None = None
@@ -369,6 +373,7 @@ class Settings(BaseSettings):
     # Phase 8 — auth
     session_secret_key: str = "CHANGE-ME-generate-with-secrets-token_hex-32"
     session_cookie_name: str = "aic_session"
+    setup_token: str | None = None  # protects the one-time /api/admin/setup endpoint
     cookie_secure: bool = False  # set AIC_COOKIE_SECURE=true in production (HTTPS)
 
     # Money safety
@@ -415,6 +420,16 @@ class Settings(BaseSettings):
     v2_session_cost_cap_usd: float = 0.50
     v2_cost_cap_grace_turns: int = 2
     v2_enable_cost_tracking: bool = True
+
+    @property
+    def resolved_database_url(self) -> str:
+        """AIC_DATABASE_URL wins; else the URL Vercel/Neon injects (DATABASE_URL/POSTGRES_URL)."""
+        if "AIC_DATABASE_URL" in os.environ:
+            return self.database_url
+        for key in ("DATABASE_URL", "POSTGRES_URL"):
+            if os.environ.get(key):
+                return normalize_database_url(os.environ[key])
+        return self.database_url
 
     @property
     def profile(self) -> ModelProfile:

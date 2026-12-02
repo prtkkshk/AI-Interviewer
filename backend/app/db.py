@@ -26,6 +26,12 @@ def _make_engine(url: str, **extra_kwargs: Any) -> Engine:
     from sqlalchemy import create_engine
 
     kwargs: dict[str, Any] = {"future": True, "pool_pre_ping": True}
+    if url.startswith("postgresql"):
+        from sqlalchemy.pool import NullPool
+
+        # Serverless: no long-lived pool; pooled hosts (Neon/pgbouncer) need no prepared stmts.
+        kwargs["poolclass"] = NullPool
+        kwargs["connect_args"] = {"prepare_threshold": None}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30.0}
     kwargs.update(extra_kwargs)
@@ -53,7 +59,7 @@ def _make_engine(url: str, **extra_kwargs: Any) -> Engine:
     return eng
 
 
-engine = _make_engine(get_settings().database_url)
+engine = _make_engine(get_settings().resolved_database_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 
 
