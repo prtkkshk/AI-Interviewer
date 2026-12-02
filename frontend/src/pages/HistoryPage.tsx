@@ -59,7 +59,7 @@ export function HistoryPage({ onViewSession }: { onViewSession: (session: Sessio
                     : s.mode === "behavioral"
                     ? "Behavioral"
                     : s.mode}{" "}
-                  Mode &middot; {s.target_turns} Turns
+                  Mode
                 </p>
                 <p className="text-xs text-slate-400 mt-1">
                   {s.started_at ? new Date(s.started_at).toLocaleString() : "Unknown date"}
@@ -69,7 +69,11 @@ export function HistoryPage({ onViewSession }: { onViewSession: (session: Sessio
                     ? " (Evaluating…)"
                     : s.evaluation_status === "failed"
                     ? " (Evaluation failed)"
-                    : ` (${s.status})`}
+                    : s.status === "in_progress" || s.status === "created"
+                    ? " (In progress)"
+                    : s.status === "completed"
+                    ? " (Completed)"
+                    : ` (${String(s.status).replace(/_/g, " ")})`}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">

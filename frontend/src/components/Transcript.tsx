@@ -9,6 +9,13 @@ const TURN_LABEL: Record<string, string> = {
   system: "System Note",
 };
 
+function turnLabel(type: string): string {
+  if (TURN_LABEL[type]) return TURN_LABEL[type];
+  // e.g. "probe_assumption" -> "Interviewer Follow-up: assumption"
+  const rest = type.replace(/^(probe|challenge)_/, "").replace(/_/g, " ");
+  return rest && rest !== type ? `Interviewer Follow-up: ${rest}` : "Interviewer Follow-up";
+}
+
 export function Transcript({
   turns,
   autoScrollToLatest = false,
@@ -44,7 +51,7 @@ export function Transcript({
                 turn.turn_type === "pushback" ? "text-amber-800" : "text-indigo-600"
               }`}
             >
-              {TURN_LABEL[turn.turn_type] ?? turn.turn_type}
+              {turnLabel(turn.turn_type)}
             </div>
             <p className="text-slate-900 leading-relaxed">{turn.question_text}</p>
           </div>

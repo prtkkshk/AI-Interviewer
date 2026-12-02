@@ -6,7 +6,7 @@ A mock-interview app for entry-level **Product Manager** and **AI PM** candidate
 
 ## Live demo
 
-- **Link:** LIVE_LINK_HERE
+- **Link:** https://ai-interviewer-red-seven.vercel.app
 - **Invite code (needed to sign up):** `COACH-DE71E5`
 
 > Everything runs on Vercel. The very first request after a quiet period can take a few extra seconds (serverless cold start).

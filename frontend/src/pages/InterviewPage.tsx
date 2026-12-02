@@ -663,7 +663,7 @@ export function InterviewPage({
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span className="text-xs text-slate-500">
-                {draft.trim().split(/\s+/).filter(Boolean).length} words · click “Submit Answer” when you’re ready
+                {draft.trim().split(/\s+/).filter(Boolean).length === 1 ? "1 word" : `${draft.trim().split(/\s+/).filter(Boolean).length} words`} · click “Submit Answer” when you’re ready
               </span>
               <button
                 type="button"

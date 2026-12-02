@@ -109,7 +109,7 @@ export function DonePage({ session, onRestart }: DonePageProps) {
     if (!session.turns || session.turns.length === 0) return;
     const formatted = session.turns
       .map((t, idx) => {
-        const typeLabel = t.turn_type.toUpperCase();
+        const typeLabel = t.turn_type.replace(/_/g, " ").toUpperCase();
         return `[Turn ${idx + 1} - ${typeLabel}]\nInterviewer: ${t.question_text}\nCandidate: ${
           t.answer_text || "(No answer recorded)"
         }\n`;

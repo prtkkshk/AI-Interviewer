@@ -31,6 +31,9 @@ export default function AuthPage() {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
       <div className="bg-white p-6 sm:p-8 rounded-xl shadow-xs max-w-md w-full border border-slate-200">
         <h2 className="text-2xl font-bold mb-4 text-slate-900">{isLogin ? 'Login to Coach' : 'Create an Account'}</h2>
+        <p className="text-sm text-slate-600 mb-4">
+          AI Interview Coach runs realistic, adaptive mock interviews for Product Manager roles and gives you scored feedback. Creating an account needs an invite code.
+        </p>
         {error && (
           <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 mb-4">
             {error}
@@ -60,9 +63,9 @@ export default function AuthPage() {
               <input
                 id="auth-invite"
                 type="text"
-                placeholder="Invite code (see README)"
+                placeholder="Invite code (shared with you by the project owner)"
                 value={inviteCode}
-                onChange={e => setInviteCode(e.target.value)}
+                onChange={e => { setInviteCode(e.target.value); setError(''); }}
                 className="w-full border border-slate-300 p-2.5 rounded-lg text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-600"
                 required
               />
