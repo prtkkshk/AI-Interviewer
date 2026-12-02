@@ -22,6 +22,7 @@ dependencies = [
     "numpy>=1.26",
     "langgraph>=0.6,<0.7",
     "langsmith>=0.4,<0.5",
+    "psycopg[binary]>=3.1",
 ]
 
 [project.optional-dependencies]

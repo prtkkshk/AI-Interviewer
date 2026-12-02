@@ -87,3 +87,13 @@ class InvalidTurnSubmission(AICError):
 
     code = "invalid_turn_submission"
     http_status = 422
+
+
+class DailyLimitReached(AICError):
+    code = "daily_limit_reached"
+    http_status = 429
+
+
+class InviteRequired(AICError):
+    code = "invite_required"
+    http_status = 403

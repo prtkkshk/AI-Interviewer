@@ -3,6 +3,7 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.db import get_db
 from app.deps import get_current_user
 from app.models.user import User
@@ -26,11 +27,18 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 def register(
     request: Request, data: RegisterRequest, response: Response, db: Session = Depends(get_db)
 ):
+    expected = get_settings().invite_code
+    if expected and (data.invite_code or "").strip() != expected:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail={"code": "invite_required", "message": "A valid invite code is required to sign up."},
+        )
     try:
         user = register_user(db, data.email, data.password, data.display_name)
         token = create_session(db, user)
         response.set_cookie(
-            "session_token", token, httponly=True, samesite="lax", max_age=14 * 24 * 60 * 60
+            "session_token", token, httponly=True, samesite="lax", secure=get_settings().cookie_secure,
+            max_age=14 * 24 * 60 * 60
         )
         return user
     except AuthError as e:
@@ -44,7 +52,8 @@ def login(request: Request, data: LoginRequest, response: Response, db: Session 
         user = authenticate_user(db, data.email, data.password)
         token = create_session(db, user)
         response.set_cookie(
-            "session_token", token, httponly=True, samesite="lax", max_age=14 * 24 * 60 * 60
+            "session_token", token, httponly=True, samesite="lax", secure=get_settings().cookie_secure,
+            max_age=14 * 24 * 60 * 60
         )
         return user
     except AuthError as e:

@@ -344,6 +344,16 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./aic.db"
 
+    @field_validator("database_url")
+    @classmethod
+    def _normalize_database_url(cls, v: str) -> str:
+        # Render gives postgres://... ; SQLAlchemy needs the psycopg driver name.
+        if v.startswith("postgres://"):
+            v = "postgresql+psycopg://" + v[len("postgres://"):]
+        elif v.startswith("postgresql://"):
+            v = "postgresql+psycopg://" + v[len("postgresql://"):]
+        return v
+
     # Provider & Model selection
     openai_api_key: str | None = None
     ollama_base_url: str = "http://localhost:11434"
@@ -359,18 +369,23 @@ class Settings(BaseSettings):
     # Phase 8 — auth
     session_secret_key: str = "CHANGE-ME-generate-with-secrets-token_hex-32"
     session_cookie_name: str = "aic_session"
+    cookie_secure: bool = False  # set AIC_COOKIE_SECURE=true in production (HTTPS)
+
+    # Money safety
+    daily_spend_limit_usd: float = 2.0  # total AI spend per UTC day across all users
+    invite_code: str | None = None  # if set, sign-up requires this code
 
     # V2 Feature Flags
-    v2_engine_enabled: bool = False
-    v2_turn_analyzer_enabled: bool = False
-    v2_planner_enabled: bool = False
-    v2_difficulty_enabled: bool = False
-    v2_termination_enabled: bool = False
+    v2_engine_enabled: bool = True
+    v2_turn_analyzer_enabled: bool = True
+    v2_planner_enabled: bool = True
+    v2_difficulty_enabled: bool = True
+    v2_termination_enabled: bool = True
     v2_streaming_enabled: bool = False
     v2_voice_enabled: bool = False
     # LangGraph orchestration cutover flag (migration plan Phase 1). Not read by
     # any runtime code until Phase 3 wires the controller factory.
-    v2_langgraph_enabled: bool = False
+    v2_langgraph_enabled: bool = True
 
     # V2 Speech configuration
     v2_stt_provider: Literal["none", "openai", "gemini", "local"] = "none"

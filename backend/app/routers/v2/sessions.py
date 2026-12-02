@@ -18,6 +18,8 @@ import logging
 import time
 from datetime import UTC, datetime
 
+from app.services.budget import check_daily_budget
+
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -345,6 +347,7 @@ async def create_v2_interview(
     will be implemented in later phases.
     """
     _require_v2_enabled()
+    check_daily_budget(db)
 
     settings = get_settings()
     now = datetime.now(UTC).replace(tzinfo=None)
@@ -462,6 +465,7 @@ async def submit_v2_turn(
     Phase 3.0.1 — Orchestration extracted to TurnController.
     """
     _require_v2_enabled()
+    check_daily_budget(db)
 
     from app.services.turn_controller_factory import make_turn_controller
 

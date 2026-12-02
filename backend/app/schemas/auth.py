@@ -5,6 +5,7 @@ class RegisterRequest(BaseModel):
     email: str
     password: str
     display_name: str
+    invite_code: str | None = None
 
 
 class LoginRequest(BaseModel):

@@ -7,6 +7,7 @@ export default function AuthPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
   const [error, setError] = useState('');
   const { setUser } = useAuth();
 
@@ -18,7 +19,7 @@ export default function AuthPage() {
         const u = await api.login({ email, password });
         setUser(u);
       } else {
-        const u = await api.register({ email, password, display_name: displayName });
+        const u = await api.register({ email, password, display_name: displayName, invite_code: inviteCode });
         setUser(u);
       }
     } catch (err: any) {
@@ -48,6 +49,22 @@ export default function AuthPage() {
                 value={displayName}
                 onChange={e => setDisplayName(e.target.value)}
                 className="w-full border border-slate-300 p-2.5 rounded-lg text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-600"
+              />
+            </div>
+          )}
+          {!isLogin && (
+            <div>
+              <label htmlFor="auth-invite" className="block text-xs font-semibold uppercase text-slate-600 mb-1">
+                Invite Code
+              </label>
+              <input
+                id="auth-invite"
+                type="text"
+                placeholder="Invite code (see README)"
+                value={inviteCode}
+                onChange={e => setInviteCode(e.target.value)}
+                className="w-full border border-slate-300 p-2.5 rounded-lg text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-600"
+                required
               />
             </div>
           )}

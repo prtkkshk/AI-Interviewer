@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: ai-interviewer-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: AIC_DATABASE_URL
+        fromDatabase:
+          name: ai-interviewer-db
+          property: connectionString
+      - key: AIC_SESSION_SECRET_KEY
+        generateValue: true
+      - key: AIC_COOKIE_SECURE
+        value: "true"
+      - key: AIC_MODEL_PROFILE
+        value: openai-fast
+      - key: AIC_DAILY_SPEND_LIMIT_USD
+        value: "2"
+      - key: AIC_OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AIC_INVITE_CODE
+        sync: false
+      - key: AIC_CORS_ORIGINS
+        sync: false
+
+databases:
+  - name: ai-interviewer-db
+    plan: free
+    databaseName: aic

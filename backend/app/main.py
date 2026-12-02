@@ -26,6 +26,32 @@ logger = logging.getLogger("aic")
 limiter = Limiter(key_func=get_remote_address)
 
 
+async def _ensure_corpus() -> None:
+    """Load the interview corpus and build embeddings if any are missing (idempotent)."""
+    from app.ai.openai_provider import OpenAIProvider
+    from app.services.corpus_service import build_or_update_embeddings, sync_corpus_to_db
+
+    settings = get_settings()
+    db = SessionLocal()
+    try:
+        res = sync_corpus_to_db(db)
+        from sqlalchemy import update
+
+        from app.models.corpus import CorpusChunk
+
+        db.execute(update(CorpusChunk).values(active=True))
+        db.commit()
+        if settings.profile.provider_type == "openai" and settings.resolved_openai_api_key:
+            n = await build_or_update_embeddings(db, OpenAIProvider(), active_only=True)
+            logger.info("corpus loaded=%s embedded_new=%s", res.get("loaded"), n)
+        else:
+            logger.warning("corpus loaded=%s, embeddings skipped (no OpenAI key/profile)", res)
+    except Exception:  # noqa: BLE001 - never block startup
+        logger.exception("corpus startup load failed")
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
@@ -39,6 +65,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         load_scenarios(db)
     finally:
         db.close()
+    await _ensure_corpus()
     logger.info(
         "startup profile=%s model=%s seeded=%d rubrics=%d",
         settings.model_profile,
